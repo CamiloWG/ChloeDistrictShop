@@ -80,9 +80,11 @@ Pulsa **Guardar cambios**. El panel revisa que no falte nada (por ejemplo, un pr
 
 1. En GitHub Desktop verás los archivos cambiados de `public/catalog`. Escribe un resumen (por ejemplo, *"Precios de chaquetas"*) y pulsa **Commit to main** (o a la rama que te indique el desarrollador).
 2. Pulsa **Push origin**.
-3. **Si el despliegue automático está activo**, el sitio se actualiza solo en unos minutos. **Si no**, sube el contenido de `public/catalog/` a la carpeta `public_html/catalog/` del hosting (SPEC §12.2).
+3. Listo: Cloudflare Pages detecta el push, compila y publica el sitio solo en unos minutos. Si quieres ver el avance, entra a tu cuenta de Cloudflare → *Workers & Pages* → el proyecto → *Deployments*.
 
-> **Nunca edites archivos directamente en el hosting.** Lo que no pase por el repositorio se pierde en la siguiente publicación.
+> Al compartir el enlace de un producto por WhatsApp o redes, la vista previa muestra su foto, nombre y precio. Si ese enlace ya se había compartido antes del cambio, la app puede seguir mostrando la versión anterior un tiempo.
+
+> **Todo cambio pasa por el repositorio.** No subas archivos a mano al hosting: el siguiente despliegue los reemplazaría.
 
 ---
 

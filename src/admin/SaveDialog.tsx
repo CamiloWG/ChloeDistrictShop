@@ -213,8 +213,8 @@ export function SaveDialog({ open, onClose }: { open: boolean; onClose: () => vo
                     En GitHub Desktop (o con <code>git</code>): commit de <code>public/catalog</code> y push.
                   </li>
                   <li>
-                    Publica: si el despliegue automático está activo, no hay que hacer nada más; si no, sube{' '}
-                    <code>public/catalog/</code> a <code>public_html/catalog/</code> en el hosting.
+                    Cloudflare Pages publica solo después del push (unos minutos), incluidas las vistas previas para
+                    compartir.
                   </li>
                 </ol>
                 <button type="button" className="btn btn--secondary btn--sm" onClick={onClose}>

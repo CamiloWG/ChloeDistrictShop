@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **En desarrollo** · v0.3 — F0 a F4 implementadas; F5 parcial (ver §20) |
+| **Estado** | **En desarrollo** · v0.4 — F0 a F4 implementadas; F5 parcial; hosting: Cloudflare Pages (ver §12 y §20) |
 | **Fecha** | 2026-12-02 |
 | **Responsable** | Camilo Madero |
 | **Repositorio** | `github.com/CamiloWG/ChloeDistrictShop` |
@@ -28,6 +28,7 @@ Quien mantiene el catálogo (el desarrollador o el dueño, cada uno desde su com
 - Panel `/admin` **solo local**: no forma parte del build publicado [D-01].
 - Script local de importación inicial de las fotos de `Chloe District/`.
 - Logo definitivo y recursos de marca (favicon, ícono, imagen para compartir) [D-03].
+- Vista previa al compartir enlaces del inicio y de cada producto (Open Graph y Twitter Cards generados en el build, §12.2).
 - Diseño responsive, accesible (WCAG 2.2 AA) y con la identidad visual de la §8.
 
 **No incluye (v1)**
@@ -35,7 +36,6 @@ Quien mantiene el catálogo (el desarrollador o el dueño, cada uno desde su com
 - Carrito, checkout, pagos, inventario por unidades, cuentas de usuario.
 - Backend, base de datos, CMS, Firebase, Google Sheets o cualquier API propia o de terceros en tiempo de ejecución.
 - Modo oscuro conmutable (la marca ya usa secciones oscuras; se puede evaluar en v2).
-- Vista previa distinta por producto al compartir enlaces (Open Graph por producto). Ver R-06.
 
 ## 3. Restricción "solo frontend": qué significa aquí
 
@@ -108,7 +108,7 @@ Opciones descartadas: Google Sheets, CMS, Firebase o Supabase (son servicios ext
 ### 6.2 Arquitectura de contenido
 
 - `public/catalog/catalog.json` + `public/catalog/images/*.webp`, versionados en git.
-- El sitio **carga el JSON en tiempo de ejecución** (`fetch` relativo a `import.meta.env.BASE_URL`, `cache: 'no-cache'`). Cambiar productos **no exige recompilar**: basta con publicar la carpeta `catalog/`.
+- El sitio **carga el JSON en tiempo de ejecución** (`fetch` relativo a `import.meta.env.BASE_URL`, `cache: 'no-cache'`). Las páginas estáticas con meta para compartir sí se generan en el build (§12.2); con la integración Git cada push recompila, así que no hay pasos extra.
 - El JSON se valida con Zod al cargar. Si falla, el sitio muestra un error amable con "Reintentar" y deja el detalle en la consola.
 
 ```mermaid
@@ -118,8 +118,8 @@ flowchart LR
     A -->|"Guardar en el proyecto" o .zip| R[public/catalog/ del repo]
   end
   R -->|commit + push| G[GitHub]
-  G -->|build y despliegue §12| H[Hostinger · public_html]
-  H -->|catalog.json + imágenes| S[Sitio público]
+  G -->|build automático §12| H[Cloudflare Pages]
+  H -->|HTML con meta + catalog.json + imágenes| S[Sitio público]
 ```
 
 ### 6.3 Rutina de edición y publicación
@@ -142,16 +142,14 @@ flowchart LR
    - **"Guardar en el proyecto"** (Chrome/Edge de escritorio, File System Access API): se elige una vez la carpeta `public/catalog/`. Escribe `catalog.json` y las imágenes nuevas, y ofrece borrar las huérfanas. Si el `updatedAt` del archivo en disco cambió desde que se cargó, avisa antes de sobrescribir.
    - **"Descargar paquete (.zip)"** (cualquier navegador): para descomprimir sobre `public/catalog/`.
    - Firefox y Safari no soportan la escritura directa y sus fabricantes tienen postura negativa ([caniuse](https://caniuse.com/mdn-api_window_showdirectorypicker), [web-features](https://web-platform-dx.github.io/web-features-explorer/features/file-system-access)); por eso existe el .zip.
-7. **Publicar**: commit + push de `public/catalog/`.
-   - Con despliegue automático (§12.3): no hay que hacer nada más.
-   - Sin él: subir el contenido de `public/catalog/` a `public_html/catalog/` en Hostinger. Solo contenido: no requiere compilar.
+7. **Publicar**: commit + push de `public/catalog/` a `main`. Cloudflare Pages compila y publica solo en pocos minutos, y el build regenera también las páginas de producto y las imágenes para compartir (§12.2).
 8. **Respaldo**: "Importar" un `.zip`/`.json` exportado antes; "Descartar borrador".
 
 ### 6.4 Seguridad
 
 - El panel no se publica (§6.1), así que no hay superficie de administración en internet.
 - El sitio público no recibe datos de nadie (no hay formularios ni API); solo lee archivos estáticos.
-- No hay secretos en el repositorio. Si se automatiza un despliegue con credenciales (FTP), van en GitHub Secrets, nunca en el código (§12.3).
+- No hay secretos en el repositorio. Cloudflare Pages se conecta a GitHub con su integración; `SITE_URL` no es un secreto.
 
 ### 6.5 Configuración única del computador del dueño
 
@@ -346,6 +344,7 @@ Objetivos táctiles ≥ 44 × 44 px (40 px en el header por debajo de 380 px, do
 | RF-11 | Título y descripción por ruta (`<title>`/`<meta>` en componentes, soportado por React 19). Formato: `{nombre} · {marca} — Chloe District` | El título de la pestaña cambia al abrir un producto |
 | RF-12 | Estados de carga, vacío y error | Al simular un fallo del `fetch` aparece el error con "Reintentar" |
 | RF-13 | Rutas limpias que funcionan al abrirse directamente | Abrir `/p/{id}` en una pestaña nueva del sitio publicado carga el producto, no un 404 del servidor |
+| RF-15 | Vista previa al compartir: el HTML del inicio y de cada producto trae título, descripción e imagen 1200 × 630 con URL absoluta (§12.2) | El HTML de `/p/<id>`, sin ejecutar JS, contiene `og:title` con el nombre del producto y `og:image` absoluta |
 | RF-14 | El admin no existe en producción | `/admin` en el sitio publicado muestra la 404; el control de `check-dist` pasa |
 
 ## 11. Requisitos no funcionales
@@ -358,54 +357,58 @@ Objetivos táctiles ≥ 44 × 44 px (40 px en el header por debajo de 380 px, do
 
 ## 12. Hosting y despliegue [D-02]
 
-Destino previsto: **Hostinger, con dominio propio** (plan por confirmar [P-02]). El diseño no depende del proveedor: cualquier hosting estático con reescritura a `index.html` sirve.
+Destino: **Cloudflare Pages con dominio propio**, conectado al repositorio de GitHub (integración Git). Cada push a `main` compila y publica; las demás ramas generan deployments de vista previa. Cloudflare compila (CI), pero no ejecuta nada en tiempo de ejecución: el sitio sigue siendo estático (no se usan Pages Functions).
 
-### 12.1 Configuración del servidor
+Documentación consultada el 2026-12-02: [serving-pages](https://developers.cloudflare.com/pages/configuration/serving-pages/), [headers](https://developers.cloudflare.com/pages/configuration/headers/), [build-image](https://developers.cloudflare.com/pages/configuration/build-image/), [build-configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/), [custom-domains](https://developers.cloudflare.com/pages/configuration/custom-domains/), [limits](https://developers.cloudflare.com/pages/platform/limits/).
 
-- Base de Vite: `/` (dominio propio en la raíz).
-- Rutas limpias (`/p/:id`) con `BrowserRouter` y un `public/.htaccess` que Vite copia a `dist/`. Hostinger permite `.htaccess` en `public_html` ([guía de Hostinger](https://www.hostinger.com/in/tutorials/locate-and-create-htaccess/)). La regla es el patrón habitual de las guías para SPA en Hostinger ([DEV](https://dev.to/mwoodson11/deploy-react-app-on-hostinger-3id5), [plainenglish.io](https://javascript.plainenglish.io/fixing-single-page-application-routing-issues-on-hostinger-a-complete-technical-guide-ef3552ff186c)). No encontré documentación oficial de Hostinger específica para SPA:
+### 12.1 Configuración del proyecto en Cloudflare Pages
 
-```apache
-# public/.htaccess
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
-</IfModule>
+| Campo | Valor |
+|---|---|
+| Origen | Repositorio `CamiloWG/ChloeDistrictShop` (*Connect to Git*) |
+| Rama de producción | `main` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Variable `SITE_URL` (entorno *Production*) | `https://<dominio>` sin barra final. Obligatoria: el build de producción falla sin ella |
+| Versión de Node | La fija `.node-version` (`22.23.4`) en el repo. El sistema de build v2 trae una versión por defecto más vieja, y Vite 8 exige ≥ 20.19 |
 
-<IfModule mod_headers.c>
-  <FilesMatch "^(index\.html|catalog\.json)$">
-    Header set Cache-Control "no-cache"
-  </FilesMatch>
-</IfModule>
-```
+En el repositorio:
 
-- **[Verificar en F0]** que `dist/.htaccess` exista después del build.
-- **[Verificar en F5]** en el hosting real: abrir `/p/{id}` directamente (RF-13) y revisar la cabecera `Cache-Control` de `catalog.json`.
+- **SPA**: Pages sirve `index.html` para cualquier ruta que no corresponda a un archivo, **siempre que no exista un `404.html` en la raíz** del output. `check-dist.mjs` falla si aparece uno.
+- **`public/_headers`**: caché larga (`immutable`) solo para archivos con hash en el nombre (`/assets/*`, `/catalog/images/*`, `/og/*`) y dos cabeceras de seguridad básicas. El resto usa el comportamiento por defecto de Pages (`public, max-age=0, must-revalidate` + ETag): el HTML y `catalog.json` se revalidan siempre.
+- Límites del plan gratuito: 20.000 archivos por sitio y 25 MiB por archivo. El build actual genera alrededor de 300 archivos.
 
-### 12.2 Despliegue manual (disponible desde el primer día)
+### 12.2 Vista previa al compartir enlaces (Open Graph)
 
-- **Código y contenido**: `npm run build` → subir el contenido de `dist/` a `public_html/` (Administrador de archivos de hPanel o FTP).
-- **Solo contenido**: subir `public/catalog/` a `public_html/catalog/`. No requiere compilar.
+Los rastreadores de WhatsApp, Facebook, X o iMessage **no ejecutan JavaScript**: leen solo el HTML. Por eso, después de `vite build`, `scripts/prerender-meta.mjs`:
 
-### 12.3 Despliegue automático (F5, cuando se confirme el plan)
+1. Reescribe en `dist/index.html` el bloque `<!-- meta:start -->…<!-- meta:end -->`: título, descripción, `canonical`, Open Graph (`og:title`, `og:description`, `og:url`, `og:image` 1200 × 630 con tipo, tamaño y `alt`, `og:locale` `es_CO`) y Twitter Cards, todos con URLs absolutas.
+2. Genera `dist/p/<id>.html` por cada producto visible: el mismo HTML de la SPA con el título, la descripción (precio o "Agotado") y la imagen del producto. Pages sirve `/p/<id>` desde ese archivo y la SPA arranca normal.
+3. Genera `dist/og/<foto>.jpg` (1200 × 630, JPEG): foto del producto a la izquierda y logo a la derecha. El nombre lleva el hash de la foto, así que una foto nueva produce una URL nueva y las apps no reutilizan la imagen vieja.
 
-Objetivo: que el push a `main` publique solo, también para el dueño.
+URL base: `SITE_URL`. En deployments de vista previa de Pages, si no está definida, se usa `CF_PAGES_URL`. En local, sin ninguna de las dos, se usan rutas relativas y se muestra un aviso.
 
-1. Un workflow de GitHub Actions ejecuta lint, tests y build en cada push a `main` y publica `dist/` en una rama `deploy` (con el token propio del workflow y permiso `contents: write`; sin credenciales externas).
-2. En hPanel → *Advanced* → *Git* se conecta GitHub por OAuth y se despliega la rama `deploy` en `public_html`. Según la documentación de Hostinger, el auto-deploy viene activado y Hostinger gestiona el webhook ([docs.hostinger.com/websites/git](https://docs.hostinger.com/websites/git), [soporte](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/)). La integración no está disponible en *Agency hosting* ni en sitios de *AI Builder*.
-3. **[Verificar en F5]** en el hPanel real: que permita elegir la rama y el directorio destino, y que el plan contratado incluya Git.
-4. Alternativa si no se puede: una *action* de despliegue por FTP con las credenciales en GitHub Secrets.
+Consecuencia: el contenido del sitio se sigue cargando en tiempo de ejecución, pero **las vistas previas solo cambian con un nuevo build**. Con la integración Git, cada push de la rutina del admin (§6.3) recompila, así que no hay pasos extra.
 
-### 12.4 Si al final no es Hostinger
+### 12.3 Dominio propio
 
-| Hosting | Base | Rutas |
+1. En el dashboard: *Workers & Pages* → el proyecto → *Custom domains* → *Set up a custom domain* → escribir el dominio. **Primero aquí y después el DNS**: crear el CNAME antes produce el error 522.
+2. **Dominio raíz** (`midominio.com`): la zona DNS debe estar en Cloudflare (cambiar los nameservers en el registrador). Cloudflare crea el registro.
+3. **Subdominio** (`tienda.midominio.com`): no hace falta mover la zona; basta un CNAME en el DNS actual hacia `<proyecto>.pages.dev`.
+4. Si van a usar el dominio con y sin `www`, agregar ambos al proyecto. `SITE_URL` debe ser el que usen como principal.
+5. Registros CAA existentes pueden impedir la emisión del certificado: revisarlos si el dominio queda "pendiente".
+
+### 12.4 Verificaciones después del primer deploy
+
+| Qué | Cómo | Esperado |
 |---|---|---|
-| Netlify / Vercel / Cloudflare Pages | `/` | Rutas limpias con su regla de reescritura estática (en lugar de `.htaccess`) |
-| GitHub Pages sin dominio propio | `/ChloeDistrictShop/` | Rutas con hash (`/#/p/:id`), porque Pages no reescribe a `index.html` |
+| Ruta de producto | Pedir solo cabeceras de `https://<dominio>/p/<id>` (`curl -sI`) | `200`, sin redirección. **[Verificar]** la doc no detalla este caso exacto |
+| Meta del producto | Ver el código fuente de `https://<dominio>/p/<id>` y buscar `og:title` | El título del producto |
+| Fallback SPA | Abrir `https://<dominio>/favoritos` en una pestaña nueva | La página de favoritos, no un 404 |
+| Caché | Cabeceras de `https://<dominio>/assets/<archivo>.js` | `Cache-Control: public, max-age=31536000, immutable` |
+| Vista previa | [Sharing Debugger de Facebook](https://developers.facebook.com/tools/debug/) y enviar el enlace en un chat de WhatsApp | Imagen, título y descripción del producto |
+
+Las apps guardan en caché las vistas previas. Un enlace compartido antes del cambio puede seguir mostrando la versión anterior un tiempo. El Sharing Debugger permite forzar la relectura en Facebook.
 
 ## 13. Estructura del proyecto
 
@@ -417,7 +420,7 @@ docs/
   preview-assets/              # miniaturas usadas solo por la vista previa
   brand/                       # SVG maestros del logo
 public/
-  .htaccess
+  _headers                     # cabeceras de Cloudflare Pages (§12.1)
   catalog/
     catalog.json               # fuente de verdad del contenido
     images/                    # *.webp (1200 px) y *-sm.webp (480 px)
@@ -425,7 +428,8 @@ public/
 scripts/
   import-photos.mjs            # importación inicial con sharp (solo local)
   build-brand-assets.mjs       # logo en trazos e íconos (solo local)
-  check-dist.mjs               # falla el build si el admin se cuela en dist/
+  prerender-meta.mjs           # meta para compartir + páginas de producto (§12.2)
+  check-dist.mjs               # falla el build si el admin se cuela o falta algo del deploy
 src/
   main.tsx
   app/                         # router (admin solo en DEV), layout, proveedores
@@ -437,7 +441,7 @@ src/
   test/
 ```
 
-Scripts de `package.json`: `dev`, `admin` (`vite --open /admin`), `build` (`tsc -b && vite build && node scripts/check-dist.mjs`), `preview`, `lint`, `test`, `import:photos`, `brand:assets`.
+Scripts de `package.json`: `dev`, `admin` (`vite --open /admin`), `build` (`tsc -b && vite build && node scripts/prerender-meta.mjs && node scripts/check-dist.mjs`), `preview`, `lint`, `test`, `import:photos`, `brand:assets`.
 
 ## 14. Importación inicial
 
@@ -458,7 +462,7 @@ Después, nombres, marcas, precios, tallas, colores y descripciones se completan
 | ID | Decisión | Origen |
 |---|---|---|
 | D-01 | Panel `/admin` solo local, excluido del build de producción. Editan el desarrollador y el dueño desde su computador. El repositorio es la fuente de verdad | Respuesta del responsable |
-| D-02 | Hosting previsto: Hostinger con dominio propio. Rutas limpias + `.htaccess`. Despliegue manual de inicio; automático en F5 | Respuesta del responsable ("posiblemente"); plan por confirmar |
+| D-02 | Hosting: **Cloudflare Pages con dominio propio** e integración Git (cada push a `main` publica). Rutas limpias por el fallback de SPA de Pages; meta para compartir generadas en el build (§12) | Respuesta del responsable (2026-12-02; reemplaza la opción Hostinger) |
 | D-03 | Logo: la propuesta tipográfica de la §8.4 es el logo definitivo | Delegado por el responsable |
 | D-04 | Moneda: pesos colombianos (COP) | Respuesta del responsable |
 | D-05 | Se muestran las marcas: campo `brand`, filtro, búsqueda y títulos. Riesgo R-01 aceptado por el negocio | Respuesta del responsable |
@@ -471,7 +475,7 @@ Después, nombres, marcas, precios, tallas, colores y descripciones se completan
 | ID | Pendiente | Bloquea | Cómo se resuelve |
 |---|---|---|---|
 | P-01 | Número de WhatsApp de pedidos e Instagram | El lanzamiento (WhatsApp es el canal de pedido) | Se cargan en *Ajustes de tienda* del admin |
-| P-02 | Confirmar hosting, plan y dominio | F5 (despliegue) | Si no es Hostinger, aplicar la §12.4 |
+| P-02 | Dominio exacto (raíz o subdominio) y si su DNS ya está en Cloudflare | El deploy de producción (`SITE_URL`) | Configurar según §12.1 y §12.3 |
 | P-03 | Precios, marcas, tallas y colores reales por producto | El lanzamiento | Se cargan en el admin después de la importación |
 | P-04 | Textos de marca: frase del hero, barra de anuncios, ciudad, horario, envíos | Nada | Textos provisionales; los de la barra se editan en el admin |
 | P-05 | ¿El repositorio es privado? | La configuración del dueño (§6.5) | Si es privado, invitar al dueño como colaborador |
@@ -481,15 +485,15 @@ Después, nombres, marcas, precios, tallas, colores y descripciones se completan
 | ID | Riesgo | Mitigación |
 |---|---|---|
 | R-01 | **Marcas de terceros.** Las fotos muestran logos y estampados de marcas registradas y la etiqueta "Top Quality". No puedo verificar su procedencia. Mostrar esos nombres en títulos, filtros y metadatos puede generar reclamaciones de marca y retiros del hosting | **Aceptado por el negocio** [D-05]. En la interfaz, las marcas aparecen solo como texto: sin sus logotipos en el diseño del sitio y sin afirmar afiliación con ellas |
-| R-02 | Sin backend, publicar requiere guardar, hacer commit y push, y subir | Despliegue automático (§12.3); guía del dueño (§6.5) |
+| R-02 | Sin backend, publicar requiere guardar, hacer commit y push | Despliegue automático de Cloudflare Pages en cada push (§12); guía del dueño (§6.5) |
 | R-03 | Dos personas editando a la vez pueden pisarse; un conflicto de git en `catalog.json` es difícil de resolver para el dueño | `git pull` antes de editar; aviso del admin si el archivo cambió en disco; acordar un solo editor a la vez |
 | R-04 | El borrador vive en el navegador: se pierde si se borran los datos del sitio | Aviso de cambios sin guardar y descarga .zip como respaldo |
 | R-05 | Las fotos actuales tienen encuadres y proporciones distintas | Recorte 4:5 en tarjeta y foto completa en detalle; recomendar una guía de fotos (fondo y encuadre fijos) |
-| R-06 | En una SPA, WhatsApp e Instagram muestran la misma vista previa para todos los enlaces | `og-image.jpg` global con el logo; prerender por producto en v2 |
+| R-06 | Las apps guardan en caché las vistas previas; un enlace ya compartido puede tardar en reflejar cambios | Imágenes con hash en el nombre; Sharing Debugger de Facebook para forzar la relectura (§12.4) |
 | R-07 | Las versiones mayores recientes (Vite 8, React Router 8, TypeScript 7, Vitest 5, opentype.js 2) pueden traer cambios que no he revisado | Leer las notas de versión en F0; fijar versiones con `package-lock.json` |
 | R-08 | El dueño necesita Node, GitHub Desktop y acceso al repo | Configuración única asistida (§6.5) y `docs/GUIA-ADMIN.md` |
 | R-09 | Cambios subidos a mano al hosting sin pasar por el repo se pierden en el siguiente despliegue | Regla de la §6.1: todo cambio pasa por el repo |
-| R-10 | La regla `.htaccess` y la integración Git de Hostinger no se han probado en una cuenta real | Verificaciones de F0 y F5 (§12.1, §12.3) |
+| R-10 | La respuesta exacta de Pages a `/p/<id>` (servir `p/<id>.html` sin redirección) no está detallada en la doc | Verificación de la §12.4 tras el primer deploy; si redirige, generar `p/<id>/index.html` en su lugar |
 
 ## 17. Plan de implementación
 
@@ -497,12 +501,12 @@ Sin estimaciones de tiempo: se acuerdan al arrancar.
 
 | Fase | Entregable | Criterio de aceptación |
 |---|---|---|
-| F0 · Base | Scaffolding, tokens CSS, fuentes, router (admin solo en DEV), `Logo.tsx` y recursos de marca, `.htaccess`, `check-dist.mjs`, workflow de CI (lint, test, build) | `npm run build` sin errores; `dist/.htaccess` existe; header y footer con el logo en 360 y 1440 px; favicon visible |
+| F0 · Base | Scaffolding, tokens CSS, fuentes, router (admin solo en DEV), `Logo.tsx` y recursos de marca, `_headers`, `check-dist.mjs`, workflow de CI (lint, test, build) | `npm run build` sin errores; `dist/_headers` existe; header y footer con el logo en 360 y 1440 px; favicon visible |
 | F1 · Datos | Esquema Zod, `import-photos.mjs`, `catalog.json` inicial, loader con estados | El catálogo importado pasa la validación; tests del esquema en verde |
 | F2 · Catálogo | Inicio, hero, mosaico de categorías, grilla, chips, búsqueda, filtros (incluida la marca), orden, estado en la URL | RF-01 a RF-07 cumplidos con tests |
 | F3 · Detalle | Galería, tallas, colores, WhatsApp, compartir, favoritos, relacionados, 404 | RF-08 a RF-12; navegación completa por teclado |
 | F4 · Admin | CRUD, marcas con sugerencias, imágenes en el navegador, borrador en IndexedDB, guardar en disco y .zip, importar, ajustes de tienda, `GUIA-ADMIN.md` | Crear, editar y borrar un producto con foto, guardar, hacer push y verlo publicado; RF-14 (el build falla si el admin se cuela) |
-| F5 · Pulido y deploy | Animaciones, accesibilidad, rendimiento, metadatos, `og-image`, despliegue en Hostinger y automatización (§12.3) | RF-13 en el sitio real; Lighthouse móvil ≥ 90; sin errores de consola; revisión en iPhone y Android reales |
+| F5 · Pulido y deploy | Animaciones, accesibilidad, rendimiento, meta para compartir (§12.2), despliegue en Cloudflare Pages con dominio propio (§12) | RF-13 en el sitio real; Lighthouse móvil ≥ 90; sin errores de consola; revisión en iPhone y Android reales |
 
 ## 18. Definición de terminado (v1)
 
@@ -540,12 +544,12 @@ Rama `feat/catalogo-v1`, sin commits todavía.
 
 | Fase | Estado | Cómo se verificó |
 |---|---|---|
-| F0 · Base | Hecha | `npm run build` OK; `dist/.htaccess` presente; logo, favicon, íconos y `og-image.jpg` generados por `npm run brand:assets`; workflow de CI en `.github/workflows/ci.yml` (aún no ejecutado en GitHub) |
+| F0 · Base | Hecha | `npm run build` OK; `dist/_headers` presente; logo, favicon, íconos y `og-image.jpg` generados por `npm run brand:assets`; workflow de CI en `.github/workflows/ci.yml` (aún no ejecutado en GitHub) |
 | F1 · Datos | Hecha | `npm run import:photos`: 56 productos, 9 fotos excluidas (D-07), 12,4 MB de WebP (1200 px ≈ 191 KB, 480 px ≈ 36 KB de media); test que valida el `catalog.json` del proyecto |
 | F2 · Catálogo | Hecha | Playwright sobre el build: búsqueda sin tildes, chips y filtros reflejados en la URL, sin desborde horizontal en 320, 360, 390, 768, 1024 y 1440 px (inicio, detalle, favoritos y 404), sin errores de consola |
 | F3 · Detalle | Hecha | Visor abre y cierra con Escape; favoritos con contador; título por producto; 404 para productos inexistentes |
 | F4 · Admin | Hecha | Playwright en `npm run dev`: edición rápida de precio y marca (con unificación de escritura), validación de oferta, foto procesada en el navegador, borrador restaurado tras recargar, "Ver como cliente", descarga y contenido del .zip, escritura en disco (`writeToProject`) con borrado de huérfanas probada sobre OPFS. En producción `/admin` muestra la 404 y `check-dist` falla si se inyecta la marca del admin en `dist/` (probado) |
-| F5 · Pulido y deploy | Parcial | Animaciones, accesibilidad base y metadatos hechos. Falta el despliegue (P-02), la medición con Lighthouse y la revisión en dispositivos reales |
+| F5 · Pulido y deploy | Parcial | Animaciones, accesibilidad base y meta para compartir hechas: el build genera la meta del inicio, 56 páginas de producto y 56 imágenes JPEG de 1200 × 630, y falla en producción sin `SITE_URL` (probado simulando las variables de Cloudflare). Falta el deploy real (P-02), Lighthouse y dispositivos reales |
 
 Pruebas: 34 (Vitest) en `src/**/*.test.ts(x)`.
 
@@ -554,11 +558,10 @@ Pruebas: 34 (Vitest) en `src/**/*.test.ts(x)`.
 - **opentype.js 2.0** falla al aplicar sustituciones `ccmp` de Playfair (`stringToGlyphs`) y su `Path.toPathData` emite `NaN` en algunos puntos. `build-brand-assets.mjs` mapea carácter → glifo y serializa los trazados por su cuenta.
 - **Datos importados**: nombres y colores son descriptivos y provisionales; marca, precio y tallas quedan vacíos (D-08, P-03). No se infirieron marcas de los logos.
 - **Bundle público**: ≈ 139 KB gzip de JS, sobre todo react-dom, react-router y zod. Sin medir con Lighthouse; si no alcanza ≥ 90 en móvil, la primera opción es validar con `zod/mini`.
-- **`og:image`** usa ruta relativa hasta que exista dominio (P-02); algunos servicios requieren URL absoluta.
 - **Aviso en desarrollo**: React Router muestra "No `HydrateFallback` element provided" al abrir `/admin` aunque la ruta define `HydrateFallback`. Solo en el panel local; no afecta el funcionamiento. Pendiente de investigar.
 
 ### 20.3 Pendiente de verificación manual
 
 - "Guardar en el proyecto" con el selector de carpetas real de Chrome/Edge (la API se probó sobre OPFS, no con el diálogo nativo).
 - Revisión en iPhone y Android reales.
-- Regla `.htaccess` en el hosting real (RF-13) y despliegue (§12).
+- Deploy en Cloudflare Pages y las verificaciones de la §12.4 (incluido RF-13).

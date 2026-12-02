@@ -28,6 +28,15 @@ Node.js `^20.19.0 || >=22.12.0` (Vite 8).
 
 El catálogo vive en `public/catalog/catalog.json` + `public/catalog/images/`. El sitio lo carga en tiempo de ejecución: para cambiar productos basta con publicar esa carpeta; no hace falta recompilar. Se edita con el panel local (`npm run admin`), nunca a mano en el hosting.
 
-## Publicación
+## Publicación (Cloudflare Pages)
 
-Cualquier hosting estático con reescritura a `index.html`. Para Hostinger (Apache/LiteSpeed) se incluye `public/.htaccess`. Subir el contenido de `dist/` a `public_html/`. Detalles y automatización: SPEC §12.
+Proyecto de Cloudflare Pages conectado a este repositorio: cada push a `main` compila y publica.
+
+| Ajuste | Valor |
+|---|---|
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Variable de entorno `SITE_URL` (Production) | `https://<tu-dominio>` sin barra final (obligatoria) |
+| Node | lo fija `.node-version` |
+
+El build genera además las meta para compartir enlaces y una página estática por producto (`scripts/prerender-meta.mjs`). Cabeceras en `public/_headers`. Dominio propio y verificaciones: SPEC §12.

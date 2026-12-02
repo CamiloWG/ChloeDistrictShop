@@ -1,0 +1,17 @@
+# Cloudflare Pages — cabeceras (https://developers.cloudflare.com/pages/configuration/headers/). SPEC §12.1
+# Por defecto Pages envía "Cache-Control: public, max-age=0, must-revalidate" + ETag: el HTML y
+# catalog.json se revalidan siempre, que es lo que queremos. Solo se cachean a largo plazo los
+# archivos cuyo nombre lleva un hash de su contenido (nunca cambian bajo el mismo nombre).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/catalog/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  Cache-Control: public, max-age=31536000, immutable
