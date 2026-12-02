@@ -1,0 +1,85 @@
+/* Construcción según SPEC §8.4 — fs = tamaño de "Chloe" (variable --fs). */
+.logo {
+  --fs: 28px;
+  color: var(--cd-ink);
+  white-space: nowrap;
+}
+
+.dark {
+  color: var(--cd-bone);
+}
+
+.chloe {
+  font: italic 900 var(--fs) / 1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Horizontal */
+.horizontal {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rule {
+  width: 1px;
+  height: calc(var(--fs) * 0.8);
+  margin-inline: calc(var(--fs) * 0.45);
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.district {
+  font: 600 calc(var(--fs) * 0.38) / 1 var(--font-ui);
+  letter-spacing: 0.42em;
+  margin-right: -0.42em;
+  text-transform: uppercase;
+}
+
+/* Apilada */
+.stacked {
+  --fs: 96px;
+  display: inline-grid;
+  justify-self: start;
+  width: max-content;
+}
+
+.stacked .chloe {
+  line-height: 0.9;
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(var(--fs) * 0.1);
+  padding-inline: 0.2em;
+  font: 600 calc(var(--fs) * 0.15) / 1 var(--font-ui);
+}
+
+.dark .spread {
+  color: var(--cd-brass);
+}
+
+/* Monograma */
+.monogram {
+  --size: 48px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  background: var(--cd-ink);
+  color: var(--cd-bone);
+}
+
+.monogram::after {
+  content: '';
+  position: absolute;
+  inset: 6.5%;
+  border: 1px solid var(--cd-brass);
+}
+
+.monogram span {
+  font: italic 900 calc(var(--size) * 0.44) / 1 var(--font-display);
+  letter-spacing: -0.08em;
+  margin-left: -0.08em;
+}

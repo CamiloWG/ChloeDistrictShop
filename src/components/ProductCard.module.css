@@ -1,0 +1,104 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  animation: cd-rise 0.55s var(--ease) both;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cd-sand-100);
+}
+
+.mediaLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover,
+.second {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    transform var(--dur-slow) var(--ease),
+    opacity 0.45s var(--ease),
+    filter var(--dur) var(--ease);
+}
+
+.second {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .card:hover .cover,
+  .card:hover .second {
+    transform: scale(1.03);
+  }
+
+  .card:hover .second {
+    opacity: 1;
+  }
+}
+
+.badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+}
+
+.fav {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.title {
+  font: 500 14px/1.35 var(--font-ui);
+}
+
+.titleLink {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--dur) var(--ease);
+}
+
+.titleLink:hover {
+  background-size: 100% 1px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.dots li {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(17 17 17 / 0.16);
+}
+
+.soldOut .cover,
+.soldOut .second {
+  filter: grayscale(1) contrast(0.9);
+  opacity: 0.75;
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 15px;
+  }
+}

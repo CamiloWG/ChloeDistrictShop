@@ -1,0 +1,1881 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-02T21:56:45.375Z",
+  "store": {
+    "name": "Chloe District",
+    "currency": "COP",
+    "whatsapp": null,
+    "instagram": null,
+    "announcements": [
+      "Nueva colección disponible",
+      "Pedidos por WhatsApp",
+      "Chloe District"
+    ],
+    "showSoldOut": true
+  },
+  "categories": [
+    {
+      "id": "chaquetas",
+      "name": "Chaquetas",
+      "order": 1
+    },
+    {
+      "id": "rompevientos",
+      "name": "Rompevientos",
+      "order": 2
+    },
+    {
+      "id": "hoodies",
+      "name": "Hoodies",
+      "order": 3
+    },
+    {
+      "id": "busos",
+      "name": "Busos",
+      "order": 4
+    },
+    {
+      "id": "chalecos",
+      "name": "Chalecos",
+      "order": 5
+    },
+    {
+      "id": "polos",
+      "name": "Polos",
+      "order": 6
+    },
+    {
+      "id": "conjuntos-polo",
+      "name": "Conjuntos polo",
+      "order": 7
+    },
+    {
+      "id": "conjuntos",
+      "name": "Conjuntos",
+      "order": 8
+    },
+    {
+      "id": "accesorios",
+      "name": "Accesorios",
+      "order": 9
+    }
+  ],
+  "products": [
+    {
+      "id": "chaqueta-acolchada-negra",
+      "name": "Chaqueta acolchada negra",
+      "brand": null,
+      "categoryId": "chaquetas",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaqueta-acolchada-negra-f9d7dc85.webp",
+          "srcSm": "images/chaqueta-acolchada-negra-f9d7dc85-sm.webp",
+          "alt": "Chaqueta acolchada negra",
+          "width": 1078,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "chaqueta-acolchada-con-monograma",
+      "name": "Chaqueta acolchada con monograma",
+      "brand": null,
+      "categoryId": "chaquetas",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaqueta-acolchada-con-monograma-a1d5175e.webp",
+          "srcSm": "images/chaqueta-acolchada-con-monograma-a1d5175e-sm.webp",
+          "alt": "Chaqueta acolchada con monograma",
+          "width": 1050,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris oscuro",
+          "hex": "#3a4250"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "rompevientos-rojo-con-logo-en-la-espalda",
+      "name": "Rompevientos rojo con logo en la espalda",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-rojo-con-logo-en-la-espalda-b4c48322.webp",
+          "srcSm": "images/rompevientos-rojo-con-logo-en-la-espalda-b4c48322-sm.webp",
+          "alt": "Rompevientos rojo con logo en la espalda",
+          "width": 1142,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "rompevientos-monograma-gris",
+      "name": "Rompevientos monograma gris",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-monograma-gris-3d038153.webp",
+          "srcSm": "images/rompevientos-monograma-gris-3d038153-sm.webp",
+          "alt": "Rompevientos monograma gris",
+          "width": 1181,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris oscuro",
+          "hex": "#3a4250"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "rompevientos-monograma-camel",
+      "name": "Rompevientos monograma camel",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-monograma-camel-5d6e7fc0.webp",
+          "srcSm": "images/rompevientos-monograma-camel-5d6e7fc0-sm.webp",
+          "alt": "Rompevientos monograma camel",
+          "width": 1137,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Camel",
+          "hex": "#b9855e"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "rompevientos-negro-con-logo-en-la-espalda",
+      "name": "Rompevientos negro con logo en la espalda",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-negro-con-logo-en-la-espalda-3396195d.webp",
+          "srcSm": "images/rompevientos-negro-con-logo-en-la-espalda-3396195d-sm.webp",
+          "alt": "Rompevientos negro con logo en la espalda",
+          "width": 1143,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 4
+    },
+    {
+      "id": "rompevientos-de-cuadros",
+      "name": "Rompevientos de cuadros",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-de-cuadros-96f9228f.webp",
+          "srcSm": "images/rompevientos-de-cuadros-96f9228f-sm.webp",
+          "alt": "Rompevientos de cuadros",
+          "width": 1143,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Café",
+          "hex": "#7a5236"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 5
+    },
+    {
+      "id": "rompevientos-negro-con-franja-roja",
+      "name": "Rompevientos negro con franja roja",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-negro-con-franja-roja-18fd80b1.webp",
+          "srcSm": "images/rompevientos-negro-con-franja-roja-18fd80b1-sm.webp",
+          "alt": "Rompevientos negro con franja roja",
+          "width": 1179,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 6
+    },
+    {
+      "id": "rompevientos-monograma-azul-oscuro",
+      "name": "Rompevientos monograma azul oscuro",
+      "brand": null,
+      "categoryId": "rompevientos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/rompevientos-monograma-azul-oscuro-c0d3a1e8.webp",
+          "srcSm": "images/rompevientos-monograma-azul-oscuro-c0d3a1e8-sm.webp",
+          "alt": "Rompevientos monograma azul oscuro",
+          "width": 1194,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul marino",
+          "hex": "#1b2a55"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 7
+    },
+    {
+      "id": "hoodie-crema-con-letras-goticas",
+      "name": "Hoodie crema con letras góticas",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-crema-con-letras-goticas-7c6213d2.webp",
+          "srcSm": "images/hoodie-crema-con-letras-goticas-7c6213d2-sm.webp",
+          "alt": "Hoodie crema con letras góticas",
+          "width": 1200,
+          "height": 1160
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Crema",
+          "hex": "#efe3c2"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "hoodie-con-estampado-repetido",
+      "name": "Hoodie con estampado repetido",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-con-estampado-repetido-2123efbf.webp",
+          "srcSm": "images/hoodie-con-estampado-repetido-2123efbf-sm.webp",
+          "alt": "Hoodie con estampado repetido",
+          "width": 900,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "hoodie-con-logo-frontal",
+      "name": "Hoodie con logo frontal",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-con-logo-frontal-7ca43572.webp",
+          "srcSm": "images/hoodie-con-logo-frontal-7ca43572-sm.webp",
+          "alt": "Hoodie con logo frontal",
+          "width": 1200,
+          "height": 1101
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Crema",
+          "hex": "#efe3c2"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "hoodie-negro-con-pedreria",
+      "name": "Hoodie negro con pedrería",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-negro-con-pedreria-8fb2b29c.webp",
+          "srcSm": "images/hoodie-negro-con-pedreria-8fb2b29c-sm.webp",
+          "alt": "Hoodie negro con pedrería",
+          "width": 1200,
+          "height": 1173
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 4
+    },
+    {
+      "id": "hoodie-negro-con-calavera-de-pedreria",
+      "name": "Hoodie negro con calavera de pedrería",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-negro-con-calavera-de-pedreria-92576173.webp",
+          "srcSm": "images/hoodie-negro-con-calavera-de-pedreria-92576173-sm.webp",
+          "alt": "Hoodie negro con calavera de pedrería",
+          "width": 1200,
+          "height": 1143
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 5
+    },
+    {
+      "id": "hoodie-negro-con-cruces",
+      "name": "Hoodie negro con cruces",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-negro-con-cruces-dcbfea74.webp",
+          "srcSm": "images/hoodie-negro-con-cruces-dcbfea74-sm.webp",
+          "alt": "Hoodie negro con cruces",
+          "width": 1200,
+          "height": 1176
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 6
+    },
+    {
+      "id": "hoodie-con-letras-de-pedreria",
+      "name": "Hoodie con letras de pedrería",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-con-letras-de-pedreria-768762e9.webp",
+          "srcSm": "images/hoodie-con-letras-de-pedreria-768762e9-sm.webp",
+          "alt": "Hoodie con letras de pedrería",
+          "width": 1200,
+          "height": 1181
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul marino",
+          "hex": "#1b2a55"
+        },
+        {
+          "name": "Crema",
+          "hex": "#efe3c2"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 7
+    },
+    {
+      "id": "hoodie-con-logo-de-herradura",
+      "name": "Hoodie con logo de herradura",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-con-logo-de-herradura-6f7a4895.webp",
+          "srcSm": "images/hoodie-con-logo-de-herradura-6f7a4895-sm.webp",
+          "alt": "Hoodie con logo de herradura",
+          "width": 1161,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        },
+        {
+          "name": "Azul rey",
+          "hex": "#2a55c8"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 8
+    },
+    {
+      "id": "hoodie-blanco-con-franjas-negras",
+      "name": "Hoodie blanco con franjas negras",
+      "brand": null,
+      "categoryId": "hoodies",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/hoodie-blanco-con-franjas-negras-61b4e532.webp",
+          "srcSm": "images/hoodie-blanco-con-franjas-negras-61b4e532-sm.webp",
+          "alt": "Hoodie blanco con franjas negras",
+          "width": 669,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Blanco",
+          "hex": "#f4f2ee"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 9
+    },
+    {
+      "id": "buso-cuello-redondo-con-logo",
+      "name": "Buso cuello redondo con logo",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-cuello-redondo-con-logo-6e52428b.webp",
+          "srcSm": "images/buso-cuello-redondo-con-logo-6e52428b-sm.webp",
+          "alt": "Buso cuello redondo con logo",
+          "width": 1134,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Gris",
+          "hex": "#9a9a9a"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "chaqueta-deportiva-azul-cielo",
+      "name": "Chaqueta deportiva azul cielo",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaqueta-deportiva-azul-cielo-1f921ad5.webp",
+          "srcSm": "images/chaqueta-deportiva-azul-cielo-1f921ad5-sm.webp",
+          "alt": "Chaqueta deportiva azul cielo",
+          "width": 729,
+          "height": 1173
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul cielo",
+          "hex": "#9db8e0"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "buso-con-letras-arqueadas",
+      "name": "Buso con letras arqueadas",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-con-letras-arqueadas-9aa29b8a.webp",
+          "srcSm": "images/buso-con-letras-arqueadas-9aa29b8a-sm.webp",
+          "alt": "Buso con letras arqueadas",
+          "width": 1200,
+          "height": 956
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Blanco",
+          "hex": "#f4f2ee"
+        },
+        {
+          "name": "Oliva",
+          "hex": "#5c5c43"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "buso-monograma-con-bolsillo",
+      "name": "Buso monograma con bolsillo",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-monograma-con-bolsillo-681e876a.webp",
+          "srcSm": "images/buso-monograma-con-bolsillo-681e876a-sm.webp",
+          "alt": "Buso monograma con bolsillo",
+          "width": 1200,
+          "height": 998
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Camel",
+          "hex": "#b9855e"
+        },
+        {
+          "name": "Gris oscuro",
+          "hex": "#3a4250"
+        },
+        {
+          "name": "Blanco",
+          "hex": "#f4f2ee"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 4
+    },
+    {
+      "id": "buso-con-franja-en-el-pecho",
+      "name": "Buso con franja en el pecho",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-con-franja-en-el-pecho-b5d18955.webp",
+          "srcSm": "images/buso-con-franja-en-el-pecho-b5d18955-sm.webp",
+          "alt": "Buso con franja en el pecho",
+          "width": 1200,
+          "height": 1059
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris claro",
+          "hex": "#cfcfcf"
+        },
+        {
+          "name": "Verde",
+          "hex": "#1e7a45"
+        },
+        {
+          "name": "Azul cielo",
+          "hex": "#9db8e0"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 5
+    },
+    {
+      "id": "buso-gris-con-cuello-polo",
+      "name": "Buso gris con cuello polo",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-gris-con-cuello-polo-2c1fbc24.webp",
+          "srcSm": "images/buso-gris-con-cuello-polo-2c1fbc24-sm.webp",
+          "alt": "Buso gris con cuello polo",
+          "width": 744,
+          "height": 1152
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris claro",
+          "hex": "#cfcfcf"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 6
+    },
+    {
+      "id": "buso-con-logo-en-letra-cursiva",
+      "name": "Buso con logo en letra cursiva",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-con-logo-en-letra-cursiva-5fe75621.webp",
+          "srcSm": "images/buso-con-logo-en-letra-cursiva-5fe75621-sm.webp",
+          "alt": "Buso con logo en letra cursiva",
+          "width": 1116,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Gris",
+          "hex": "#9a9a9a"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 7
+    },
+    {
+      "id": "buso-con-mangas-en-bloque-de-color",
+      "name": "Buso con mangas en bloque de color",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-con-mangas-en-bloque-de-color-cb4b2e35.webp",
+          "srcSm": "images/buso-con-mangas-en-bloque-de-color-cb4b2e35-sm.webp",
+          "alt": "Buso con mangas en bloque de color",
+          "width": 1119,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Azul rey",
+          "hex": "#2a55c8"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 8
+    },
+    {
+      "id": "chaqueta-deportiva-con-cinta-en-las-mangas",
+      "name": "Chaqueta deportiva con cinta en las mangas",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaqueta-deportiva-con-cinta-en-las-mangas-8ea05e5a.webp",
+          "srcSm": "images/chaqueta-deportiva-con-cinta-en-las-mangas-8ea05e5a-sm.webp",
+          "alt": "Chaqueta deportiva con cinta en las mangas",
+          "width": 1200,
+          "height": 1016
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul marino",
+          "hex": "#1b2a55"
+        },
+        {
+          "name": "Caqui",
+          "hex": "#9c9478"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 9
+    },
+    {
+      "id": "buso-con-dinosaurio-bordado",
+      "name": "Buso con dinosaurio bordado",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/buso-con-dinosaurio-bordado-4dcf2fce.webp",
+          "srcSm": "images/buso-con-dinosaurio-bordado-4dcf2fce-sm.webp",
+          "alt": "Buso con dinosaurio bordado",
+          "width": 1200,
+          "height": 975
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris",
+          "hex": "#9a9a9a"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Blanco",
+          "hex": "#f4f2ee"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 10
+    },
+    {
+      "id": "chaqueta-deportiva-con-franjas",
+      "name": "Chaqueta deportiva con franjas",
+      "brand": null,
+      "categoryId": "busos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaqueta-deportiva-con-franjas-56528c8a.webp",
+          "srcSm": "images/chaqueta-deportiva-con-franjas-56528c8a-sm.webp",
+          "alt": "Chaqueta deportiva con franjas",
+          "width": 1200,
+          "height": 1024
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Verde",
+          "hex": "#1e7a45"
+        },
+        {
+          "name": "Azul marino",
+          "hex": "#1b2a55"
+        },
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 11
+    },
+    {
+      "id": "chaleco-acolchado-negro-con-parche",
+      "name": "Chaleco acolchado negro con parche",
+      "brand": null,
+      "categoryId": "chalecos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaleco-acolchado-negro-con-parche-35a48865.webp",
+          "srcSm": "images/chaleco-acolchado-negro-con-parche-35a48865-sm.webp",
+          "alt": "Chaleco acolchado negro con parche",
+          "width": 1149,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "chaleco-acolchado-negro",
+      "name": "Chaleco acolchado negro",
+      "brand": null,
+      "categoryId": "chalecos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaleco-acolchado-negro-9871cf26.webp",
+          "srcSm": "images/chaleco-acolchado-negro-9871cf26-sm.webp",
+          "alt": "Chaleco acolchado negro",
+          "width": 1083,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "chaleco-acolchado-hexagonal",
+      "name": "Chaleco acolchado hexagonal",
+      "brand": null,
+      "categoryId": "chalecos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/chaleco-acolchado-hexagonal-9e8e6e69.webp",
+          "srcSm": "images/chaleco-acolchado-hexagonal-9e8e6e69-sm.webp",
+          "alt": "Chaleco acolchado hexagonal",
+          "width": 1184,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Oliva",
+          "hex": "#5c5c43"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "polo-monograma-con-cuello-en-contraste",
+      "name": "Polo monograma con cuello en contraste",
+      "brand": null,
+      "categoryId": "polos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/polo-monograma-con-cuello-en-contraste-9bff2154.webp",
+          "srcSm": "images/polo-monograma-con-cuello-en-contraste-9bff2154-sm.webp",
+          "alt": "Polo monograma con cuello en contraste",
+          "width": 1200,
+          "height": 932
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Azul",
+          "hex": "#2340a8"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "polo-estampado-con-cuello-blanco",
+      "name": "Polo estampado con cuello blanco",
+      "brand": null,
+      "categoryId": "polos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/polo-estampado-con-cuello-blanco-899f08d8.webp",
+          "srcSm": "images/polo-estampado-con-cuello-blanco-899f08d8-sm.webp",
+          "alt": "Polo estampado con cuello blanco",
+          "width": 1200,
+          "height": 914
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Verde",
+          "hex": "#1e7a45"
+        },
+        {
+          "name": "Gris oscuro",
+          "hex": "#3a4250"
+        },
+        {
+          "name": "Azul",
+          "hex": "#2340a8"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "polo-estampado-geometrico",
+      "name": "Polo estampado geométrico",
+      "brand": null,
+      "categoryId": "polos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/polo-estampado-geometrico-40fa71a7.webp",
+          "srcSm": "images/polo-estampado-geometrico-40fa71a7-sm.webp",
+          "alt": "Polo estampado geométrico",
+          "width": 1200,
+          "height": 842
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul cielo",
+          "hex": "#9db8e0"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Verde",
+          "hex": "#1e7a45"
+        },
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "polo-de-cuadros",
+      "name": "Polo de cuadros",
+      "brand": null,
+      "categoryId": "polos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/polo-de-cuadros-c3d262fc.webp",
+          "srcSm": "images/polo-de-cuadros-c3d262fc-sm.webp",
+          "alt": "Polo de cuadros",
+          "width": 1200,
+          "height": 1062
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Turquesa",
+          "hex": "#1e9bd7"
+        },
+        {
+          "name": "Beige",
+          "hex": "#c8b08c"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 4
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-monograma-azul",
+      "name": "Conjunto polo y pantalón monograma azul",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-monograma-azul-bc778d5f.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-monograma-azul-bc778d5f-sm.webp",
+          "alt": "Conjunto polo y pantalón monograma azul",
+          "width": 1166,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul",
+          "hex": "#2340a8"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-monograma-negro",
+      "name": "Conjunto polo y pantalón monograma negro",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-monograma-negro-a1094abb.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-monograma-negro-a1094abb-sm.webp",
+          "alt": "Conjunto polo y pantalón monograma negro",
+          "width": 1200,
+          "height": 1089
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-de-cuadros-beige",
+      "name": "Conjunto polo y pantalón de cuadros beige",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-de-cuadros-beige-c0ee099f.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-de-cuadros-beige-c0ee099f-sm.webp",
+          "alt": "Conjunto polo y pantalón de cuadros beige",
+          "width": 1114,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Beige",
+          "hex": "#c8b08c"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-de-cuadros-turquesa",
+      "name": "Conjunto polo y pantalón de cuadros turquesa",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-de-cuadros-turquesa-27846923.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-de-cuadros-turquesa-27846923-sm.webp",
+          "alt": "Conjunto polo y pantalón de cuadros turquesa",
+          "width": 1164,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Turquesa",
+          "hex": "#1e9bd7"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 4
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-estampado-azul",
+      "name": "Conjunto polo y pantalón estampado azul",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-estampado-azul-a87ce79e.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-estampado-azul-a87ce79e-sm.webp",
+          "alt": "Conjunto polo y pantalón estampado azul",
+          "width": 1200,
+          "height": 1198
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Azul rey",
+          "hex": "#2a55c8"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 5
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-estampado-verde",
+      "name": "Conjunto polo y pantalón estampado verde",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-estampado-verde-019ab32a.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-estampado-verde-019ab32a-sm.webp",
+          "alt": "Conjunto polo y pantalón estampado verde",
+          "width": 1191,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Verde",
+          "hex": "#1e7a45"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 6
+    },
+    {
+      "id": "conjunto-polo-y-pantalon-estampado-rojo",
+      "name": "Conjunto polo y pantalón estampado rojo",
+      "brand": null,
+      "categoryId": "conjuntos-polo",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-polo-y-pantalon-estampado-rojo-2f0a0d8b.webp",
+          "srcSm": "images/conjunto-polo-y-pantalon-estampado-rojo-2f0a0d8b-sm.webp",
+          "alt": "Conjunto polo y pantalón estampado rojo",
+          "width": 1200,
+          "height": 1125
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 7
+    },
+    {
+      "id": "conjunto-camiseta-gris-y-short-negro",
+      "name": "Conjunto camiseta gris y short negro",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-camiseta-gris-y-short-negro-9b56bdad.webp",
+          "srcSm": "images/conjunto-camiseta-gris-y-short-negro-9b56bdad-sm.webp",
+          "alt": "Conjunto camiseta gris y short negro",
+          "width": 1167,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris",
+          "hex": "#9a9a9a"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 1
+    },
+    {
+      "id": "conjunto-con-logo-repetido",
+      "name": "Conjunto con logo repetido",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-con-logo-repetido-a9e7d991.webp",
+          "srcSm": "images/conjunto-con-logo-repetido-a9e7d991-sm.webp",
+          "alt": "Conjunto con logo repetido",
+          "width": 1163,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris claro",
+          "hex": "#cfcfcf"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 2
+    },
+    {
+      "id": "conjunto-camiseta-blanca-y-short-negro",
+      "name": "Conjunto camiseta blanca y short negro",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-camiseta-blanca-y-short-negro-075b5633.webp",
+          "srcSm": "images/conjunto-camiseta-blanca-y-short-negro-075b5633-sm.webp",
+          "alt": "Conjunto camiseta blanca y short negro",
+          "width": 1154,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Blanco",
+          "hex": "#f4f2ee"
+        },
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 3
+    },
+    {
+      "id": "conjunto-negro-con-cruces",
+      "name": "Conjunto negro con cruces",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-negro-con-cruces-407e5dda.webp",
+          "srcSm": "images/conjunto-negro-con-cruces-407e5dda-sm.webp",
+          "alt": "Conjunto negro con cruces",
+          "width": 1152,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 4
+    },
+    {
+      "id": "conjunto-camiseta-estampada-y-short-gris",
+      "name": "Conjunto camiseta estampada y short gris",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-camiseta-estampada-y-short-gris-1680e183.webp",
+          "srcSm": "images/conjunto-camiseta-estampada-y-short-gris-1680e183-sm.webp",
+          "alt": "Conjunto camiseta estampada y short gris",
+          "width": 1193,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Gris",
+          "hex": "#9a9a9a"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 5
+    },
+    {
+      "id": "conjunto-monograma-gris-oscuro",
+      "name": "Conjunto monograma gris oscuro",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-monograma-gris-oscuro-803772ee.webp",
+          "srcSm": "images/conjunto-monograma-gris-oscuro-803772ee-sm.webp",
+          "alt": "Conjunto monograma gris oscuro",
+          "width": 1200,
+          "height": 1139
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Gris oscuro",
+          "hex": "#3a4250"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 6
+    },
+    {
+      "id": "conjunto-rojo-camiseta-y-short",
+      "name": "Conjunto rojo camiseta y short",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-rojo-camiseta-y-short-a11d44c5.webp",
+          "srcSm": "images/conjunto-rojo-camiseta-y-short-a11d44c5-sm.webp",
+          "alt": "Conjunto rojo camiseta y short",
+          "width": 1200,
+          "height": 1175
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Rojo",
+          "hex": "#b3122b"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 7
+    },
+    {
+      "id": "conjunto-monograma-camel",
+      "name": "Conjunto monograma camel",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-monograma-camel-2b959533.webp",
+          "srcSm": "images/conjunto-monograma-camel-2b959533-sm.webp",
+          "alt": "Conjunto monograma camel",
+          "width": 1200,
+          "height": 1175
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Camel",
+          "hex": "#b9855e"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 8
+    },
+    {
+      "id": "conjunto-negro-con-estampado-y-tachas",
+      "name": "Conjunto negro con estampado y tachas",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-negro-con-estampado-y-tachas-226f024c.webp",
+          "srcSm": "images/conjunto-negro-con-estampado-y-tachas-226f024c-sm.webp",
+          "alt": "Conjunto negro con estampado y tachas",
+          "width": 1200,
+          "height": 1181
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 9
+    },
+    {
+      "id": "conjunto-negro-con-logo",
+      "name": "Conjunto negro con logo",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-negro-con-logo-6cbe7a13.webp",
+          "srcSm": "images/conjunto-negro-con-logo-6cbe7a13-sm.webp",
+          "alt": "Conjunto negro con logo",
+          "width": 1200,
+          "height": 1199
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 10
+    },
+    {
+      "id": "conjunto-camiseta-negra-y-short-gris",
+      "name": "Conjunto camiseta negra y short gris",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-camiseta-negra-y-short-gris-ec539070.webp",
+          "srcSm": "images/conjunto-camiseta-negra-y-short-gris-ec539070-sm.webp",
+          "alt": "Conjunto camiseta negra y short gris",
+          "width": 1199,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        },
+        {
+          "name": "Gris",
+          "hex": "#9a9a9a"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 11
+    },
+    {
+      "id": "conjunto-negro-con-parche-rojo",
+      "name": "Conjunto negro con parche rojo",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-negro-con-parche-rojo-79664c51.webp",
+          "srcSm": "images/conjunto-negro-con-parche-rojo-79664c51-sm.webp",
+          "alt": "Conjunto negro con parche rojo",
+          "width": 1176,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 12
+    },
+    {
+      "id": "conjunto-negro-con-logo-en-caja",
+      "name": "Conjunto negro con logo en caja",
+      "brand": null,
+      "categoryId": "conjuntos",
+      "price": null,
+      "compareAtPrice": null,
+      "description": "",
+      "images": [
+        {
+          "src": "images/conjunto-negro-con-logo-en-caja-3e2a294b.webp",
+          "srcSm": "images/conjunto-negro-con-logo-en-caja-3e2a294b-sm.webp",
+          "alt": "Conjunto negro con logo en caja",
+          "width": 1185,
+          "height": 1200
+        }
+      ],
+      "sizes": [],
+      "colors": [
+        {
+          "name": "Negro",
+          "hex": "#141414"
+        }
+      ],
+      "badge": null,
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T21:56:39.456Z",
+      "order": 13
+    }
+  ]
+}

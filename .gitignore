@@ -1,3 +1,25 @@
-
+# Fotos originales (no versionadas; las optimizadas viven en public/catalog/images)
 Chloe District/
 
+# Dependencias y builds
+node_modules
+dist
+dist-ssr
+*.local
+coverage
+
+# Variables de entorno y credenciales
+.env
+.env.*
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor / SO
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?

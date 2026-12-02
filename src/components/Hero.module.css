@@ -1,0 +1,158 @@
+.hero {
+  overflow: hidden;
+  background: var(--cd-ink);
+  color: var(--cd-bone);
+}
+
+.inner {
+  display: grid;
+  gap: 36px;
+  padding-top: 44px;
+  padding-bottom: 52px;
+}
+
+.copy {
+  animation: cd-rise 0.7s var(--ease) both;
+}
+
+.eyebrow {
+  color: var(--cd-brass);
+}
+
+.title {
+  margin-top: 14px;
+  font: italic 900 clamp(3.25rem, 13vw, 7.5rem) / 0.92 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.title span {
+  display: block;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.title em {
+  display: block;
+  color: var(--cd-red);
+}
+
+.sub {
+  max-width: 42ch;
+  margin-top: 18px;
+  color: var(--cd-text-on-dark-muted);
+  font-size: 15px;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.collage {
+  position: relative;
+  height: 320px;
+}
+
+.polaroid {
+  position: absolute;
+  width: 52%;
+  padding: 8px 8px 32px;
+  background: var(--cd-bone);
+  box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.8);
+  animation: drop 0.9s calc(0.15s + var(--i) * 0.12s) var(--ease) both;
+  transition: transform var(--dur-slow) var(--ease);
+}
+
+.polaroid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  left: 10px;
+  bottom: 9px;
+  color: var(--cd-ink);
+  font: italic 700 13px/1 var(--font-display);
+}
+
+.polaroid:nth-child(1) {
+  left: 0;
+  top: 24px;
+  transform: rotate(-6deg);
+}
+
+.polaroid:nth-child(2) {
+  left: 25%;
+  top: 0;
+  z-index: 2;
+  transform: rotate(3deg);
+}
+
+.polaroid:nth-child(3) {
+  right: 0;
+  top: 44px;
+  transform: rotate(-2deg);
+}
+
+.collage[data-count='1'] .polaroid {
+  left: 22%;
+}
+
+@media (hover: hover) {
+  .polaroid:hover {
+    z-index: 3;
+    transform: rotate(0deg) translateY(-8px) scale(1.03);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@media (min-width: 640px) {
+  .collage {
+    height: 440px;
+  }
+
+  .polaroid {
+    width: 40%;
+  }
+
+  .polaroid:nth-child(2) {
+    left: 30%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inner {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    min-height: 580px;
+    padding-top: 72px;
+    padding-bottom: 84px;
+  }
+
+  .sub {
+    font-size: 17px;
+  }
+
+  .collage {
+    height: 480px;
+  }
+
+  .polaroid {
+    width: 46%;
+  }
+
+  .polaroid:nth-child(2) {
+    left: 27%;
+  }
+}
