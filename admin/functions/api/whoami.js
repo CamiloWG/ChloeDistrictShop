@@ -34,4 +34,6 @@ export async function onRequestGet({ request }) {
     },
     { headers: { 'Cache-Control': 'no-store' } },
   )
+
+  // Prueba admin
 }
