@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Prueba de acceso — Panel Chloe District</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f7f3ec; color: #111; font: 16px/1.5 system-ui, sans-serif; }
+      main { width: min(640px, calc(100% - 32px)); padding: 32px; background: #fff; border-top: 4px solid #b3122b; }
+      h1 { margin: 0 0 8px; font: italic 900 28px/1.1 Georgia, serif; }
+      p { color: #6b6155; }
+      button { margin-top: 8px; padding: 12px 20px; border: 0; background: #111; color: #f7f3ec; font: 600 14px system-ui; cursor: pointer; }
+      pre { margin-top: 16px; padding: 16px; background: #efe6d8; overflow: auto; font-size: 13px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Prueba de acceso al panel</h1>
+      <p>
+        Si ves esta página en <strong>admin.chloedistrict.com</strong>, Cloudflare Access te dejó entrar.
+        El botón consulta la función <code>/api/whoami</code> para confirmar que también recibe tu credencial.
+      </p>
+      <button type="button" id="check">Consultar /api/whoami</button>
+      <pre id="out">Sin consultar.</pre>
+    </main>
+    <script>
+      document.getElementById('check').addEventListener('click', async () => {
+        const out = document.getElementById('out')
+        out.textContent = 'Consultando…'
+        try {
+          const res = await fetch('/api/whoami', { credentials: 'same-origin' })
+          const type = res.headers.get('content-type') || ''
+          out.textContent = `HTTP ${res.status}\n` + (type.includes('json') ? JSON.stringify(await res.json(), null, 2) : (await res.text()).slice(0, 400))
+        } catch (error) {
+          out.textContent = 'Error: ' + error.message
+        }
+      })
+    </script>
+  </body>
+</html>
