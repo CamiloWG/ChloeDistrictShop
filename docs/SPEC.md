@@ -2,31 +2,32 @@
 
 | | |
 |---|---|
-| **Estado** | Borrador v0.1 — pendiente de revisión y de las preguntas de la §15 |
+| **Estado** | **En desarrollo** · v0.3 — F0 a F4 implementadas; F5 parcial (ver §20) |
 | **Fecha** | 2026-12-02 |
 | **Responsable** | Camilo Madero |
 | **Repositorio** | `github.com/CamiloWG/ChloeDistrictShop` |
 | **Vista previa del diseño** | [`docs/design-preview.html`](./design-preview.html) (abrir en el navegador) |
 
-Convención del documento: lo marcado **[Supuesto]** no está confirmado y debe validarse; lo marcado **[Pendiente P-xx]** depende de una pregunta abierta de la §15.
+Convención: **[D-xx]** remite a una decisión tomada (§15.1); **[P-xx]** a un pendiente que no bloquea el inicio (§15.2); **[Verificar]** marca algo que no he podido comprobar y debe confirmarse en la fase indicada.
 
 ---
 
 ## 1. Objetivo
 
-Construir una página web tipo catálogo para **Chloe District** donde cualquier visitante vea los productos (ropa) con fotos, precio, tallas y colores, y pueda pedir un producto por WhatsApp. Debe ser llamativa, agradable, responsive, llevar el logo *Chloe District* y funcionar **exclusivamente en el frontend**.
+Construir una página web tipo catálogo para **Chloe District** donde cualquier visitante vea los productos (ropa) con fotos, marca, precio, tallas y colores, y pueda pedir un producto por WhatsApp. Debe ser llamativa, agradable, responsive, llevar el logo *Chloe District* y funcionar **exclusivamente en el frontend**.
 
-El dueño del catálogo debe poder **agregar, editar y eliminar productos** sin tocar código, respetando la restricción de "solo frontend" (ver §6).
+Quien mantiene el catálogo (el desarrollador o el dueño, cada uno desde su computador) debe poder **agregar, editar y eliminar productos** sin tocar código y **sin que exista un panel de administración público** (§6).
 
 ## 2. Alcance
 
 **Incluye (v1)**
 
-- Catálogo público: inicio, listado por categorías, búsqueda, filtros, orden y detalle de producto.
-- Pedido por WhatsApp con mensaje prellenado (enlace `wa.me`; no es una integración, es un enlace).
+- Catálogo público: inicio, listado por categorías, búsqueda, filtros (incluida la marca), orden y detalle de producto.
+- Pedido por WhatsApp con mensaje prellenado (enlace `wa.me`; es un enlace, no una integración).
 - Favoritos guardados en el dispositivo del visitante.
-- Panel `/admin` para gestionar productos y categorías, con publicación por archivos.
+- Panel `/admin` **solo local**: no forma parte del build publicado [D-01].
 - Script local de importación inicial de las fotos de `Chloe District/`.
+- Logo definitivo y recursos de marca (favicon, ícono, imagen para compartir) [D-03].
 - Diseño responsive, accesible (WCAG 2.2 AA) y con la identidad visual de la §8.
 
 **No incluye (v1)**
@@ -34,120 +35,132 @@ El dueño del catálogo debe poder **agregar, editar y eliminar productos** sin 
 - Carrito, checkout, pagos, inventario por unidades, cuentas de usuario.
 - Backend, base de datos, CMS, Firebase, Google Sheets o cualquier API propia o de terceros en tiempo de ejecución.
 - Modo oscuro conmutable (la marca ya usa secciones oscuras; se puede evaluar en v2).
-- Previsualización por producto al compartir enlaces (Open Graph por producto). Ver riesgo R-06.
+- Vista previa distinta por producto al compartir enlaces (Open Graph por producto). Ver R-06.
 
 ## 3. Restricción "solo frontend": qué significa aquí
 
-1. El sitio es un **build estático** (HTML + JS + CSS + JSON + imágenes) servido por cualquier hosting estático. Servir archivos no es un backend.
+1. El sitio publicado es un **build estático** (HTML + JS + CSS + JSON + imágenes) servido por un hosting estático. Servir archivos no es un backend.
 2. No hay servidor propio, ni base de datos, ni servicios externos que el sitio consulte en tiempo de ejecución. Las fuentes tipográficas se empaquetan con el sitio (no se cargan desde Google Fonts).
-3. Las herramientas que corren **solo en la máquina del desarrollador** (Vite, el script de importación con `sharp`, tests) no forman parte del sitio publicado.
-4. **Consecuencia inevitable:** sin backend, un cambio hecho en un navegador no puede llegar por sí solo a los demás visitantes. Siempre existirá un paso de **publicar** (subir los archivos actualizados al hosting). La §6 diseña ese paso para que sea lo más simple posible.
+3. Las herramientas que corren **solo en el computador de quien desarrolla o edita** (Vite, el panel `/admin`, el script de importación, los tests) no forman parte del sitio publicado.
+4. **Consecuencia inevitable:** sin backend, un cambio en el catálogo no llega solo a los visitantes. Siempre hay un paso de **publicar** (subir los archivos actualizados al hosting). La §6 lo reduce a guardar, hacer commit y push; con el despliegue automático de la §12.3, el push basta.
 
 ## 4. Inventario observado en `Chloe District/`
 
-Revisé las 65 fotos. Todas son JPEG de 1080–1600 px de lado mayor (22 MB en total). La carpeta está en `.gitignore`, así que **no está versionada**: las imágenes optimizadas que use la web sí se versionarán en `public/catalog/images/`.
+Revisé las 65 fotos: JPEG de 1080 a 1600 px de lado mayor, 22 MB en total. La carpeta está en `.gitignore`, así que **no está versionada**; las imágenes optimizadas que use la web sí se versionan en `public/catalog/images/`.
 
-| Carpeta / archivo | Fotos | Contenido observado | Categoría propuesta |
+Categorías confirmadas [D-06]:
+
+| Carpeta / archivo | Fotos | Contenido observado | Categoría |
 |---|---|---|---|
 | `𝐂𝐇𝐀𝐋𝐄𝐂𝐎 1/2/3.jpeg` (raíz) | 3 | Chalecos acolchados negro y oliva | Chalecos |
 | `𝑪𝑯𝑨𝑸𝑼𝑬𝑻𝑨 𝑻𝑶𝑷 𝑸𝑼𝑨𝑳𝑰𝑻𝒀 1/2.jpeg` (raíz) | 2 | Chaquetas acolchadas (puffer) negras | Chaquetas |
-| `𝐆𝐋𝐎𝐁𝐎 𝐒𝐔𝐏𝐑𝐄𝐌𝐄.jpeg` (raíz) | 1 | Pieza promocional vertical con texto, no foto de producto | Accesorios |
-| `ᴄʜᴀǫᴜᴇᴛᴀ ʀᴏᴍᴘᴇ ᴠɪᴇɴᴛᴏꜱ/` | 7 | Rompevientos con capota (rojo, negro, estampados, cuadros) | Rompevientos |
-| `𝐂𝐡𝐚𝐪𝐮𝐞𝐭𝐚 𝐭𝐨𝐩 𝐪𝐮𝐚𝐥𝐢𝐭𝐲/` | 9 | Hoodies con cremallera (estampados, pedrería, lisos) | Hoodies |
+| `𝐆𝐋𝐎𝐁𝐎 𝐒𝐔𝐏𝐑𝐄𝐌𝐄.jpeg` (raíz) | 1 | Pieza promocional vertical con texto | Accesorios (sin foto hasta tener una propia [D-07]) |
+| `ᴄʜᴀǫᴜᴇᴛᴀ ʀᴏᴍᴘᴇ ᴠɪᴇɴᴛᴏꜱ/` | 7 | Rompevientos con capota | Rompevientos |
+| `𝐂𝐡𝐚𝐪𝐮𝐞𝐭𝐚 𝐭𝐨𝐩 𝐪𝐮𝐚𝐥𝐢𝐭𝐲/` | 9 | Hoodies con cremallera | Hoodies |
 | `𝐵𝑢𝑠𝑜 𝑐𝑢𝑒𝑙𝑙𝑜 𝑟𝑒𝑑𝑜𝑛𝑑𝑜 - 𝑐𝑎𝑝𝑜𝑡𝑎 𝑦 𝑐ℎ𝑎𝑞𝑢𝑒𝑡𝑎/` | 11 | Busos cuello redondo, cuello polo y chaquetas deportivas | Busos |
-| `WhatsApp Unknown 2026-12-02 at 2.20.07 PM/` | 4 | Camisas polo estampadas y de cuadros | Polos **[Supuesto: la carpeta no tiene nombre]** |
+| `WhatsApp Unknown 2026-12-02 at 2.20.07 PM/` | 4 | Camisas polo estampadas y de cuadros | Polos |
 | `ᴄᴏɴᴊᴜɴᴛᴏ ᴘᴀɴᴛᴀʟᴏɴ - ᴄᴀᴍɪꜱᴀ ᴘᴏʟᴏ/` | 7 | Conjuntos polo + pantalón | Conjuntos polo |
-| `𝐂𝐎𝐍𝐉𝐔𝐍𝐓𝐎𝐒/` | 21 | 13 conjuntos camiseta + short fotografiados en rack; 8 imágenes de proveedor (ver abajo) | Conjuntos |
+| `𝐂𝐎𝐍𝐉𝐔𝐍𝐓𝐎𝐒/` | 21 | 13 conjuntos camiseta + short en rack; 8 imágenes de proveedor | Conjuntos |
 
 **Observaciones que afectan el producto**
 
 - **Estilo fotográfico consistente**: rack metálico negro, pared de listones beige/gris, piso claro y luz cálida. La paleta de la §8 sale de aquí.
-- **8 fotos de proveedor no aptas** para el catálogo en `𝐂𝐎𝐍𝐉𝐔𝐍𝐓𝐎𝐒/`: collages con texto en chino, logos tachados con una "X" o modelos de terceros. Archivos: `12.32.35 PM (2)`, `(3)`, `(4)`; `12.32.36 PM`, `(1)`, `(2)`, `(3)`, `(4)`. Propuesta: excluirlas de la importación y reemplazarlas por fotos propias **[Pendiente P-07]**.
-- `𝐆𝐋𝐎𝐁𝐎 𝐒𝐔𝐏𝐑𝐄𝐌𝐄.jpeg` es una historia de 9:16 con texto superpuesto; se verá mal recortada en tarjeta. Conviene una foto limpia del producto.
-- Muchas fotos muestran **el mismo modelo en 2–4 colores**. Regla de importación: **1 foto = 1 producto con sus colores**; si dos fotos son el mismo producto se fusionan desde el admin.
-- Las proporciones varían entre 0,56 y 2,06 (ancho/alto). La tarjeta usa recorte 4:5; el detalle muestra la foto completa (§8.6).
-- No hay **precios** en el material recibido. No se inventarán: los productos importados quedan como "Consultar precio" hasta que se carguen **[Pendiente P-05]**.
-- Las prendas muestran **marcas de terceros** y el rótulo "Top Quality". Ver riesgo R-01.
+- **Excluidas de la importación** [D-07]: las 8 fotos de proveedor de `𝐂𝐎𝐍𝐉𝐔𝐍𝐓𝐎𝐒/` (collages con texto en chino, logos tachados o modelos de terceros: `12.32.35 PM (2)`, `(3)`, `(4)`; `12.32.36 PM`, `(1)`, `(2)`, `(3)`, `(4)`) y `𝐆𝐋𝐎𝐁𝐎 𝐒𝐔𝐏𝐑𝐄𝐌𝐄.jpeg`. Se pueden agregar desde el admin cuando haya fotos propias.
+- Muchas fotos muestran **el mismo modelo en 2–4 colores**. Regla de importación: **1 foto = 1 producto con sus colores**; si dos fotos son el mismo producto, se fusionan desde el admin.
+- Las proporciones (ancho/alto) van de 0,56 a 2,06. La tarjeta recorta a 4:5; el detalle muestra la foto completa (§8.6).
+- No hay **precios, tallas ni marcas** en el material. No se inventan: se importan como "Consultar precio", sin tallas y sin marca, y se completan en el admin [D-08][P-03].
 
 ## 5. Stack técnico
 
-Versiones consultadas en el registro de npm el 2026-12-02 (`npm view <paquete> version`). Se fijan al hacer el scaffolding y se revisan en cada actualización.
+Versiones consultadas en el registro de npm el 2026-12-02. Se fijan con `package-lock.json` al hacer el scaffolding.
 
 | Pieza | Elección | Versión verificada | Motivo |
 |---|---|---|---|
 | UI | React + React DOM | 19.3.1 (`latest`) | Requisito: última estable |
-| Build / dev server | Vite (plantilla `react-ts` de `create-vite` 9.4.0) | ^8.4 | Estándar actual para SPA React; build estático |
+| Build / dev server | Vite, plantilla `react-ts` de `create-vite` 9.4.0 | ^8.4 | SPA con build estático |
 | Lenguaje | TypeScript | ~7.0.2 (la que fija la plantilla) | Tipos para el modelo de datos |
 | Lint | oxlint (incluido en la plantilla) | ^1.94 | Viene con la plantilla |
-| Enrutado | React Router | 8.5.x | Rutas de detalle compartibles. **Revisar la API de v8 en la doc oficial antes de implementar; no la he verificado.** |
-| Validación de datos | Zod | 4.6.x | Valida `catalog.json` al cargar y antes de publicar |
-| Borrador del admin | idb-keyval (IndexedDB) | 6.3.0 | Persistir borrador e imágenes en el navegador |
-| Exportación .zip | fflate | 0.8.3 | Empaquetar JSON + imágenes en el navegador |
-| Tipografías | `@fontsource/playfair-display` (400/700/900 + itálicas), `@fontsource-variable/inter` | 5.3.0 | Fuentes autoalojadas, sin servicio externo |
-| Estilos | CSS Modules + variables CSS (tokens) | — | Control total del look editorial sin dependencias extra |
+| Enrutado | React Router | 8.5.x | Rutas limpias y compartibles. **[Verificar en F0]** API de v8 en la doc oficial |
+| Validación de datos | Zod | 4.6.x | Valida `catalog.json` al cargar y antes de guardar |
+| Borrador del admin | idb-keyval (IndexedDB) | 6.3.0 | Borrador e imágenes en el navegador |
+| Exportación .zip | fflate | 0.8.3 | Paquete JSON + imágenes desde el navegador |
+| Tipografías | `@fontsource/playfair-display`, `@fontsource-variable/inter` | 5.3.0 | Autoalojadas; licencia SIL OFL 1.1 (comprobada en su `package.json`) |
+| Estilos | CSS Modules + variables CSS (tokens) | — | Control total del look editorial sin dependencias |
 | Estado | Estado de React + contexto; filtros en la URL | — | No justifica una librería de estado |
-| Tests | Vitest + Testing Library | 5.1.x / 16.3.x | Lógica de filtros, esquema y componentes |
-| E2E (opcional, fase 5) | Playwright | 1.65.x | Flujos críticos en móvil y escritorio |
-| Importación inicial | sharp (devDependency, solo local) | 0.35.6 | Convertir las fotos a WebP; no se publica |
+| Tests | Vitest + Testing Library (+ jest-dom, user-event, jsdom) | 5.1.x / 16.3.x (+ 8.0 / 14.6 / 31.0) | Lógica de filtros, esquema y componentes |
+| E2E (fase 5) | Playwright | 1.65.x | Flujos críticos en móvil y escritorio |
+| Recursos de marca | opentype.js + sharp + `@fontsource/inter` estático (devDependencies) | 2.0.0 / 0.35.6 / 5.3.0 | Logo en trazos, favicon, íconos e imagen para compartir. opentype.js no lee WOFF2 ni fuentes variables, por eso el Inter estático en `.woff` |
+| Importación inicial | sharp (devDependency) | 0.35.6 | Convertir las fotos a WebP; no se publica |
 
-Node local verificado: v26.13.1. Vite declara `node: ^20.19.0 || >=22.12.0`.
+Node: Vite exige `^20.19.0 || >=22.12.0`. El computador del desarrollador tiene v26.13.1.
 
-## 6. Gestión dinámica de productos
+## 6. Gestión de productos
 
-### 6.1 Opciones evaluadas
+### 6.1 Decisión [D-01]
 
-| Opción | ¿Solo frontend? | Para quién sirve | Veredicto |
-|---|---|---|---|
-| A. Editar `catalog.json` a mano | Sí | Solo desarrolladores | Base, pero no es "dinámico" para el dueño |
-| B. Panel `/admin` que **exporta** el catálogo (.zip / .json) | Sí | Cualquiera, desde cualquier navegador | **Elegida** (fallback universal) |
-| C. Panel `/admin` que **escribe directo** en la carpeta del proyecto (File System Access API) | Sí | Quien tenga el repo en Chrome/Edge de escritorio | **Elegida** (camino rápido) |
-| D. Google Sheets, headless CMS, Firebase, Supabase | No (servicio externo) | — | Descartada por requisito |
-| E. Commit con la API de GitHub desde el navegador | No (servicio + token en el navegador) | — | Descartada: requisito y seguridad (el token quedaría expuesto en el cliente) |
+- El panel `/admin` existe **solo en desarrollo local** (`npm run admin`). El build de producción **no contiene su código**: la ruta se registra únicamente bajo `import.meta.env.DEV`, que Vite reemplaza por `false` al compilar, y la importación diferida se elimina. En producción, `/admin` muestra la página 404.
+- Un control automático después del build (`scripts/check-dist.mjs`) hace fallar `npm run build` si en `dist/` aparece la marca `CD_ADMIN_BUNDLE` (constante exportada por el módulo del admin).
+- Pueden editar **el desarrollador y el dueño**, cada uno desde su computador con una copia del repositorio (§6.5).
+- **Fuente de verdad: el repositorio git.** Nunca se editan archivos directamente en el hosting; si se hace, el siguiente despliegue los sobrescribe (R-09).
 
-Soporte de `showDirectoryPicker` (File System Access): Chrome y Edge de escritorio desde la v86; Firefox y Safari no lo soportan y sus fabricantes tienen postura negativa. Fuentes: [caniuse](https://caniuse.com/mdn-api_window_showdirectorypicker), [web-features](https://web-platform-dx.github.io/web-features-explorer/features/file-system-access). Por eso B es obligatoria como alternativa.
+Opciones descartadas: Google Sheets, CMS, Firebase o Supabase (son servicios externos); commit con la API de GitHub desde el navegador (servicio y token expuesto en el cliente); panel público con contraseña (en un sitio solo-frontend la contraseña quedaría en el JavaScript público).
 
 ### 6.2 Arquitectura de contenido
 
-- **Fuente única de verdad:** `public/catalog/catalog.json` + `public/catalog/images/*.webp`, versionados en git.
-- El sitio **carga el JSON en tiempo de ejecución** (`fetch` relativo a `import.meta.env.BASE_URL`, con `cache: 'no-cache'`). Así, cambiar productos **no exige recompilar el código**: basta con reemplazar esos archivos en el hosting.
-- El JSON se valida con Zod al cargarlo. Si falla, el sitio muestra un error amable con "Reintentar" y registra el detalle en consola.
+- `public/catalog/catalog.json` + `public/catalog/images/*.webp`, versionados en git.
+- El sitio **carga el JSON en tiempo de ejecución** (`fetch` relativo a `import.meta.env.BASE_URL`, `cache: 'no-cache'`). Cambiar productos **no exige recompilar**: basta con publicar la carpeta `catalog/`.
+- El JSON se valida con Zod al cargar. Si falla, el sitio muestra un error amable con "Reintentar" y deja el detalle en la consola.
 
 ```mermaid
 flowchart LR
-  J[public/catalog/catalog.json + images/] -->|fetch| S[Sitio público]
-  J -->|carga base| A[/admin]
-  A <-->|borrador e imágenes| I[(IndexedDB del navegador)]
-  A -->|Chrome/Edge: escribe en la carpeta| R[Repo local]
-  A -->|Otros: descarga .zip| R
-  R -->|git push| G[GitHub]
-  G -->|build + deploy estático| H[Hosting]
-  H --> J
+  subgraph Local["Computador de quien edita (desarrollador o dueño)"]
+    A["/admin · npm run admin"] <-->|borrador e imágenes| I[(IndexedDB)]
+    A -->|"Guardar en el proyecto" o .zip| R[public/catalog/ del repo]
+  end
+  R -->|commit + push| G[GitHub]
+  G -->|build y despliegue §12| H[Hostinger · public_html]
+  H -->|catalog.json + imágenes| S[Sitio público]
 ```
 
-### 6.3 Flujo del panel `/admin`
+### 6.3 Rutina de edición y publicación
 
-1. **Abrir** `/admin` (en local con `npm run dev` o en el sitio publicado **[Pendiente P-01]**). No está enlazado desde el sitio y lleva `noindex`.
-2. **Cargar**: arranca con el catálogo publicado. Si hay un borrador en IndexedDB, ofrece restaurarlo. Banner fijo: "Borrador · N cambios sin publicar".
+0. **Traer la última versión**: `git pull` (en GitHub Desktop: *Fetch origin* → *Pull*).
+1. **Abrir el panel**: `npm run admin` (ejecuta `vite --open /admin`; Vite sirve por defecto en `http://localhost:5173`). Usar Chrome o Edge para guardar directo en el proyecto.
+2. **Cargar**: arranca con `public/catalog/catalog.json` del repo. Si hay un borrador en IndexedDB, ofrece restaurarlo. Banner fijo: "Borrador · N cambios sin guardar".
 3. **Gestionar**:
-   - Productos: crear, editar, duplicar, ocultar, marcar agotado, eliminar (con confirmación), reordenar dentro de la categoría.
-   - Categorías: crear, renombrar, reordenar, eliminar (solo si está vacía).
-   - Búsqueda y filtro por categoría/estado dentro del admin.
-4. **Imágenes**: arrastrar o seleccionar fotos (máx. 15 MB c/u). El navegador las procesa:
-   - Respeta la orientación EXIF (`createImageBitmap(file, { imageOrientation: 'from-image' })`).
-   - Genera `1200 px` (lado mayor) y `480 px` en WebP calidad ≈ 0,82 con `canvas.toBlob`. Si el navegador no codifica WebP (el `blob.type` devuelto no es `image/webp`), usa JPEG 0,85.
-   - Guarda los blobs en IndexedDB; el texto alternativo es obligatorio.
-   - Reordenar (la primera es la portada) y eliminar imágenes.
-5. **Vista previa**: botón "Ver como cliente" que renderiza el catálogo público con el borrador aplicado.
-6. **Publicar** (valida todo con Zod; si hay errores, lista cuáles y no publica). Muestra un resumen: creados / editados / eliminados / imágenes nuevas / imágenes huérfanas.
-   - **"Guardar en el proyecto"** (Chrome/Edge escritorio): se elige una vez la carpeta `public/catalog/` del repo; se escriben `catalog.json` e imágenes nuevas y se ofrece borrar las huérfanas. Antes de escribir compara el `updatedAt` del archivo en disco con el del catálogo base del borrador; si difieren, avisa que alguien publicó entretanto.
-   - **"Descargar paquete (.zip)"** (cualquier navegador): `catalog/catalog.json` + `catalog/images/*` listo para reemplazar la carpeta `public/catalog/` (o subirse por la web de GitHub).
-   - **"Descargar solo JSON"**: para cambios sin imágenes nuevas (precios, nombres, estados).
-7. **Desplegar**: `git add public/catalog && git commit && git push` → el pipeline publica el build (§12).
-8. **Importar / Respaldo**: cargar un `.zip` o `.json` exportado previamente; "Descartar borrador".
+   - Productos: crear, editar, duplicar, ocultar, marcar agotado, eliminar (con confirmación) y reordenar dentro de la categoría.
+   - Categorías: crear, renombrar, reordenar y eliminar (solo si está vacía).
+   - **Ajustes de tienda**: WhatsApp de pedidos, Instagram, textos de la barra de anuncios y si se muestran los agotados.
+   - Búsqueda y filtro por categoría, marca y estado dentro del panel.
+4. **Imágenes**: arrastrar o seleccionar fotos (máx. 15 MB cada una). El navegador:
+   - respeta la orientación EXIF (`createImageBitmap(file, { imageOrientation: 'from-image' })`);
+   - genera versiones de 1200 px (lado mayor) y 480 px en WebP con calidad ≈ 0,82 (`canvas.toBlob`). Si el `blob.type` devuelto no es `image/webp`, usa JPEG 0,85;
+   - nombra los archivos con un hash corto del contenido (`crypto.subtle.digest`), para que una foto reemplazada nunca se sirva desde la caché vieja;
+   - exige texto alternativo y permite reordenar (la primera es la portada) y eliminar.
+5. **Vista previa**: "Ver como cliente" renderiza el catálogo público con el borrador aplicado.
+6. **Guardar** (valida con Zod; si hay errores, los lista y no guarda). Antes muestra un resumen: creados / editados / eliminados / imágenes nuevas / imágenes huérfanas.
+   - **"Guardar en el proyecto"** (Chrome/Edge de escritorio, File System Access API): se elige una vez la carpeta `public/catalog/`. Escribe `catalog.json` y las imágenes nuevas, y ofrece borrar las huérfanas. Si el `updatedAt` del archivo en disco cambió desde que se cargó, avisa antes de sobrescribir.
+   - **"Descargar paquete (.zip)"** (cualquier navegador): para descomprimir sobre `public/catalog/`.
+   - Firefox y Safari no soportan la escritura directa y sus fabricantes tienen postura negativa ([caniuse](https://caniuse.com/mdn-api_window_showdirectorypicker), [web-features](https://web-platform-dx.github.io/web-features-explorer/features/file-system-access)); por eso existe el .zip.
+7. **Publicar**: commit + push de `public/catalog/`.
+   - Con despliegue automático (§12.3): no hay que hacer nada más.
+   - Sin él: subir el contenido de `public/catalog/` a `public_html/catalog/` en Hostinger. Solo contenido: no requiere compilar.
+8. **Respaldo**: "Importar" un `.zip`/`.json` exportado antes; "Descartar borrador".
 
-### 6.4 Seguridad del admin
+### 6.4 Seguridad
 
-No existe autenticación real en un sitio solo-frontend: cualquier contraseña quedaría en el JavaScript público. **No hace falta**, porque el admin no puede modificar el sitio publicado: solo genera archivos en el navegador de quien lo usa. Si un visitante abre `/admin`, solo juega con su copia local. Medidas: ruta no enlazada, `noindex`, código del admin en un *chunk* aparte (los visitantes no lo descargan) y una variable de build `VITE_ENABLE_ADMIN` para excluirlo del build de producción si se decide así **[Pendiente P-01]**.
+- El panel no se publica (§6.1), así que no hay superficie de administración en internet.
+- El sitio público no recibe datos de nadie (no hay formularios ni API); solo lee archivos estáticos.
+- No hay secretos en el repositorio. Si se automatiza un despliegue con credenciales (FTP), van en GitHub Secrets, nunca en el código (§12.3).
+
+### 6.5 Configuración única del computador del dueño
+
+Se hace una sola vez, con apoyo del desarrollador. El paso a paso queda en `docs/GUIA-ADMIN.md` (entregable de F4).
+
+1. Instalar Node.js LTS (≥ 22.12) y GitHub Desktop.
+2. Darle acceso al repositorio en GitHub (como colaborador, si el repo es privado) y clonarlo con GitHub Desktop.
+3. En la carpeta del proyecto: `npm install`.
+4. Probar la rutina de la §6.3 de punta a punta con un cambio pequeño.
 
 ## 7. Modelo de datos
 
@@ -156,12 +169,13 @@ type Size = 'XS' | 'S' | 'M' | 'L' | 'XL' | '2XL' | '3XL' | 'Única';
 
 interface Catalog {
   schemaVersion: 1;
-  updatedAt: string;               // ISO 8601; lo fija el admin al publicar
+  updatedAt: string;               // ISO 8601; lo fija el admin al guardar
   store: {
     name: 'Chloe District';
-    currency: 'COP';               // [Supuesto] Pendiente P-04
-    whatsapp: string | null;       // formato internacional sin "+", p. ej. "57XXXXXXXXXX"
-    instagram: string | null;      // usuario sin "@"
+    currency: 'COP';               // [D-04]
+    whatsapp: string | null;       // formato internacional sin "+": "57XXXXXXXXXX" [P-01]
+    instagram: string | null;      // usuario sin "@" [P-01]
+    announcements: string[];       // 0–5 textos de ≤ 60 caracteres para la barra superior
     showSoldOut: boolean;          // true: agotados visibles al final; false: ocultos
   };
   categories: Category[];
@@ -177,11 +191,12 @@ interface Category {
 interface Product {
   id: string;                      // slug único, inmutable tras crearse
   name: string;                    // 3–80 caracteres
+  brand: string | null;            // ≤ 40 caracteres [D-05]
   categoryId: string;              // debe existir en categories
   price: number | null;            // COP entero > 0; null = "Consultar precio"
   compareAtPrice: number | null;   // precio anterior; debe ser > price
   description: string;             // 0–600 caracteres, texto plano
-  images: ProductImage[];          // 1–8; la primera es la portada
+  images: ProductImage[];          // 0–8 (0 solo si status = 'hidden'); la primera es la portada
   sizes: Size[];                   // vacío = no aplica (p. ej. accesorios)
   colors: { name: string; hex: string }[];  // 0–8
   badge: string | null;            // texto libre ≤ 20: "Nuevo", "Últimas unidades"
@@ -192,7 +207,7 @@ interface Product {
 }
 
 interface ProductImage {
-  src: string;                     // "images/chaqueta-acolchada-negra-1.webp" (relativo a /catalog/)
+  src: string;                     // "images/chaqueta-acolchada-negra-3f9a1c2b.webp" (relativo a /catalog/)
   srcSm: string;                   // versión de 480 px
   alt: string;                     // obligatorio
   width: number;                   // del archivo de 1200 px; evita saltos de layout
@@ -200,18 +215,23 @@ interface ProductImage {
 }
 ```
 
-Reglas: IDs en minúsculas, sin tildes, con guiones; nombres de imagen `{productId}-{n}.webp` y `{productId}-{n}-sm.webp`; `hidden` no aparece en el sitio público pero se conserva. Peso estimado del JSON con ~60 productos: decenas de KB.
+Reglas:
+
+- IDs en minúsculas, sin tildes, con guiones. Imágenes: `{productId}-{hash8}.webp` y `{productId}-{hash8}-sm.webp`.
+- `hidden` no aparece en el sitio público pero se conserva.
+- **Marca**: texto libre. El admin sugiere las marcas ya usadas y advierte si una nueva solo difiere en mayúsculas o tildes de una existente ("HUGO" frente a "Hugo"). Filtros y búsqueda comparan sin distinguir mayúsculas ni tildes.
+- Peso estimado del JSON con unos 60 productos: decenas de KB.
 
 ## 8. Diseño visual
 
 ### 8.1 Concepto: "Editorial de distrito"
 
-Una revista de moda urbana: fondo hueso cálido, tipografía serif en itálica con mucho contraste, bloques negros tinta y un rojo intenso como único acento llamativo. La fotografía del producto manda; la interfaz la enmarca.
+Una revista de moda urbana: fondo hueso cálido, tipografía serif en itálica con mucho contraste, bloques negros y un rojo intenso como único acento llamativo. La fotografía del producto manda; la interfaz la enmarca.
 
-Dos fuentes de evidencia para la propuesta:
+Dos fuentes de evidencia:
 
-1. **Las fotos**: extraje los colores dominantes de las 65 imágenes (cuantización por imagen y agregado). Predominan el negro de las prendas y el rack (`#0C0C0C`, `#242424`), los beige/arena de pared y piso (`#B49C84`, `#CCB49C`, `#E4CC9C`) y oliva/taupe (`#84846C`, `#6C6C54`).
-2. **La voz de la marca**: los nombres de carpeta usan serif en negrita (𝐂𝐇𝐀𝐋𝐄𝐂𝐎), serif itálica (𝑪𝑯𝑨𝑸𝑼𝑬𝑻𝑨) y versalitas (ᴄʜᴀǫᴜᴇᴛᴀ). La tipografía propuesta traslada ese gusto a la web.
+1. **Las fotos**: extraje los colores dominantes de las 65 imágenes (cuantización por imagen y agregado). Predominan el negro de prendas y racks (`#0C0C0C`, `#242424`), los beige/arena de pared y piso (`#B49C84`, `#CCB49C`, `#E4CC9C`) y oliva/taupe (`#84846C`, `#6C6C54`).
+2. **La voz de la marca**: los nombres de carpeta usan serif en negrita (𝐂𝐇𝐀𝐋𝐄𝐂𝐎), serif itálica (𝑪𝑯𝑨𝑸𝑼𝑬𝑻𝑨) y versalitas (ᴄʜᴀǫᴜᴇᴛᴀ). La tipografía traslada ese gusto a la web.
 
 ### 8.2 Paleta
 
@@ -219,17 +239,17 @@ Contraste calculado con la fórmula de luminancia relativa de WCAG 2.x.
 
 | Token | Hex | Uso | Contraste verificado |
 |---|---|---|---|
-| `--cd-ink` | `#111111` | Texto principal, header de anuncios, hero, footer, botón secundario | 17,07:1 sobre `bone` |
+| `--cd-ink` | `#111111` | Texto principal, barra de anuncios, hero, footer, botón secundario | 17,07:1 sobre `bone` |
 | `--cd-bone` | `#F7F3EC` | Fondo general; texto sobre `ink` y `red` | 6,25:1 sobre `red` |
 | `--cd-sand-100` | `#EFE6D8` | Fondo de tarjetas e imágenes, superficies | `ink` sobre él: 15,27:1 |
 | `--cd-sand-300` | `#D9C7AB` | Bordes y separadores (decorativo, nunca texto) | 1,49:1 sobre `bone` → solo decorativo |
 | `--cd-taupe` | `#6B6155` | Texto secundario: categoría, metadatos | 5,48:1 sobre `bone`; 4,90:1 sobre `sand-100` |
 | `--cd-red` | `#B3122B` | **Acento**: CTA principal, ofertas, chip activo, precio rebajado | 6,25:1 como texto sobre `bone`; `bone` sobre él 6,25:1 |
-| `--cd-brass` | `#B08A4E` | Detalles de lujo **solo sobre fondos oscuros** (filetes, estrella, subrayados) | 5,93:1 sobre `ink`; 2,88:1 sobre `bone` → no usar ahí |
+| `--cd-brass` | `#B08A4E` | Detalles de lujo **solo sobre fondos oscuros** | 5,93:1 sobre `ink`; 2,88:1 sobre `bone` → no usar ahí |
 | `--cd-brass-700` | `#8A6A36` | Variante de `brass` para texto sobre fondo claro | 4,53:1 sobre `bone` |
 | `--cd-olive` | `#5C5C43` | Badge "Nuevo" (con texto `bone`) | `bone` sobre él: 6,19:1 |
 
-Regla de uso: 70 % hueso/arena, 20 % tinta, ≤10 % rojo. El rojo aparece en lo que se debe tocar (CTA, filtros activos) y en ofertas; no en decoración.
+Regla de uso: 70 % hueso/arena, 20 % tinta, ≤ 10 % rojo. El rojo va en lo que se toca (CTA, filtros activos) y en ofertas, no en decoración.
 
 ### 8.3 Tipografía
 
@@ -237,49 +257,60 @@ Regla de uso: 70 % hueso/arena, 20 % tinta, ≤10 % rojo. El rojo aparece en lo 
 |---|---|---|
 | Logo, titulares, nombre en detalle | Playfair Display | 700/900, itálica para énfasis |
 | Interfaz y texto | Inter (variable) | 400–600 |
-| Etiquetas / *eyebrows* | Inter | 600, mayúsculas, `letter-spacing: .22em`, 12 px (efecto versalitas) |
+| Etiquetas / *eyebrows* (marca, categoría) | Inter | 600, mayúsculas, `letter-spacing: .22em`, 11–12 px (efecto versalitas) |
 | Precios | Inter | 600, `font-variant-numeric: tabular-nums` |
 
 Escala fluida: display `clamp(2.5rem, 6vw + 1rem, 6rem)`; H2 `clamp(1.75rem, 2.5vw + 1rem, 2.75rem)`; cuerpo `1rem / 1.55`; pequeño `0.8125rem`.
 
-### 8.4 Logo *Chloe District*
+### 8.4 Logo *Chloe District* (definitivo) [D-03]
 
-No recibí un archivo de logo **[Pendiente P-03]**. Propuesta tipográfica (ver la vista previa):
+No existe un logo oficial; este es el logo de la marca. Se ve en la sección 01 de la vista previa.
 
-- **Horizontal** (header): "Chloe" en Playfair Display 900 itálica + filete vertical + "DISTRICT" en Inter 600 con tracking amplio.
-- **Apilada** (hero, footer): "Chloe" grande encima de "DISTRICT" justificado al mismo ancho.
-- **Monograma "CD"** (favicon, avatar de redes, marca de agua de carga).
-- Versiones tinta sobre hueso y hueso sobre tinta; detalle `brass` solo en la versión oscura.
-- Entrega: componente React con SVG. Al aprobarse, convertir el texto a trazos para no depender de la fuente.
+**Construcción** (`fs` = tamaño de "Chloe"):
 
-Si existe un logo oficial, sustituye esta propuesta y la paleta se ajusta a él.
+| Versión | Uso | Construcción |
+|---|---|---|
+| Horizontal | Header, documentos | "Chloe" en Playfair Display 900 itálica, tracking −0,01em · filete vertical de 1 px, alto 0,8 fs, opacidad 45 %, separado 0,45 fs a cada lado · "DISTRICT" en Inter 600 a 0,38 fs, mayúsculas, tracking 0,42em |
+| Apilada | Hero, footer, redes | "Chloe" · debajo, a 0,1 fs, "DISTRICT" en Inter 600 a 0,15 fs, con las letras repartidas al ancho exacto de "Chloe" |
+| Monograma "CD" | Favicon, ícono de app, avatar | "CD" en Playfair Display 900 itálica, tracking −0,08em, sobre cuadrado `ink`; filete interior `brass` de 1 px con margen del 6,5 % (se omite por debajo de 32 px) |
+
+**Reglas**: tinta sobre hueso/arena o hueso sobre tinta; en la versión oscura, "DISTRICT" va en `brass`. Nunca directamente sobre fotos. Área de respeto de 0,5 fs alrededor. Tamaños mínimos: horizontal 96 px de ancho; monograma 16 px. Ambas fuentes tienen licencia SIL OFL 1.1, que permite usarlas en un logotipo.
+
+**Entregables (F0)**:
+
+- `src/components/Logo.tsx`: variantes `horizontal`, `stacked` y `monogram`, con texto vivo (las fuentes van empaquetadas) y `aria-label="Chloe District"`.
+- `scripts/build-brand-assets.mjs` (opentype.js + sharp): convierte el texto en trazos a partir de los `.woff` de `@fontsource` y genera:
+  - `docs/brand/`: SVG maestros de las tres versiones, en claro y oscuro;
+  - `public/favicon.svg`;
+  - `public/apple-touch-icon.png` (180 px) y `public/icon-512.png`;
+  - `public/og-image.jpg` (1200 × 630): la vista previa al compartir el enlace del sitio.
 
 ### 8.5 Estructura de páginas
 
 **Inicio / catálogo (`/`)**
 
-1. Barra de anuncios (tinta, texto hueso, separadores `brass`) con desplazamiento suave. Texto por definir con el dueño.
+1. Barra de anuncios (tinta, texto hueso, separadores `brass`) con desplazamiento suave; textos desde `store.announcements`. Si está vacía, no se muestra.
 2. Header *sticky*: logo, buscador, favoritos (con contador) y WhatsApp.
 3. Hero en bloque tinta: titular serif grande con una palabra en itálica roja, subtítulo, CTA "Ver catálogo" (rojo) y "Escríbenos" (contorno), y un collage de 3 productos destacados en marcos tipo polaroid ligeramente rotados.
 4. Mosaico de categorías: tarjetas con foto y nombre grande en serif.
-5. Barra de categorías *sticky* (chips desplazables con contador) + barra de herramientas: n.º de resultados, orden, botón "Filtros".
+5. Barra de categorías *sticky* (chips desplazables con contador) + barra de herramientas: n.º de resultados, orden y botón "Filtros".
 6. Grilla de productos.
-7. Footer tinta: logo apilado, enlaces, redes, aviso de pedidos por WhatsApp.
+7. Footer tinta: logo apilado, enlaces, redes y aviso de pedidos por WhatsApp.
 
-**Detalle (`/p/:id`)**: galería (desliza en móvil con `scroll-snap`, miniaturas en escritorio, pantalla completa al tocar), categoría, nombre en serif, precio (y precio anterior tachado), colores, tallas, descripción, CTA "Pedir por WhatsApp" (mensaje: producto, talla, color y enlace), compartir (Web Share API; si no existe, copiar enlace) y "También te puede gustar" (misma categoría).
+**Detalle (`/p/:id`)**: galería (desliza en móvil con `scroll-snap`, miniaturas en escritorio, pantalla completa al tocar), marca, nombre en serif, precio (y precio anterior tachado), colores, tallas, descripción, CTA "Pedir por WhatsApp" (mensaje con producto, marca, talla, color y enlace), compartir (Web Share API; si no existe, copiar el enlace) y "También te puede gustar" (misma categoría). La ruta de migas muestra la categoría.
 
 **Favoritos (`/favoritos`)**: grilla de favoritos del dispositivo o estado vacío con CTA.
 
-**Admin (`/admin`)**: §6.3.
+**404**: página con el logo, mensaje y enlace al catálogo. También responde a `/admin` en producción.
 
 ### 8.6 Componentes clave
 
-- **Tarjeta de producto**: imagen 4:5 (`object-fit: cover`) sobre `sand-100`; en escritorio, al pasar el cursor hace *crossfade* a la segunda foto y un zoom de 1,03; badge arriba a la izquierda (tinta; rojo si es oferta; oliva si es "Nuevo"); corazón arriba a la derecha; debajo: categoría (*eyebrow* taupe), nombre, precio y puntos de color. Agotado: imagen desaturada y badge "Agotado".
+- **Tarjeta de producto**: imagen 4:5 (`object-fit: cover`) sobre `sand-100`; en escritorio, al pasar el cursor hace *crossfade* a la segunda foto y un zoom de 1,03; badge arriba a la izquierda (tinta; rojo si es oferta; oliva si es "Nuevo"); corazón arriba a la derecha. Debajo: *eyebrow* con la **marca** (o la categoría si no tiene), nombre, precio y puntos de color. Agotado: imagen desaturada y badge "Agotado".
 - **Chips de categoría**: contorno tinta; activo en rojo con texto hueso.
-- **Botones**: principal rojo/hueso; secundario tinta/hueso; terciario solo texto con subrayado `brass-700`. Esquinas rectas (radio 2 px): más editorial que redondeado.
-- **Filtros**: en móvil *bottom sheet*; en escritorio panel lateral. Talla, color, rango de precio, "solo disponibles", "limpiar".
-- **Estados**: *skeleton* con brillo en arena durante la carga, vacío con ilustración tipográfica, error con "Reintentar".
-- **Botón flotante de WhatsApp** en móvil (tinta, ícono hueso).
+- **Botones**: principal rojo/hueso; secundario tinta/hueso; terciario solo texto, subrayado `brass-700`. Esquinas rectas (radio 2 px), más editorial que redondeado.
+- **Filtros**: en móvil, *bottom sheet*; en escritorio, panel lateral. Marca, talla, color, rango de precio, "solo disponibles" y "limpiar".
+- **Estados**: *skeleton* con brillo arena durante la carga, vacío con ilustración tipográfica, error con "Reintentar".
+- **Botón flotante de WhatsApp** en móvil (tinta, ícono hueso). Oculto si `store.whatsapp` es `null`.
 - **Íconos**: set mínimo en SVG en línea (búsqueda, corazón, WhatsApp, filtro, cerrar, flechas, compartir).
 
 ### 8.7 Movimiento
@@ -288,7 +319,7 @@ Transiciones de 150–300 ms con `cubic-bezier(.2,.7,.2,1)`; entrada escalonada 
 
 ## 9. Responsive
 
-Mobile-first. Contenedor máx. 1440 px.
+Mobile-first. Contenedor máximo de 1440 px.
 
 | Rango | Grilla | Margen lateral | Header | Filtros | Detalle |
 |---|---|---|---|---|---|
@@ -296,123 +327,238 @@ Mobile-first. Contenedor máx. 1440 px.
 | 640–1023 px | 3 columnas | 24 px | Buscador visible | Panel lateral | 1 columna con galería grande |
 | ≥ 1024 px | 4 columnas (5 desde 1440 px) | 40 px | Completo | Panel lateral | 2 columnas: galería 7/12, info *sticky* 5/12 |
 
-Objetivos táctiles ≥ 44 × 44 px (40 px en el header por debajo de 380 px, donde también se compacta el tracking de "DISTRICT"). Sin scroll horizontal de página desde 320 px (los chips sí se desplazan dentro de su barra).
+Objetivos táctiles ≥ 44 × 44 px (40 px en el header por debajo de 380 px, donde también se compacta el tracking de "DISTRICT"). Sin scroll horizontal de página desde 320 px; los chips sí se desplazan dentro de su barra.
 
 ## 10. Requisitos funcionales del sitio público
 
 | ID | Requisito | Criterio de aceptación |
 |---|---|---|
 | RF-01 | Listar productos `available` y `sold_out` (estos al final si `showSoldOut`); nunca `hidden` | Un producto `hidden` no aparece en ninguna vista pública |
-| RF-02 | Filtrar por categoría | Al tocar un chip la grilla y el contador se actualizan sin recargar |
-| RF-03 | Buscar por texto en nombre, descripción y categoría, sin distinguir mayúsculas ni tildes | "BUSOS" encuentra "Busos"; "pantalon" encuentra "Pantalón" |
-| RF-04 | Filtros de talla, color, rango de precio y "solo disponibles" | Combinables; "Limpiar" restablece todo |
-| RF-05 | Orden: destacados (por defecto), más nuevos, precio ↑, precio ↓ | Productos sin precio van al final en órdenes por precio |
-| RF-06 | Estado de filtros/orden/búsqueda en la URL | Copiar y abrir la URL reproduce la misma vista |
-| RF-07 | Precio en COP: `Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })`; `null` → "Consultar precio" | Test unitario con valores de ejemplo |
-| RF-08 | Detalle con galería, tallas, colores y CTA de WhatsApp | El enlace `wa.me` incluye nombre, talla, color y URL del producto |
+| RF-02 | Filtrar por categoría | Al tocar un chip, la grilla y el contador se actualizan sin recargar |
+| RF-03 | Buscar en nombre, marca, descripción y categoría, sin distinguir mayúsculas ni tildes | "BUSOS" encuentra "Busos"; "pantalon" encuentra "Pantalón"; "hugo" encuentra los productos de marca "Hugo" |
+| RF-04 | Filtros de marca, talla, color, rango de precio y "solo disponibles" | Combinables; "Limpiar" restablece todo; el filtro de marca solo lista marcas con productos visibles |
+| RF-05 | Orden: destacados (por defecto), más nuevos, precio ↑, precio ↓ | Los productos sin precio van al final en los órdenes por precio |
+| RF-06 | Estado de filtros, orden y búsqueda en la URL | Copiar y abrir la URL reproduce la misma vista |
+| RF-07 | Precio en COP con `Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })`; `null` → "Consultar precio" | Test unitario con valores de ejemplo |
+| RF-08 | Detalle con galería, tallas, colores y CTA de WhatsApp | El enlace `wa.me` incluye nombre, marca, talla, color y URL del producto. Si `store.whatsapp` es `null`, el CTA y el botón flotante no se muestran |
 | RF-09 | Favoritos en `localStorage` con contador en el header | Persisten al recargar; si `localStorage` falla, la app sigue funcionando |
 | RF-10 | Compartir producto | Web Share API si existe; si no, copia el enlace y muestra confirmación |
-| RF-11 | Título y descripción por ruta (`<title>`/`<meta>` en componentes, soportado por React 19) | El título de la pestaña cambia al abrir un producto |
-| RF-12 | Estados de carga, vacío y error | Simulando fallo del `fetch` aparece el error con "Reintentar" |
+| RF-11 | Título y descripción por ruta (`<title>`/`<meta>` en componentes, soportado por React 19). Formato: `{nombre} · {marca} — Chloe District` | El título de la pestaña cambia al abrir un producto |
+| RF-12 | Estados de carga, vacío y error | Al simular un fallo del `fetch` aparece el error con "Reintentar" |
+| RF-13 | Rutas limpias que funcionan al abrirse directamente | Abrir `/p/{id}` en una pestaña nueva del sitio publicado carga el producto, no un 404 del servidor |
+| RF-14 | El admin no existe en producción | `/admin` en el sitio publicado muestra la 404; el control de `check-dist` pasa |
 
 ## 11. Requisitos no funcionales
 
-- **Accesibilidad (WCAG 2.2 AA)**: contrastes de la §8.2; foco visible (contorno `red` 2 px con separación); navegación completa por teclado; *bottom sheet* y visor con gestión de foco y `Escape`; `alt` obligatorio; `lang="es"`.
-- **Rendimiento** (objetivos, se miden con Lighthouse móvil en el build publicado): LCP < 2,5 s, CLS < 0,1, puntaje ≥ 90. Medios: imágenes WebP 480/1200 con `srcset` y `sizes`, `width`/`height` declarados, `loading="lazy"` salvo las del primer pantallazo, fuentes con `font-display: swap` y solo los pesos usados, admin en *chunk* separado.
-- **Compatibilidad**: últimas 2 versiones de Chrome, Edge, Safari (macOS e iOS) y Firefox, y Chrome Android. La escritura directa del admin solo en Chrome/Edge de escritorio (§6.1).
-- **Robustez**: todo acceso a `localStorage`/IndexedDB envuelto en `try/catch`; la app pública funciona sin almacenamiento.
+- **Accesibilidad (WCAG 2.2 AA)**: contrastes de la §8.2; foco visible (contorno `red` de 2 px con separación); navegación completa por teclado; *bottom sheet* y visor con gestión de foco y `Escape`; `alt` obligatorio; `lang="es"`.
+- **Rendimiento** (objetivos medidos con Lighthouse móvil sobre el sitio publicado): LCP < 2,5 s, CLS < 0,1, puntuación ≥ 90. Medios: imágenes WebP de 480 y 1200 px con `srcset` y `sizes`, `width`/`height` declarados, `loading="lazy"` salvo en la primera pantalla, fuentes con `font-display: swap` y solo los pesos usados.
+- **Compatibilidad del sitio**: últimas 2 versiones de Chrome, Edge, Safari (macOS e iOS) y Firefox, y Chrome Android.
+- **Compatibilidad del admin**: Chrome o Edge de escritorio para guardar directo; cualquier navegador moderno con la descarga .zip.
+- **Robustez**: todo acceso a `localStorage`/IndexedDB va envuelto en `try/catch`; la app pública funciona sin almacenamiento.
 
-## 12. Hosting y despliegue **[Pendiente P-02]**
+## 12. Hosting y despliegue [D-02]
 
-Cualquier hosting estático sirve. Recomendación por defecto: **GitHub Pages** con un workflow de GitHub Actions que ejecute `npm ci && npm run build` y publique `dist/` en cada push a `main`, porque el repositorio ya está en GitHub (remoto verificado). GitHub Actions solo compila; no es un servicio que el sitio use en tiempo de ejecución.
+Destino previsto: **Hostinger, con dominio propio** (plan por confirmar [P-02]). El diseño no depende del proveedor: cualquier hosting estático con reescritura a `index.html` sirve.
 
-Implicaciones según el hosting:
+### 12.1 Configuración del servidor
 
-| Hosting | Base de Vite | Rutas |
+- Base de Vite: `/` (dominio propio en la raíz).
+- Rutas limpias (`/p/:id`) con `BrowserRouter` y un `public/.htaccess` que Vite copia a `dist/`. Hostinger permite `.htaccess` en `public_html` ([guía de Hostinger](https://www.hostinger.com/in/tutorials/locate-and-create-htaccess/)). La regla es el patrón habitual de las guías para SPA en Hostinger ([DEV](https://dev.to/mwoodson11/deploy-react-app-on-hostinger-3id5), [plainenglish.io](https://javascript.plainenglish.io/fixing-single-page-application-routing-issues-on-hostinger-a-complete-technical-guide-ef3552ff186c)). No encontré documentación oficial de Hostinger específica para SPA:
+
+```apache
+# public/.htaccess
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "^(index\.html|catalog\.json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+```
+
+- **[Verificar en F0]** que `dist/.htaccess` exista después del build.
+- **[Verificar en F5]** en el hosting real: abrir `/p/{id}` directamente (RF-13) y revisar la cabecera `Cache-Control` de `catalog.json`.
+
+### 12.2 Despliegue manual (disponible desde el primer día)
+
+- **Código y contenido**: `npm run build` → subir el contenido de `dist/` a `public_html/` (Administrador de archivos de hPanel o FTP).
+- **Solo contenido**: subir `public/catalog/` a `public_html/catalog/`. No requiere compilar.
+
+### 12.3 Despliegue automático (F5, cuando se confirme el plan)
+
+Objetivo: que el push a `main` publique solo, también para el dueño.
+
+1. Un workflow de GitHub Actions ejecuta lint, tests y build en cada push a `main` y publica `dist/` en una rama `deploy` (con el token propio del workflow y permiso `contents: write`; sin credenciales externas).
+2. En hPanel → *Advanced* → *Git* se conecta GitHub por OAuth y se despliega la rama `deploy` en `public_html`. Según la documentación de Hostinger, el auto-deploy viene activado y Hostinger gestiona el webhook ([docs.hostinger.com/websites/git](https://docs.hostinger.com/websites/git), [soporte](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/)). La integración no está disponible en *Agency hosting* ni en sitios de *AI Builder*.
+3. **[Verificar en F5]** en el hPanel real: que permita elegir la rama y el directorio destino, y que el plan contratado incluya Git.
+4. Alternativa si no se puede: una *action* de despliegue por FTP con las credenciales en GitHub Secrets.
+
+### 12.4 Si al final no es Hostinger
+
+| Hosting | Base | Rutas |
 |---|---|---|
-| GitHub Pages sin dominio propio | `/ChloeDistrictShop/` | Rutas con hash (`/#/p/:id`), porque Pages no reescribe rutas a `index.html` |
-| GitHub Pages con dominio propio | `/` | Igual que arriba |
-| Netlify / Vercel / Cloudflare Pages | `/` | Rutas limpias (`/p/:id`) con una regla de reescritura estática |
+| Netlify / Vercel / Cloudflare Pages | `/` | Rutas limpias con su regla de reescritura estática (en lugar de `.htaccess`) |
+| GitHub Pages sin dominio propio | `/ChloeDistrictShop/` | Rutas con hash (`/#/p/:id`), porque Pages no reescribe a `index.html` |
 
 ## 13. Estructura del proyecto
 
 ```
 docs/
   SPEC.md
+  GUIA-ADMIN.md                # F4: rutina del dueño paso a paso
   design-preview.html
   preview-assets/              # miniaturas usadas solo por la vista previa
+  brand/                       # SVG maestros del logo
 public/
+  .htaccess
   catalog/
     catalog.json               # fuente de verdad del contenido
     images/                    # *.webp (1200 px) y *-sm.webp (480 px)
-  favicon.svg
+  favicon.svg  apple-touch-icon.png  icon-512.png  og-image.jpg
 scripts/
   import-photos.mjs            # importación inicial con sharp (solo local)
+  build-brand-assets.mjs       # logo en trazos e íconos (solo local)
+  check-dist.mjs               # falla el build si el admin se cuela en dist/
 src/
   main.tsx
-  app/                         # router, layout, proveedores
+  app/                         # router (admin solo en DEV), layout, proveedores
   catalog/                     # schema.ts (Zod), loader, filtros, formato de precio
-  components/                  # ProductCard, CategoryChips, FilterSheet, Gallery, Logo…
+  components/                  # Logo, ProductCard, CategoryChips, FilterSheet, Gallery…
   pages/                       # Home, ProductDetail, Favorites, NotFound
-  admin/                       # carga diferida: editor, imágenes, borrador, publicar
+  admin/                       # solo desarrollo: editor, imágenes, borrador, guardar, ajustes
   styles/                      # tokens.css, reset.css, typography.css
   test/
 ```
 
+Scripts de `package.json`: `dev`, `admin` (`vite --open /admin`), `build` (`tsc -b && vite build && node scripts/check-dist.mjs`), `preview`, `lint`, `test`, `import:photos`, `brand:assets`.
+
 ## 14. Importación inicial
 
-`scripts/import-photos.mjs` (Node + sharp, solo en la máquina del desarrollador):
+`scripts/import-photos.mjs` (Node + sharp, solo local):
 
-1. Lee `Chloe District/` y asigna categoría según la tabla de la §4.
-2. Excluye las 8 fotos de proveedor (lista configurable en el script).
-3. Genera `{id}-1.webp` (1200 px) y `{id}-1-sm.webp` (480 px), respetando EXIF.
-4. Crea productos con nombre provisional descriptivo, `price: null`, `status: 'available'`, `alt` borrador y `createdAt` = fecha de importación.
+1. Lee `Chloe District/` y asigna la categoría según la tabla de la §4.
+2. Excluye las 9 imágenes de [D-07] (lista configurable en el script).
+3. Genera las versiones WebP de 1200 y 480 px con el nombre por hash de la §7, respetando EXIF.
+4. Crea productos con nombre provisional descriptivo, `brand: null`, `price: null`, `sizes: []`, `status: 'available'`, `alt` en borrador y `createdAt` igual a la fecha de importación.
 5. Escribe `public/catalog/catalog.json` validado con el esquema.
 
-Después, nombres, precios, tallas, colores y descripciones se completan desde `/admin`. El script se puede reejecutar sin pisar productos ya editados (solo agrega fotos nuevas).
+Después, nombres, marcas, precios, tallas, colores y descripciones se completan desde `/admin`. El script se puede reejecutar sin pisar productos ya editados: solo agrega fotos nuevas.
 
-## 15. Preguntas abiertas
+## 15. Decisiones y pendientes
 
-| ID | Pregunta | Qué decide | Valor por defecto si no hay respuesta |
+### 15.1 Decisiones (2026-12-02)
+
+| ID | Decisión | Origen |
+|---|---|---|
+| D-01 | Panel `/admin` solo local, excluido del build de producción. Editan el desarrollador y el dueño desde su computador. El repositorio es la fuente de verdad | Respuesta del responsable |
+| D-02 | Hosting previsto: Hostinger con dominio propio. Rutas limpias + `.htaccess`. Despliegue manual de inicio; automático en F5 | Respuesta del responsable ("posiblemente"); plan por confirmar |
+| D-03 | Logo: la propuesta tipográfica de la §8.4 es el logo definitivo | Delegado por el responsable |
+| D-04 | Moneda: pesos colombianos (COP) | Respuesta del responsable |
+| D-05 | Se muestran las marcas: campo `brand`, filtro, búsqueda y títulos. Riesgo R-01 aceptado por el negocio | Respuesta del responsable |
+| D-06 | Categorías de la §4 confirmadas, incluida "Polos" | Respuesta del responsable |
+| D-07 | Se excluyen de la importación las 8 fotos de proveedor y la pieza del globo | Propuesta sin objeción |
+| D-08 | Sin precios: `null` → "Consultar precio" hasta que se carguen desde el admin | Propuesta sin objeción |
+
+### 15.2 Pendientes (ninguno bloquea empezar)
+
+| ID | Pendiente | Bloquea | Cómo se resuelve |
 |---|---|---|---|
-| P-01 | ¿Quién mantendrá el catálogo y desde qué equipo? (tú en el computador / el dueño de la tienda desde celular o PC) | Si `/admin` va en producción y qué flujo de publicación se prioriza | Admin incluido en producción (*chunk* separado), ambos flujos |
-| P-02 | ¿Dónde se publicará y con qué dominio? | Base de Vite, tipo de rutas, workflow de deploy | GitHub Pages + rutas con hash |
-| P-03 | ¿Existe un logo oficial (SVG/PNG/AI)? | Identidad y, posiblemente, paleta | Logo tipográfico de la §8.4 |
-| P-04 | Moneda, número de WhatsApp de pedidos e Instagram | Formato de precio y CTA | COP; WhatsApp e Instagram ocultos hasta configurarse |
-| P-05 | ¿Hay lista de precios, tallas y colores por producto? | Si se cargan en la importación o después en el admin | `price: null` ("Consultar precio") |
-| P-06 | ¿Se muestran nombres de marca en productos, filtros o SEO? | Si el modelo lleva campo `brand` y filtro de marca | Sin campo de marca; nombres descriptivos (ver R-01) |
-| P-07 | ¿Se excluyen las 8 fotos de proveedor y la pieza del globo? | Contenido inicial | Excluidas hasta tener fotos propias |
-| P-08 | ¿Confirmas las categorías de la §4, incluida "Polos" para la carpeta sin nombre? | Navegación | Categorías de la §4 |
-| P-09 | Textos de la marca: frase del hero, barra de anuncios, ciudad, horario, envíos | Copys | Textos neutros marcados "por definir" |
+| P-01 | Número de WhatsApp de pedidos e Instagram | El lanzamiento (WhatsApp es el canal de pedido) | Se cargan en *Ajustes de tienda* del admin |
+| P-02 | Confirmar hosting, plan y dominio | F5 (despliegue) | Si no es Hostinger, aplicar la §12.4 |
+| P-03 | Precios, marcas, tallas y colores reales por producto | El lanzamiento | Se cargan en el admin después de la importación |
+| P-04 | Textos de marca: frase del hero, barra de anuncios, ciudad, horario, envíos | Nada | Textos provisionales; los de la barra se editan en el admin |
+| P-05 | ¿El repositorio es privado? | La configuración del dueño (§6.5) | Si es privado, invitar al dueño como colaborador |
 
 ## 16. Riesgos y consideraciones
 
 | ID | Riesgo | Mitigación |
 |---|---|---|
-| R-01 | **Marcas de terceros.** Las fotos muestran logos y estampados de marcas registradas y la etiqueta "Top Quality". No puedo verificar su procedencia. Usar esos nombres en títulos, filtros o metadatos puede generar reclamaciones de marca y retiros del hosting | Decisión del negocio (P-06). Por defecto: nombres descriptivos sin marcas y sin filtro de marca. Si los productos son originales y hay autorización, se agrega `brand` |
-| R-02 | Sin backend, publicar requiere subir archivos | Flujo de un clic en Chrome/Edge + .zip universal (§6) |
-| R-03 | Si dos personas editan a la vez, la última publicación sobrescribe la otra | Comparación de `updatedAt` antes de escribir y aviso; acordar un solo editor |
-| R-04 | El borrador vive en el navegador: se pierde si se borran los datos del sitio | Aviso de cambios sin publicar y exportación .zip como respaldo |
-| R-05 | Las fotos actuales tienen encuadres y proporciones distintas | Recorte 4:5 en tarjeta, foto completa en detalle; recomendación de guía de fotos (fondo y encuadre fijos) |
-| R-06 | En una SPA, WhatsApp/Instagram muestran la misma vista previa para todos los enlaces | Open Graph global con logo y foto de marca; prerender por producto en una v2 |
-| R-07 | Las versiones mayores recientes (Vite 8, React Router 8, TypeScript 7, Vitest 5) pueden tener cambios que no he revisado | Leer las notas de versión al hacer el scaffolding; fijar versiones en `package-lock.json` |
+| R-01 | **Marcas de terceros.** Las fotos muestran logos y estampados de marcas registradas y la etiqueta "Top Quality". No puedo verificar su procedencia. Mostrar esos nombres en títulos, filtros y metadatos puede generar reclamaciones de marca y retiros del hosting | **Aceptado por el negocio** [D-05]. En la interfaz, las marcas aparecen solo como texto: sin sus logotipos en el diseño del sitio y sin afirmar afiliación con ellas |
+| R-02 | Sin backend, publicar requiere guardar, hacer commit y push, y subir | Despliegue automático (§12.3); guía del dueño (§6.5) |
+| R-03 | Dos personas editando a la vez pueden pisarse; un conflicto de git en `catalog.json` es difícil de resolver para el dueño | `git pull` antes de editar; aviso del admin si el archivo cambió en disco; acordar un solo editor a la vez |
+| R-04 | El borrador vive en el navegador: se pierde si se borran los datos del sitio | Aviso de cambios sin guardar y descarga .zip como respaldo |
+| R-05 | Las fotos actuales tienen encuadres y proporciones distintas | Recorte 4:5 en tarjeta y foto completa en detalle; recomendar una guía de fotos (fondo y encuadre fijos) |
+| R-06 | En una SPA, WhatsApp e Instagram muestran la misma vista previa para todos los enlaces | `og-image.jpg` global con el logo; prerender por producto en v2 |
+| R-07 | Las versiones mayores recientes (Vite 8, React Router 8, TypeScript 7, Vitest 5, opentype.js 2) pueden traer cambios que no he revisado | Leer las notas de versión en F0; fijar versiones con `package-lock.json` |
+| R-08 | El dueño necesita Node, GitHub Desktop y acceso al repo | Configuración única asistida (§6.5) y `docs/GUIA-ADMIN.md` |
+| R-09 | Cambios subidos a mano al hosting sin pasar por el repo se pierden en el siguiente despliegue | Regla de la §6.1: todo cambio pasa por el repo |
+| R-10 | La regla `.htaccess` y la integración Git de Hostinger no se han probado en una cuenta real | Verificaciones de F0 y F5 (§12.1, §12.3) |
 
 ## 17. Plan de implementación
 
-Sin estimaciones de tiempo: se acuerdan cuando se cierren las preguntas abiertas.
+Sin estimaciones de tiempo: se acuerdan al arrancar.
 
 | Fase | Entregable | Criterio de aceptación |
 |---|---|---|
-| F0 · Base | Scaffolding Vite `react-ts`, tokens CSS, fuentes, router, layout vacío, workflow de build | `npm run build` sin errores; la página muestra header y footer con el logo en 360 px y 1440 px |
+| F0 · Base | Scaffolding, tokens CSS, fuentes, router (admin solo en DEV), `Logo.tsx` y recursos de marca, `.htaccess`, `check-dist.mjs`, workflow de CI (lint, test, build) | `npm run build` sin errores; `dist/.htaccess` existe; header y footer con el logo en 360 y 1440 px; favicon visible |
 | F1 · Datos | Esquema Zod, `import-photos.mjs`, `catalog.json` inicial, loader con estados | El catálogo importado pasa la validación; tests del esquema en verde |
-| F2 · Catálogo | Inicio, hero, mosaico de categorías, grilla, chips, búsqueda, filtros, orden, estado en URL | RF-01 a RF-07 cumplidos con tests |
-| F3 · Detalle | Galería, tallas, colores, WhatsApp, compartir, favoritos, relacionados | RF-08 a RF-11; navegación por teclado completa |
-| F4 · Admin | CRUD, imágenes en el navegador, borrador en IndexedDB, publicar (disco y .zip), importar | Crear, editar y borrar un producto con foto, publicar, hacer push y verlo en el sitio |
-| F5 · Pulido y deploy | Animaciones, accesibilidad, rendimiento, metadatos, Open Graph global, deploy | Lighthouse móvil ≥ 90 en el build publicado; sin errores de consola; revisión en iPhone y Android reales |
+| F2 · Catálogo | Inicio, hero, mosaico de categorías, grilla, chips, búsqueda, filtros (incluida la marca), orden, estado en la URL | RF-01 a RF-07 cumplidos con tests |
+| F3 · Detalle | Galería, tallas, colores, WhatsApp, compartir, favoritos, relacionados, 404 | RF-08 a RF-12; navegación completa por teclado |
+| F4 · Admin | CRUD, marcas con sugerencias, imágenes en el navegador, borrador en IndexedDB, guardar en disco y .zip, importar, ajustes de tienda, `GUIA-ADMIN.md` | Crear, editar y borrar un producto con foto, guardar, hacer push y verlo publicado; RF-14 (el build falla si el admin se cuela) |
+| F5 · Pulido y deploy | Animaciones, accesibilidad, rendimiento, metadatos, `og-image`, despliegue en Hostinger y automatización (§12.3) | RF-13 en el sitio real; Lighthouse móvil ≥ 90; sin errores de consola; revisión en iPhone y Android reales |
 
 ## 18. Definición de terminado (v1)
 
-- Todos los RF de la §10 con criterio de aceptación comprobado.
-- `npm run build`, `npm run lint` y `npm test` en verde en CI.
-- Sitio publicado en la URL acordada y catálogo editado de punta a punta con el admin.
-- Este SPEC actualizado con las respuestas de la §15 y las decisiones tomadas durante el desarrollo.
+- Todos los RF de la §10 con su criterio de aceptación comprobado.
+- `npm run build` (con `check-dist`), `npm run lint` y `npm test` en verde en CI.
+- Sitio publicado en el dominio acordado, con WhatsApp configurado y el catálogo editado de punta a punta con el admin, por el desarrollador y por el dueño.
+- Este SPEC actualizado con las decisiones tomadas durante el desarrollo.
+
+## 19. Arranque (F0)
+
+1. Generar la plantilla **en una carpeta temporal**, no en la raíz: `--overwrite` puede vaciar la carpeta y borrar `docs/`.
+
+   ```bash
+   npm create vite@9.4.0 ../cd-scaffold -- --template react-ts --no-interactive
+   ```
+
+   Los flags `--template` y `--no-interactive` aparecen en el código del CLI de `create-vite` 9.4.0. Todavía no he ejecutado el comando.
+2. Copiar el contenido de `../cd-scaffold/` a la raíz del repo y fusionar a mano `README.md` y `.gitignore` (mantener `Chloe District/`; agregar `node_modules`, `dist` y `.env*`).
+3. Instalar dependencias:
+
+   ```bash
+   npm install
+   npm install react-router zod idb-keyval fflate @fontsource/playfair-display @fontsource-variable/inter
+   npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom sharp opentype.js
+   ```
+
+4. Revisar las notas de versión de React Router 8, Vite 8, TypeScript 7, Vitest 5 y opentype.js 2 (R-07).
+5. Crear una rama de trabajo (`feat/f0-base`) y seguir los entregables de F0 de la §17.
+
+## 20. Estado de la implementación (2026-12-02)
+
+Rama `feat/catalogo-v1`, sin commits todavía.
+
+### 20.1 Hecho y verificado
+
+| Fase | Estado | Cómo se verificó |
+|---|---|---|
+| F0 · Base | Hecha | `npm run build` OK; `dist/.htaccess` presente; logo, favicon, íconos y `og-image.jpg` generados por `npm run brand:assets`; workflow de CI en `.github/workflows/ci.yml` (aún no ejecutado en GitHub) |
+| F1 · Datos | Hecha | `npm run import:photos`: 56 productos, 9 fotos excluidas (D-07), 12,4 MB de WebP (1200 px ≈ 191 KB, 480 px ≈ 36 KB de media); test que valida el `catalog.json` del proyecto |
+| F2 · Catálogo | Hecha | Playwright sobre el build: búsqueda sin tildes, chips y filtros reflejados en la URL, sin desborde horizontal en 320, 360, 390, 768, 1024 y 1440 px (inicio, detalle, favoritos y 404), sin errores de consola |
+| F3 · Detalle | Hecha | Visor abre y cierra con Escape; favoritos con contador; título por producto; 404 para productos inexistentes |
+| F4 · Admin | Hecha | Playwright en `npm run dev`: edición rápida de precio y marca (con unificación de escritura), validación de oferta, foto procesada en el navegador, borrador restaurado tras recargar, "Ver como cliente", descarga y contenido del .zip, escritura en disco (`writeToProject`) con borrado de huérfanas probada sobre OPFS. En producción `/admin` muestra la 404 y `check-dist` falla si se inyecta la marca del admin en `dist/` (probado) |
+| F5 · Pulido y deploy | Parcial | Animaciones, accesibilidad base y metadatos hechos. Falta el despliegue (P-02), la medición con Lighthouse y la revisión en dispositivos reales |
+
+Pruebas: 34 (Vitest) en `src/**/*.test.ts(x)`.
+
+### 20.2 Desviaciones y hallazgos
+
+- **opentype.js 2.0** falla al aplicar sustituciones `ccmp` de Playfair (`stringToGlyphs`) y su `Path.toPathData` emite `NaN` en algunos puntos. `build-brand-assets.mjs` mapea carácter → glifo y serializa los trazados por su cuenta.
+- **Datos importados**: nombres y colores son descriptivos y provisionales; marca, precio y tallas quedan vacíos (D-08, P-03). No se infirieron marcas de los logos.
+- **Bundle público**: ≈ 139 KB gzip de JS, sobre todo react-dom, react-router y zod. Sin medir con Lighthouse; si no alcanza ≥ 90 en móvil, la primera opción es validar con `zod/mini`.
+- **`og:image`** usa ruta relativa hasta que exista dominio (P-02); algunos servicios requieren URL absoluta.
+- **Aviso en desarrollo**: React Router muestra "No `HydrateFallback` element provided" al abrir `/admin` aunque la ruta define `HydrateFallback`. Solo en el panel local; no afecta el funcionamiento. Pendiente de investigar.
+
+### 20.3 Pendiente de verificación manual
+
+- "Guardar en el proyecto" con el selector de carpetas real de Chrome/Edge (la API se probó sobre OPFS, no con el diálogo nativo).
+- Revisión en iPhone y Android reales.
+- Regla `.htaccess` en el hosting real (RF-13) y despliegue (§12).

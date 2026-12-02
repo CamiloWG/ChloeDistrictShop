@@ -1,0 +1,320 @@
+/* Reset mínimo + primitivas globales (botones, chips, badges). SPEC §8.6 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 72px);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--cd-bone);
+  color: var(--cd-ink);
+  font: 400 16px/1.55 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: inherit;
+  font-size: inherit;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cd-red);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--cd-red);
+  color: var(--cd-bone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ───────── Utilidades ───────── */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  font: 600 11px/1.2 var(--font-ui);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cd-taupe);
+}
+
+.h2 {
+  font: 700 var(--text-h2) / 1.05 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.h2 em {
+  font-style: italic;
+}
+
+/* ───────── Botones ───────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius);
+  font: 600 14px/1 var(--font-ui);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--cd-red);
+  color: var(--cd-bone);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--cd-red-700);
+}
+
+.btn--secondary {
+  background: var(--cd-ink);
+  color: var(--cd-bone);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: var(--cd-ink-soft);
+}
+
+.btn--outline {
+  border: 1px solid var(--cd-ink);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--cd-ink);
+  color: var(--cd-bone);
+}
+
+.btn--ghost-light {
+  border: 1px solid rgb(247 243 236 / 0.4);
+  color: var(--cd-bone);
+}
+
+.btn--ghost-light:hover {
+  background: var(--cd-bone);
+  color: var(--cd-ink);
+}
+
+.btn--link {
+  min-height: auto;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--cd-brass-700);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ───────── Chips ───────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--cd-ink);
+  border-radius: 999px;
+  font: 500 14px/1 var(--font-ui);
+  white-space: nowrap;
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.chip small {
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.chip:hover {
+  background: var(--cd-sand-100);
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-current='true'] {
+  background: var(--cd-red);
+  border-color: var(--cd-red);
+  color: var(--cd-bone);
+}
+
+/* ───────── Badges ───────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius);
+  background: var(--cd-ink);
+  color: var(--cd-bone);
+  font: 600 10px/1 var(--font-ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge--red {
+  background: var(--cd-red);
+}
+
+.badge--olive {
+  background: var(--cd-olive);
+}
+
+/* ───────── Precio ───────── */
+.price-row {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.price {
+  font: 600 15px/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.price--sale {
+  color: var(--cd-red);
+}
+
+.price--ask {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--cd-taupe);
+}
+
+.price-old {
+  font-size: 12px;
+  color: var(--cd-taupe);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────── Diálogos nativos ───────── */
+dialog {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgb(17 17 17 / 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* Entrada escalonada de tarjetas (SPEC §8.7) */
+@keyframes cd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes cd-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

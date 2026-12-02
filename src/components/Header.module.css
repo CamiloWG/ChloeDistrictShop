@@ -1,0 +1,133 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: rgb(247 243 236 / 0.93);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cd-sand-300);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--header-h);
+}
+
+.logoLink {
+  display: inline-flex;
+  flex: none;
+}
+
+.logo {
+  --fs: 24px;
+}
+
+.nav {
+  display: none;
+  gap: 28px;
+  margin-left: 24px;
+}
+
+.navLink {
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  font: 500 14px/1 var(--font-ui);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.navLink:hover,
+.navLink[aria-current='page'] {
+  border-color: var(--cd-ink);
+}
+
+.searchDesktop {
+  display: none !important;
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.iconBtn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: background var(--dur) var(--ease);
+}
+
+.iconBtn:hover {
+  background: var(--cd-sand-100);
+}
+
+.count {
+  position: absolute;
+  top: 5px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--cd-red);
+  color: var(--cd-bone);
+  font: 700 10px/18px var(--font-ui);
+  text-align: center;
+}
+
+.mobileSearch {
+  padding-bottom: 12px;
+  animation: cd-rise 0.25s var(--ease) both;
+}
+
+@media (max-width: 379px) {
+  .inner {
+    gap: 8px;
+  }
+
+  .logo {
+    --fs: 22px;
+  }
+
+  .logo :global(span:last-child) {
+    letter-spacing: 0.24em;
+    margin-right: -0.24em;
+  }
+
+  .iconBtn {
+    width: 40px;
+  }
+}
+
+@media (min-width: 640px) {
+  .searchDesktop {
+    display: flex !important;
+    flex: 1;
+    max-width: 380px;
+    margin-left: auto;
+  }
+
+  .actions {
+    margin-left: 0;
+  }
+
+  .onlyMobile,
+  .mobileSearch {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: flex;
+  }
+
+  .logo {
+    --fs: 28px;
+  }
+}
