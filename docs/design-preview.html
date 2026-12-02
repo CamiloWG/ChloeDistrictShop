@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chloe District · Vista previa de diseño</title>
+<!-- Solo esta vista previa carga fuentes desde Google Fonts. El sitio real las empaqueta con @fontsource (SPEC §5). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap" rel="stylesheet">
+<style>
+/* ───────── Tokens (SPEC §8.2) ───────── */
+:root{
+  --cd-ink:#111111; --cd-bone:#F7F3EC; --cd-sand-100:#EFE6D8; --cd-sand-300:#D9C7AB;
+  --cd-taupe:#6B6155; --cd-red:#B3122B; --cd-brass:#B08A4E; --cd-brass-700:#8A6A36; --cd-olive:#5C5C43;
+  --font-display:"Playfair Display", Georgia, "Times New Roman", serif;
+  --font-ui:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --radius:2px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cd-bone);color:var(--cd-ink);font:400 16px/1.55 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cd-red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ───────── Documento ───────── */
+.notice{background:var(--cd-ink);color:var(--cd-bone);font-size:13px;padding:10px 16px;text-align:center}
+.notice b{color:var(--cd-brass)}
+.doc{max-width:1320px;margin:0 auto;padding:56px 16px 96px}
+@media (min-width:768px){.doc{padding:72px 40px 120px}}
+.doc-title{font:italic 900 clamp(2.5rem,6vw + 1rem,5.5rem)/.95 var(--font-display);letter-spacing:-.02em}
+.doc-lead{max-width:62ch;margin-top:20px;color:var(--cd-taupe);font-size:1.0625rem}
+.sec{margin-top:88px}
+.sec-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--cd-sand-300);padding-bottom:14px;margin-bottom:28px}
+.sec-num{font:600 12px/1 var(--font-ui);letter-spacing:.22em;color:var(--cd-brass-700)}
+.sec-title{font:700 clamp(1.75rem,2.5vw + 1rem,2.5rem)/1.1 var(--font-display)}
+.sec-note{color:var(--cd-taupe);font-size:14px;max-width:70ch;margin:-12px 0 24px}
+.eyebrow{font:600 11px/1.2 var(--font-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--cd-taupe)}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;white-space:nowrap}
+.logo-chloe{font:italic 900 28px/1 var(--font-display);letter-spacing:-.01em}
+.logo-rule{width:1px;height:22px;background:currentColor;opacity:.45;margin:0 12px}
+.logo-district{font:600 11px/1 var(--font-ui);letter-spacing:.42em;text-transform:uppercase;margin-right:-.42em}
+.logo-stack{display:inline-grid;justify-items:stretch;justify-self:start;width:max-content}
+.logo-stack .logo-chloe{font-size:clamp(64px,10vw,112px);line-height:.9}
+.logo-spread{display:flex;justify-content:space-between;font:600 clamp(12px,1.6vw,17px)/1 var(--font-ui);margin-top:10px;padding:0 .2em}
+.logo-spread i{font-style:normal}
+.mono{width:120px;height:120px;display:grid;place-items:center;background:var(--cd-ink);color:var(--cd-bone);position:relative}
+.mono::after{content:"";position:absolute;inset:8px;border:1px solid var(--cd-brass)}
+.mono span{font:italic 900 52px/1 var(--font-display);letter-spacing:-.08em;margin-left:-.08em}
+.logo-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:900px){.logo-grid{grid-template-columns:1.1fr 1.4fr .8fr}}
+.logo-tile{min-height:240px;display:grid;place-items:center;padding:clamp(16px,5vw,32px);min-width:0;border:1px solid var(--cd-sand-300);position:relative}
+.logo-tile--ink{background:var(--cd-ink);color:var(--cd-bone);border-color:var(--cd-ink)}
+.logo-tile--ink .logo-spread{color:var(--cd-brass)}
+.logo-tile .eyebrow{position:absolute;left:16px;top:14px}
+.logo-tile--ink .eyebrow{color:var(--cd-sand-300)}
+
+/* Paleta */
+.swatches{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.sw{border:1px solid var(--cd-sand-300);background:#fff0}
+.sw-chip{height:96px;display:flex;align-items:flex-end;padding:10px;font:600 13px/1 var(--font-ui)}
+.sw-meta{padding:10px;font-size:12px;line-height:1.45}
+.sw-meta b{display:block;font-size:13px}
+.sw-meta code{font-size:12px;color:var(--cd-taupe)}
+.photo-strip{display:flex;gap:4px;margin-top:20px;align-items:stretch;flex-wrap:wrap}
+.photo-strip span{flex:1 1 60px;height:36px;display:flex;align-items:flex-end;padding:4px 6px;font-size:10px;color:#fff;text-shadow:0 1px 2px #0008}
+.photo-strip-label{font-size:12px;color:var(--cd-taupe);margin-top:8px}
+
+/* Tipografía */
+.type-grid{display:grid;gap:24px}
+@media (min-width:900px){.type-grid{grid-template-columns:1.3fr 1fr}}
+.type-card{border:1px solid var(--cd-sand-300);padding:clamp(20px,4vw,28px);min-width:0}
+.type-display{font:italic 900 clamp(2.5rem,7vw,5.5rem)/.95 var(--font-display);letter-spacing:-.02em}
+.type-display em{color:var(--cd-red)}
+.type-h2{font:700 2.25rem/1.1 var(--font-display);margin-top:16px}
+.type-body{margin-top:16px;max-width:52ch}
+.type-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--cd-sand-300)}
+.type-row:last-child{border:0}
+.type-row small{color:var(--cd-taupe);font-size:12px;white-space:nowrap}
+
+/* Componentes */
+.comp-grid{display:grid;gap:24px}
+@media (min-width:900px){.comp-grid{grid-template-columns:repeat(3,1fr)}}
+.comp{border:1px solid var(--cd-sand-300);padding:24px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+
+/* ───────── Componentes del sitio ───────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;min-height:48px;padding:0 24px;border-radius:var(--radius);font:600 14px/1 var(--font-ui);letter-spacing:.04em;transition:background .2s var(--ease),color .2s var(--ease),transform .2s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn--primary{background:var(--cd-red);color:var(--cd-bone)}
+.btn--primary:hover{background:#9A0F25}
+.btn--secondary{background:var(--cd-ink);color:var(--cd-bone)}
+.btn--secondary:hover{background:#2a2a2a}
+.btn--outline{border:1px solid var(--cd-ink)}
+.btn--outline:hover{background:var(--cd-ink);color:var(--cd-bone)}
+.btn--ghost-light{border:1px solid #F7F3EC66;color:var(--cd-bone)}
+.btn--ghost-light:hover{background:var(--cd-bone);color:var(--cd-ink)}
+.btn--link{min-height:auto;padding:0;text-decoration:underline;text-decoration-color:var(--cd-brass-700);text-underline-offset:6px;text-decoration-thickness:2px}
+.btn svg{width:18px;height:18px}
+.btn--block{width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 16px;border:1px solid var(--cd-ink);border-radius:999px;font:500 14px/1 var(--font-ui);transition:background .2s var(--ease),color .2s var(--ease)}
+.chip small{font-size:11px;opacity:.65}
+.chip:hover{background:var(--cd-sand-100)}
+.chip[aria-pressed="true"]{background:var(--cd-red);border-color:var(--cd-red);color:var(--cd-bone)}
+.badge{display:inline-flex;align-items:center;height:24px;padding:0 9px;font:600 10px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;background:var(--cd-ink);color:var(--cd-bone);border-radius:var(--radius)}
+.badge--red{background:var(--cd-red)}
+.badge--olive{background:var(--cd-olive)}
+.badge--bone{background:var(--cd-bone);color:var(--cd-ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ───────── Maquetas (container queries: el mismo HTML se ve móvil o escritorio según su ancho) ───────── */
+.browser{border:1px solid var(--cd-sand-300);background:#fff;box-shadow:0 30px 60px -30px #11111140}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#E9E3D9;border-bottom:1px solid var(--cd-sand-300)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:var(--cd-sand-300)}
+.browser-bar span{margin-left:12px;font-size:12px;color:var(--cd-taupe);background:var(--cd-bone);padding:4px 12px;border-radius:999px}
+.phones{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;margin-top:48px}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;width:min(410px,100%)}
+.phone{width:100%;height:800px;border:10px solid var(--cd-ink);border-radius:46px;overflow:hidden;background:var(--cd-bone);box-shadow:0 30px 60px -30px #11111166}
+.phone-screen{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.phone-screen::-webkit-scrollbar{display:none}
+
+.site-wrap{container:site / inline-size}
+.site{background:var(--cd-bone);color:var(--cd-ink);position:relative}
+.wrap{padding:0 16px}
+@container site (min-width:640px){.wrap{padding:0 24px}}
+@container site (min-width:1024px){.wrap{padding:0 40px}}
+
+/* Barra de anuncios */
+.announce{background:var(--cd-ink);color:var(--cd-bone);overflow:hidden;height:34px;display:flex;align-items:center}
+.announce-track{display:flex;gap:28px;white-space:nowrap;animation:marquee 26s linear infinite;font:600 11px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase}
+.announce-track i{color:var(--cd-brass);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:20;background:#F7F3ECEE;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--cd-sand-300)}
+.hdr-in{display:flex;align-items:center;gap:16px;height:60px}
+.hdr .logo-chloe{font-size:24px}
+.hdr .logo-district{font-size:9.5px}
+.hdr-nav{display:none;gap:28px;font:500 14px/1 var(--font-ui);margin-left:24px}
+.hdr-nav a{padding:6px 0;border-bottom:1px solid transparent}
+.hdr-nav a:hover,.hdr-nav a[aria-current]{border-color:var(--cd-ink)}
+.hdr-search{display:none;flex:1;max-width:360px;margin-left:auto;align-items:center;gap:10px;height:40px;padding:0 14px;background:var(--cd-sand-100);border-radius:999px;color:var(--cd-taupe);font-size:14px}
+.hdr-search svg{width:16px;height:16px}
+.hdr-icons{display:flex;gap:4px;margin-left:auto}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:50%}
+.icon-btn:hover{background:var(--cd-sand-100)}
+.icon-btn svg{width:21px;height:21px}
+.icon-btn .count{position:absolute;top:6px;right:5px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--cd-red);color:var(--cd-bone);font:700 10px/17px var(--font-ui);text-align:center}
+@container site (max-width:379px){
+  .hdr-in{gap:8px}.hdr .logo-district{font-size:8.5px;letter-spacing:.24em;margin-right:-.24em}.hdr .logo-rule{margin:0 8px}
+  .icon-btn{width:40px}.toolbar{flex-wrap:wrap}.toolbar .results{flex-basis:100%}
+}
+@container site (min-width:640px){.hdr-search{display:flex}.hdr-icons{margin-left:0}.only-sm{display:none}}
+@container site (min-width:1024px){.hdr-in{height:72px}.hdr-nav{display:flex}.hdr .logo-chloe{font-size:28px}.hdr .logo-district{font-size:11px}}
+
+/* Hero */
+.hero{background:var(--cd-ink);color:var(--cd-bone);overflow:hidden}
+.hero-in{display:grid;gap:36px;padding-top:44px;padding-bottom:48px}
+.hero .eyebrow{color:var(--cd-brass)}
+.hero-title{font:italic 900 clamp(3rem,13cqi,7rem)/.92 var(--font-display);letter-spacing:-.02em;margin-top:14px}
+.hero-title em{color:var(--cd-red);font-style:italic}
+.hero-title span{font-style:normal;font-weight:700}
+.hero-sub{margin-top:18px;max-width:40ch;color:#E9E1D3;font-size:15px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.collage{position:relative;height:300px}
+.polaroid{position:absolute;width:52%;background:var(--cd-bone);padding:8px 8px 30px;box-shadow:0 24px 40px -18px #000c;transition:transform .5s var(--ease)}
+.polaroid img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.polaroid figcaption{position:absolute;left:10px;bottom:9px;font:italic 700 13px/1 var(--font-display);color:var(--cd-ink)}
+.polaroid:nth-child(1){left:0;top:24px;transform:rotate(-6deg)}
+.polaroid:nth-child(2){left:26%;top:0;transform:rotate(3deg);z-index:2}
+.polaroid:nth-child(3){right:0;top:40px;transform:rotate(-2deg)}
+.collage:hover .polaroid:nth-child(1){transform:rotate(-9deg) translateX(-8px)}
+.collage:hover .polaroid:nth-child(3){transform:rotate(1deg) translateX(8px)}
+@container site (min-width:640px){.collage{height:420px}.polaroid{width:40%}.polaroid:nth-child(2){left:30%}}
+@container site (min-width:1024px){
+  .hero-in{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:72px;padding-bottom:80px;min-height:560px}
+  .hero-title{font-size:clamp(4.5rem,7.4cqi,7.5rem)}
+  .hero-sub{font-size:17px}
+  .collage{height:460px}.polaroid{width:46%}.polaroid:nth-child(2){left:27%}
+}
+
+/* Categorías */
+.cats{padding-top:48px}
+.cats-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}
+.h2{font:700 clamp(1.75rem,5cqi,2.75rem)/1.05 var(--font-display);letter-spacing:-.01em}
+.h2 em{font-style:italic}
+.cat-row{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.cat-row::-webkit-scrollbar{display:none}
+.cat-tile{position:relative;aspect-ratio:3/4;overflow:hidden;scroll-snap-align:start;background:var(--cd-sand-100)}
+.cat-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cat-tile:hover img{transform:scale(1.05)}
+.cat-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#111111d9)}
+.cat-tile div{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:var(--cd-bone)}
+.cat-tile b{display:block;font:italic 900 28px/1 var(--font-display)}
+.cat-tile small{font:600 10px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--cd-sand-300)}
+@container site (min-width:640px){.cat-row{grid-auto-columns:38%}}
+@container site (min-width:1024px){.cat-row{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}.cat-tile b{font-size:34px}}
+
+/* Chips + toolbar */
+.chipbar{position:sticky;top:60px;z-index:15;background:var(--cd-bone);margin-top:40px;border-bottom:1px solid var(--cd-sand-300)}
+.chipbar-in{display:flex;gap:8px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.chipbar-in::-webkit-scrollbar{display:none}
+@container site (min-width:1024px){.chipbar{top:72px}}
+.toolbar{display:flex;align-items:center;gap:12px;padding-top:16px;padding-bottom:16px;font-size:13px}
+.toolbar .results{color:var(--cd-taupe);margin-right:auto}
+.toolbar .results b{color:var(--cd-ink)}
+.tool-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--cd-sand-300);border-radius:var(--radius);font:500 13px/1 var(--font-ui);background:#fff0}
+.tool-btn:hover{border-color:var(--cd-ink)}
+.tool-btn svg{width:16px;height:16px}
+.sort-label{display:none}
+@container site (min-width:640px){.sort-label{display:inline}}
+
+/* Grilla y tarjeta */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 12px;padding-bottom:56px}
+@container site (min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:32px 16px}}
+@container site (min-width:1024px){.grid{grid-template-columns:repeat(4,1fr);gap:40px 20px}}
+@container site (min-width:1400px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{display:flex;flex-direction:column;gap:12px;animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.card-media{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cd-sand-100)}
+.card-link{display:block;width:100%;height:100%}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .3s}
+.card:hover .card-media img{transform:scale(1.04)}
+.card-media .badge{position:absolute;left:10px;top:10px}
+.fav{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#F7F3ECE6;transition:transform .2s var(--ease)}
+.fav svg{width:18px;height:18px}
+.fav:hover{transform:scale(1.08)}
+.fav[aria-pressed="true"] svg{fill:var(--cd-red);stroke:var(--cd-red)}
+.card-title{font:500 14px/1.35 var(--font-ui);margin-top:4px}
+@container site (min-width:1024px){.card-title{font-size:15px}}
+.price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font:600 15px/1 var(--font-ui);font-variant-numeric:tabular-nums}
+.price--sale{color:var(--cd-red)}
+.price--ask{font-weight:500;color:var(--cd-taupe);font-size:13px}
+.price-old{font-size:12px;color:var(--cd-taupe);font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #11111126}
+.card.is-soldout .card-media img{filter:grayscale(1) contrast(.9);opacity:.75}
+
+/* Footer */
+.ftr{background:var(--cd-ink);color:var(--cd-bone);padding-top:56px;padding-bottom:40px}
+.ftr-in{display:grid;gap:36px}
+.ftr .logo-spread{color:var(--cd-brass)}
+.ftr .logo-stack .logo-chloe{font-size:clamp(56px,14cqi,96px)}
+.ftr-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:14px}
+.ftr-cols h4{font:600 11px/1 var(--font-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--cd-brass);margin-bottom:14px}
+.ftr-cols a{display:block;padding:5px 0;color:#E9E1D3}
+.ftr-cols a:hover{color:var(--cd-bone)}
+.ftr-legal{margin-top:40px;padding-top:20px;border-top:1px solid #F7F3EC22;font-size:12px;color:#B9AF9F}
+@container site (min-width:1024px){.ftr-in{grid-template-columns:1fr 1.2fr;align-items:end}.ftr-cols{grid-template-columns:repeat(3,1fr)}}
+
+/* Botón flotante WhatsApp (solo móvil) */
+.fab-dock{position:sticky;bottom:16px;height:0;display:flex;justify-content:flex-end;padding-right:16px;z-index:30}
+.fab{transform:translateY(-100%);width:56px;height:56px;border-radius:50%;background:var(--cd-ink);color:var(--cd-bone);display:grid;place-items:center;box-shadow:0 12px 24px -8px #000a}
+.fab svg{width:26px;height:26px}
+@container site (min-width:1024px){.fab-dock{display:none}}
+
+/* Detalle de producto */
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--cd-taupe);padding-top:16px;padding-bottom:16px}
+.crumbs a:hover{color:var(--cd-ink)}
+.pdp{display:grid;gap:24px;padding-bottom:40px}
+.pdp-main{position:relative;background:var(--cd-sand-100);aspect-ratio:4/5;overflow:hidden;margin:0 -16px}
+.pdp-main img{width:100%;height:100%;object-fit:cover;transition:object-position .5s var(--ease)}
+.pdp-main .badge{position:absolute;left:16px;top:16px}
+.pdp-thumbs{display:flex;gap:8px;margin-top:10px}
+.pdp-thumbs button{width:64px;aspect-ratio:4/5;overflow:hidden;background:var(--cd-sand-100);outline:1px solid transparent;outline-offset:2px}
+.pdp-thumbs button[aria-current="true"]{outline-color:var(--cd-ink)}
+.pdp-thumbs img{width:100%;height:100%;object-fit:cover}
+.pdp-title{font:700 clamp(2rem,6cqi,3rem)/1.02 var(--font-display);letter-spacing:-.01em;margin-top:10px}
+.pdp-title em{font-style:italic}
+.pdp .price-row{margin-top:14px}
+.pdp .price{font-size:22px}
+.pdp .price-old{font-size:15px}
+.pdp-block{margin-top:24px}
+.pdp-label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}
+.pdp-label span{color:var(--cd-taupe)}
+.swatch-row{display:flex;gap:10px}
+.swatch{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;outline:1px solid transparent;outline-offset:3px}
+.swatch i{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #11111126}
+.swatch[aria-pressed="true"]{outline-color:var(--cd-ink)}
+.size-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.size{height:46px;border:1px solid var(--cd-sand-300);font:500 14px/1 var(--font-ui);border-radius:var(--radius);transition:all .15s var(--ease)}
+.size:hover{border-color:var(--cd-ink)}
+.size[aria-pressed="true"]{background:var(--cd-ink);color:var(--cd-bone);border-color:var(--cd-ink)}
+.size:disabled{color:#A79C8C;text-decoration:line-through;cursor:not-allowed;background:var(--cd-sand-100)}
+.pdp-actions{display:none;gap:10px;margin-top:28px}
+.pdp-desc{font-size:15px;color:#3a352e;max-width:56ch}
+.pdp-help{font-size:12px;color:var(--cd-taupe);margin-top:10px}
+.pdp-sticky{position:sticky;bottom:0;z-index:25;display:flex;gap:10px;align-items:center;padding:12px 16px;background:#F7F3ECF2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--cd-sand-300)}
+.pdp-sticky .btn{flex:1}
+.related{padding-top:24px;border-top:1px solid var(--cd-sand-300)}
+.related .h2{font-size:clamp(1.5rem,4cqi,2.25rem);margin:20px 0}
+.related .grid{padding-bottom:32px}
+@container site (min-width:640px){.pdp-main{margin:0}}
+@container site (min-width:1024px){
+  .pdp{grid-template-columns:7fr 5fr;gap:56px;align-items:start;padding-bottom:72px}
+  .pdp-gallery{display:grid;grid-template-columns:72px 1fr;gap:12px}
+  .pdp-thumbs{flex-direction:column;margin-top:0;order:-1}
+  .pdp-thumbs button{width:72px}
+  .pdp-info{position:sticky;top:96px}
+  .pdp-actions{display:flex;flex-wrap:wrap}
+  .pdp-sticky{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">Vista previa de diseño · <b>nombres y precios de ejemplo, no reales</b> · Prueba los chips, el corazón, colores y tallas</div>
+
+<main class="doc">
+  <p class="eyebrow">Propuesta visual · SPEC §8</p>
+  <h1 class="doc-title" style="margin-top:12px">Chloe District,<br>editorial de distrito.</h1>
+  <p class="doc-lead">Fondo hueso cálido sacado de las paredes y el piso de sus fotos, tinta negra de los racks y las prendas, y un rojo intenso como único acento. La serif itálica retoma el estilo que ya usan en los nombres de sus catálogos de WhatsApp.</p>
+
+  <!-- 01 Logo -->
+  <section class="sec" aria-labelledby="s1">
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title" id="s1">Logo tipográfico</h2></div>
+    <p class="sec-note">Propuesta mientras no exista un logo oficial (pregunta P-03). Se entregará como SVG con el texto convertido a trazos.</p>
+    <div class="logo-grid">
+      <div class="logo-tile"><span class="eyebrow">Horizontal · header</span>
+        <span class="logo"><span class="logo-chloe" style="font-size:clamp(30px,9vw,44px)">Chloe</span><span class="logo-rule" style="height:34px"></span><span class="logo-district" style="font-size:clamp(10px,3vw,15px)">District</span></span>
+      </div>
+      <div class="logo-tile logo-tile--ink"><span class="eyebrow">Apilado · hero y footer</span>
+        <span class="logo-stack"><span class="logo-chloe">Chloe</span><span class="logo-spread" aria-label="District"><i>D</i><i>I</i><i>S</i><i>T</i><i>R</i><i>I</i><i>C</i><i>T</i></span></span>
+      </div>
+      <div class="logo-tile"><span class="eyebrow">Monograma · favicon</span>
+        <div class="row" style="gap:20px"><div class="mono"><span>CD</span></div><div class="mono" style="width:48px;height:48px"><span style="font-size:22px">CD</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Paleta -->
+  <section class="sec" aria-labelledby="s2">
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title" id="s2">Paleta</h2></div>
+    <p class="sec-note">Contrastes calculados con la fórmula WCAG. <code>sand-300</code> y <code>brass</code> sobre hueso no alcanzan AA para texto: solo se usan como decoración (o <code>brass</code> sobre tinta).</p>
+    <div class="swatches" id="swatches"></div>
+    <div class="photo-strip" id="photoStrip" aria-hidden="true"></div>
+    <p class="photo-strip-label">Colores dominantes extraídos de las 65 fotos (origen de la paleta).</p>
+  </section>
+
+  <!-- 03 Tipografía -->
+  <section class="sec" aria-labelledby="s3">
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title" id="s3">Tipografía</h2></div>
+    <div class="type-grid">
+      <div class="type-card">
+        <p class="eyebrow">Playfair Display · 900 itálica</p>
+        <p class="type-display" style="margin-top:12px">Viste el <em>distrito.</em></p>
+        <p class="type-h2">Chaquetas que se notan</p>
+        <p class="type-body">Inter para la interfaz y los textos: legible en pantallas pequeñas y con números tabulares para que los precios queden alineados.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-row"><span style="font:italic 900 40px/1 var(--font-display)">Display</span><small>Playfair 900 it. · clamp 40–96</small></div>
+        <div class="type-row"><span style="font:700 28px/1 var(--font-display)">Titular H2</span><small>Playfair 700 · clamp 28–44</small></div>
+        <div class="type-row"><span style="font:500 16px/1 var(--font-ui)">Texto de interfaz</span><small>Inter 400–500 · 16</small></div>
+        <div class="type-row"><span class="eyebrow" style="color:var(--cd-ink)">Etiqueta / eyebrow</span><small>Inter 600 · 11–12 · .22em</small></div>
+        <div class="type-row"><span class="price" style="font-size:20px">$ 189.000</span><small>Inter 600 · tabular</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Componentes -->
+  <section class="sec" aria-labelledby="s4">
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title" id="s4">Componentes</h2></div>
+    <div class="comp-grid">
+      <div class="comp"><p class="eyebrow">Botones</p>
+        <a class="btn btn--primary" href="#s4">Pedir por WhatsApp</a>
+        <a class="btn btn--secondary" href="#s4">Ver catálogo</a>
+        <a class="btn btn--outline" href="#s4">Compartir</a>
+        <a class="btn btn--link" href="#s4">Ver todo</a>
+      </div>
+      <div class="comp"><p class="eyebrow">Chips de categoría</p>
+        <div class="row" data-chipdemo>
+          <button class="chip" aria-pressed="true">Todo <small>57</small></button>
+          <button class="chip" aria-pressed="false">Chaquetas <small>2</small></button>
+          <button class="chip" aria-pressed="false">Rompevientos <small>7</small></button>
+          <button class="chip" aria-pressed="false">Busos <small>11</small></button>
+        </div>
+      </div>
+      <div class="comp"><p class="eyebrow">Badges</p>
+        <div class="row"><span class="badge badge--olive">Nuevo</span><span class="badge badge--red">−17 %</span><span class="badge">Agotado</span><span class="badge">Últimas unidades</span></div>
+        <p class="eyebrow" style="margin-top:8px">Precio</p>
+        <div class="price-row"><span class="price price--sale">$ 189.000</span><s class="price-old">$ 229.000</s></div>
+        <span class="price price--ask">Consultar precio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Inicio -->
+  <section class="sec" aria-labelledby="s5">
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title" id="s5">Inicio y catálogo</h2></div>
+    <p class="sec-note">Escritorio arriba; la misma maqueta en móvil abajo. Los chips filtran de verdad en esta vista previa.</p>
+    <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Chloe District · Catálogo</span></div>
+      <div class="site-wrap" data-mock="home"></div>
+    </div>
+  </section>
+
+  <!-- 06 Detalle -->
+  <section class="sec" aria-labelledby="s6">
+    <div class="sec-head"><span class="sec-num">06</span><h2 class="sec-title" id="s6">Detalle de producto</h2></div>
+    <p class="sec-note">En móvil, el botón de WhatsApp queda fijo abajo. Las miniaturas recortan la misma foto (frente y espalda del rompevientos).</p>
+    <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Chloe District · Rompevientos con capota</span></div>
+      <div class="site-wrap" data-mock="detail"></div>
+    </div>
+    <div class="phones">
+      <div class="phone-wrap"><div class="phone"><div class="phone-screen"><div class="site-wrap" data-mock="home"></div></div></div><p class="eyebrow">Móvil · inicio (390 px)</p></div>
+      <div class="phone-wrap"><div class="phone"><div class="phone-screen"><div class="site-wrap" data-mock="detail"></div></div></div><p class="eyebrow">Móvil · detalle (390 px)</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const fmt = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+const img = n => `preview-assets/${n}.jpg`;
+
+const ICON = {
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8L4 20Z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 1.8.9" stroke-linecap="round"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>',
+  sort: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>',
+};
+
+const CATS = [
+  { id: 'chaquetas', name: 'Chaquetas' }, { id: 'rompevientos', name: 'Rompevientos' },
+  { id: 'hoodies', name: 'Hoodies' }, { id: 'busos', name: 'Busos' }, { id: 'chalecos', name: 'Chalecos' },
+  { id: 'polos', name: 'Polos' }, { id: 'conjuntos-polo', name: 'Conjuntos polo' }, { id: 'conjuntos', name: 'Conjuntos' },
+];
+// Datos de ejemplo: precios ficticios para ver el diseño.
+const PRODUCTS = [
+  { id: 'chaqueta-acolchada-negra', name: 'Chaqueta acolchada negra', cat: 'chaquetas', price: 289000, badge: ['Nuevo', 'olive'], colors: ['#111111'] },
+  { id: 'rompevientos-rojo', name: 'Rompevientos con capota', cat: 'rompevientos', price: 189000, old: 229000, badge: ['−17 %', 'red'], colors: ['#B3122B', '#111111'] },
+  { id: 'conjunto-polo-azul', name: 'Conjunto polo y pantalón', cat: 'conjuntos-polo', price: 219000, colors: ['#2340A8', '#1E7A45', '#B3122B', '#1B1B1B'] },
+  { id: 'hoodie-cremallera', name: 'Hoodie con cremallera', cat: 'hoodies', price: 169000, colors: ['#111111', '#F2EEE6'] },
+  { id: 'chalecos-negro-oliva', name: 'Chaleco acolchado', cat: 'chalecos', price: 159000, badge: ['Últimas unidades'], colors: ['#111111', '#5C5C43'] },
+  { id: 'polos-estampados', name: 'Polo estampado', cat: 'polos', price: 119000, colors: ['#B3122B', '#2A2A2A', '#2340A8'] },
+  { id: 'chaqueta-deportiva', name: 'Chaqueta deportiva cuello alto', cat: 'busos', price: 149000, colors: ['#1E7A45', '#1B2A55', '#B3122B', '#111111'] },
+  { id: 'conjunto-short-rojo', name: 'Conjunto camiseta y short', cat: 'conjuntos', price: 139000, soldOut: true, colors: ['#B3122B'] },
+  { id: 'chaqueta-acolchada-estampada', name: 'Chaqueta acolchada texturizada', cat: 'chaquetas', price: null, colors: ['#2A2A2A'] },
+];
+const catName = id => CATS.find(c => c.id === id)?.name ?? id;
+
+function logo() {
+  return '<a class="logo" href="#s5" aria-label="Chloe District, inicio"><span class="logo-chloe">Chloe</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-district">District</span></a>';
+}
+function header(active) {
+  return `<header class="hdr"><div class="wrap hdr-in">${logo()}
+    <nav class="hdr-nav" aria-label="Principal"><a href="#s5" ${active === 'home' ? 'aria-current="page"' : ''}>Catálogo</a><a href="#s5">Categorías</a><a href="#s5">Favoritos</a></nav>
+    <div class="hdr-search">${ICON.search}<span>Buscar prendas…</span></div>
+    <div class="hdr-icons"><button class="icon-btn only-sm" aria-label="Buscar">${ICON.search}</button>
+      <button class="icon-btn" aria-label="Favoritos">${ICON.heart}<span class="count" data-favcount>2</span></button>
+      <button class="icon-btn" aria-label="WhatsApp">${ICON.chat}</button></div></div></header>`;
+}
+function priceHTML(p) {
+  if (p.price == null) return '<span class="price price--ask">Consultar precio</span>';
+  const sale = p.old ? ' price--sale' : '';
+  return `<span class="price${sale}">${fmt.format(p.price)}</span>${p.old ? `<s class="price-old">${fmt.format(p.old)}</s>` : ''}`;
+}
+function card(p, i) {
+  const badge = p.soldOut ? '<span class="badge">Agotado</span>'
+    : p.badge ? `<span class="badge ${p.badge[1] ? 'badge--' + p.badge[1] : ''}">${p.badge[0]}</span>` : '';
+  const fav = i === 1 || i === 3;
+  return `<article class="card${p.soldOut ? ' is-soldout' : ''}" data-cat="${p.cat}" style="animation-delay:${(i % 8) * 40}ms">
+    <div class="card-media"><a class="card-link" href="#s6"><img src="${img(p.id)}" alt="${p.name}" loading="lazy"></a>${badge}
+      <button class="fav" aria-pressed="${fav}" aria-label="Guardar en favoritos">${ICON.heart}</button></div>
+    <div><p class="eyebrow">${catName(p.cat)}</p><h3 class="card-title">${p.name}</h3></div>
+    <div class="price-row">${priceHTML(p)}</div>
+    <div class="dots" aria-label="${p.colors.length} colores">${p.colors.map(c => `<i style="--c:${c}"></i>`).join('')}</div>
+  </article>`;
+}
+function footer() {
+  return `<footer class="ftr"><div class="wrap"><div class="ftr-in">
+    <span class="logo-stack"><span class="logo-chloe">Chloe</span><span class="logo-spread" aria-label="District">${'DISTRICT'.split('').map(l => `<i>${l}</i>`).join('')}</span></span>
+    <div class="ftr-cols">
+      <div><h4>Catálogo</h4><a href="#s5">Chaquetas</a><a href="#s5">Conjuntos</a><a href="#s5">Busos</a></div>
+      <div><h4>Pedidos</h4><a href="#s5">WhatsApp</a><a href="#s5">Cómo comprar</a></div>
+      <div><h4>Síguenos</h4><a href="#s5">Instagram</a></div>
+    </div></div>
+    <p class="ftr-legal">© 2026 Chloe District · Textos de ejemplo, por definir con la marca.</p></div></footer>`;
+}
+
+function renderHome(root) {
+  const counts = Object.fromEntries(CATS.map(c => [c.id, PRODUCTS.filter(p => p.cat === c.id).length]));
+  const tiles = [['chaqueta-acolchada-negra', 'chaquetas'], ['rompevientos-rojo', 'rompevientos'], ['conjunto-short-rojo', 'conjuntos'], ['chaqueta-deportiva', 'busos']];
+  const marquee = Array(2).fill('<span>Nueva colección disponible</span><i>✦</i><span>Pedidos por WhatsApp</span><i>✦</i><span>Chloe District</span><i>✦</i>').join('');
+  root.innerHTML = `<div class="site">
+    <div class="announce"><div class="announce-track">${marquee}${marquee}</div></div>
+    ${header('home')}
+    <section class="hero"><div class="wrap hero-in">
+      <div><p class="eyebrow">Catálogo · Colección disponible</p>
+        <h2 class="hero-title"><span>Viste el</span><br><em>distrito.</em></h2>
+        <p class="hero-sub">Chaquetas, conjuntos, busos y más. Escoge tu prenda, escríbenos por WhatsApp y es tuya.</p>
+        <div class="hero-ctas"><a class="btn btn--primary" href="#s5">Ver catálogo</a><a class="btn btn--ghost-light" href="#s5">Escríbenos</a></div></div>
+      <div class="collage" aria-hidden="true">
+        <figure class="polaroid"><img src="${img('chaqueta-acolchada-negra')}" alt=""><figcaption>Chaquetas</figcaption></figure>
+        <figure class="polaroid"><img src="${img('rompevientos-rojo')}" alt=""><figcaption>Rompevientos</figcaption></figure>
+        <figure class="polaroid"><img src="${img('conjunto-polo-azul')}" alt=""><figcaption>Conjuntos</figcaption></figure>
+      </div></div></section>
+    <section class="cats wrap"><div class="cats-head"><h2 class="h2">Compra por <em>categoría</em></h2><a class="btn btn--link" href="#s5">Ver todo</a></div>
+      <div class="cat-row">${tiles.map(([im, c]) => `<a class="cat-tile" href="#s5"><img src="${img(im)}" alt="" loading="lazy"><div><small>${counts[c]} producto${counts[c] === 1 ? '' : 's'}</small><b>${catName(c)}</b></div></a>`).join('')}</div></section>
+    <div class="chipbar"><div class="wrap chipbar-in" role="group" aria-label="Categorías">
+      <button class="chip" aria-pressed="true" data-cat="all">Todo <small>${PRODUCTS.length}</small></button>
+      ${CATS.map(c => `<button class="chip" aria-pressed="false" data-cat="${c.id}">${c.name} <small>${counts[c.id]}</small></button>`).join('')}</div></div>
+    <div class="wrap toolbar"><p class="results"><b data-results>${PRODUCTS.length}</b> productos</p>
+      <button class="tool-btn">${ICON.sort}<span class="sort-label">Ordenar:</span> Destacados</button>
+      <button class="tool-btn">${ICON.filter}Filtros</button></div>
+    <div class="wrap grid" data-grid>${PRODUCTS.map(card).join('')}</div>
+    ${footer()}
+    <div class="fab-dock"><a class="fab" href="#s5" aria-label="Pedir por WhatsApp">${ICON.chat}</a></div>
+  </div>`;
+
+  root.querySelectorAll('.chipbar .chip').forEach(chip => chip.addEventListener('click', () => {
+    root.querySelectorAll('.chipbar .chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    const cat = chip.dataset.cat;
+    const list = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+    root.querySelector('[data-grid]').innerHTML = list.map(card).join('');
+    root.querySelector('[data-results]').textContent = list.length;
+    bindFavs(root);
+  }));
+  bindFavs(root);
+}
+
+function renderDetail(root) {
+  const p = PRODUCTS[1];
+  const related = [PRODUCTS[0], PRODUCTS[3], PRODUCTS[6], PRODUCTS[4]];
+  const thumbs = [['center', 'Vista completa'], ['18% center', 'Frente'], ['82% center', 'Espalda']];
+  root.innerHTML = `<div class="site">
+    ${header('detail')}
+    <nav class="wrap crumbs" aria-label="Ruta"><a href="#s5">Catálogo</a><span>/</span><a href="#s5">Rompevientos</a><span>/</span><span>${p.name}</span></nav>
+    <section class="wrap pdp">
+      <div class="pdp-gallery">
+        <div class="pdp-main"><img data-main src="${img(p.id)}" alt="${p.name}, vista completa"><span class="badge badge--red">${p.badge[0]}</span></div>
+        <div class="pdp-thumbs">${thumbs.map(([pos, label], i) => `<button aria-current="${i === 0}" data-pos="${pos}" aria-label="${label}"><img src="${img(p.id)}" alt="" style="object-position:${pos}"></button>`).join('')}</div>
+      </div>
+      <div class="pdp-info">
+        <p class="eyebrow">Rompevientos</p>
+        <h2 class="pdp-title">Rompevientos <em>con capota</em></h2>
+        <div class="price-row">${priceHTML(p)}</div>
+        <div class="pdp-block"><div class="pdp-label">Color <span data-colorname>Rojo</span></div>
+          <div class="swatch-row">${[['#B3122B', 'Rojo'], ['#111111', 'Negro']].map(([c, n], i) => `<button class="swatch" style="--c:${c}" aria-pressed="${i === 0}" data-name="${n}" aria-label="${n}"><i></i></button>`).join('')}</div></div>
+        <div class="pdp-block"><div class="pdp-label">Talla <span>Guía de tallas</span></div>
+          <div class="size-row">${['S', 'M', 'L', 'XL', '2XL'].map(s => `<button class="size" aria-pressed="${s === 'M'}" ${s === '2XL' ? 'disabled' : ''}>${s}</button>`).join('')}</div></div>
+        <div class="pdp-actions"><a class="btn btn--primary btn--block" href="#s6">${ICON.chat}Pedir por WhatsApp</a>
+          <button class="btn btn--outline" style="flex:1">${ICON.heart}Guardar</button><button class="btn btn--outline" style="flex:1">${ICON.share}Compartir</button></div>
+        <p class="pdp-help">Te respondemos por WhatsApp para confirmar talla y disponibilidad.</p>
+        <div class="pdp-block"><div class="pdp-label">Descripción</div>
+          <p class="pdp-desc">Rompevientos liviano con capota, cierre frontal y bolsillos laterales. Texto de ejemplo: la descripción real se escribe desde el panel de administración.</p></div>
+      </div>
+    </section>
+    <section class="wrap related"><h2 class="h2">También te puede <em>gustar</em></h2><div class="grid">${related.map(card).join('')}</div></section>
+    <div class="pdp-sticky"><div class="price-row" style="flex-direction:column;align-items:flex-start;gap:4px">${priceHTML(p)}</div><a class="btn btn--primary" href="#s6">${ICON.chat}Pedir</a></div>
+  </div>`;
+
+  const main = root.querySelector('[data-main]');
+  root.querySelectorAll('.pdp-thumbs button').forEach(b => b.addEventListener('click', () => {
+    root.querySelectorAll('.pdp-thumbs button').forEach(x => x.setAttribute('aria-current', String(x === b)));
+    main.style.objectPosition = b.dataset.pos;
+  }));
+  root.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => {
+    root.querySelectorAll('.swatch').forEach(x => x.setAttribute('aria-pressed', String(x === s)));
+    root.querySelector('[data-colorname]').textContent = s.dataset.name;
+  }));
+  root.querySelectorAll('.size:not(:disabled)').forEach(s => s.addEventListener('click', () => {
+    root.querySelectorAll('.size').forEach(x => x.setAttribute('aria-pressed', String(x === s)));
+  }));
+  bindFavs(root);
+}
+
+function bindFavs(root) {
+  root.querySelectorAll('.fav').forEach(f => {
+    if (f.dataset.bound) return; f.dataset.bound = '1';
+    f.addEventListener('click', e => {
+      e.preventDefault();
+      f.setAttribute('aria-pressed', String(f.getAttribute('aria-pressed') !== 'true'));
+      const n = root.querySelectorAll('.fav[aria-pressed="true"]').length;
+      root.querySelectorAll('[data-favcount]').forEach(c => c.textContent = n);
+    });
+  });
+}
+
+// Paleta
+const SW = [
+  ['--cd-ink', '#111111', 'Tinta', 'Texto, hero, footer', '17,07:1 sobre hueso', '#F7F3EC'],
+  ['--cd-bone', '#F7F3EC', 'Hueso', 'Fondo general', '6,25:1 sobre rojo', '#111111'],
+  ['--cd-sand-100', '#EFE6D8', 'Arena', 'Tarjetas, superficies', 'tinta: 15,27:1', '#111111'],
+  ['--cd-sand-300', '#D9C7AB', 'Arena 300', 'Bordes (decorativo)', '1,49:1 · no texto', '#111111'],
+  ['--cd-taupe', '#6B6155', 'Taupe', 'Texto secundario', '5,48:1 sobre hueso', '#F7F3EC'],
+  ['--cd-red', '#B3122B', 'Rojo District', 'CTA, ofertas, activo', '6,25:1 con hueso', '#F7F3EC'],
+  ['--cd-brass', '#B08A4E', 'Latón', 'Detalles sobre tinta', '5,93:1 sobre tinta', '#111111'],
+  ['--cd-brass-700', '#8A6A36', 'Latón 700', 'Texto latón en claro', '4,53:1 sobre hueso', '#F7F3EC'],
+  ['--cd-olive', '#5C5C43', 'Oliva', 'Badge "Nuevo"', '6,19:1 con hueso', '#F7F3EC'],
+];
+document.getElementById('swatches').innerHTML = SW.map(([t, h, n, u, c, fg]) =>
+  `<div class="sw"><div class="sw-chip" style="background:${h};color:${fg}">${h}</div><div class="sw-meta"><b>${n}</b><code>${t}</code><br>${u}<br><span style="color:var(--cd-taupe)">${c}</span></div></div>`).join('');
+const EXTRACTED = ['#0C0C0C', '#242424', '#84846C', '#9C846C', '#B49C84', '#B49C6C', '#3C3C3C', '#6C6C54', '#E4CC9C', '#CCB49C', '#846C54', '#CCB484'];
+document.getElementById('photoStrip').innerHTML = EXTRACTED.map(h => `<span style="background:${h}">${h}</span>`).join('');
+
+document.querySelectorAll('[data-mock="home"]').forEach(renderHome);
+document.querySelectorAll('[data-mock="detail"]').forEach(renderDetail);
+document.querySelectorAll('[data-chipdemo] .chip').forEach(chip => chip.addEventListener('click', () => {
+  chip.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+}));
+</script>
+</body>
+</html>
