@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03T00:55:36.610Z",
+  "updatedAt": "2026-12-03T00:56:13.783Z",
   "store": {
     "name": "Chloe District",
     "currency": "COP",
@@ -64,9 +64,9 @@
     {
       "id": "chaqueta-acolchada-negra",
       "name": "Chaqueta acolchada negra",
-      "brand": null,
+      "brand": "Prueba",
       "categoryId": "chaquetas",
-      "price": null,
+      "price": 159000,
       "compareAtPrice": null,
       "description": "",
       "images": [
