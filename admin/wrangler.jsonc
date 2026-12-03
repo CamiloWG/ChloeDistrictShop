@@ -1,0 +1,27 @@
+// Panel web de Chloe District — PRUEBA DE VALIDACIÓN (opción B, variante Worker).
+// Workers Builds: Root directory = admin · Build command vacío · Deploy command por defecto (npx wrangler deploy).
+// Docs: https://developers.cloudflare.com/workers/static-assets/binding/
+//       https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  // DEBE coincidir con el nombre del Worker en el dashboard, o el build falla.
+  "name": "chloe-admin",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+
+  "assets": {
+    "directory": "./static",
+    "binding": "ASSETS",
+    // Rutas sin archivo → 404 (no hay SPA en esta prueba).
+    "not_found_handling": "none",
+    // La API pasa siempre por el código del Worker.
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Seguridad: solo se accede por admin.chloedistrict.com (protegido con Cloudflare Access).
+  // Se apaga la URL pública *.workers.dev y las Version URLs, que Access no cubre.
+  "workers_dev": false,
+  "preview_urls": false
+
+  // El dominio admin.chloedistrict.com se gestiona en el dashboard (Settings → Domains & Routes);
+  // por eso no se declara "routes" aquí.
+}
