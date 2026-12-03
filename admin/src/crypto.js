@@ -38,6 +38,7 @@ function derNode(tag, content) {
   return new Uint8Array([tag, ...derLength(content.length), ...content])
 }
 
+
 // AlgorithmIdentifier de rsaEncryption (OID 1.2.840.113549.1.1.1) con parámetros NULL.
 const RSA_ALGORITHM = new Uint8Array([0x30, 0x0d, 0x06, 0x09, 0x2a, 0x86, 0x48, 0x86, 0xf7, 0x0d, 0x01, 0x01, 0x01, 0x05, 0x00])
 
