@@ -47,8 +47,26 @@ export function createGitHub(env, { fetchImpl = (...args) => fetch(...args), now
     return res.status === 204 ? null : res.json()
   }
 
+  /** Traduce errores de configuración frecuentes a un mensaje claro (status 500 → el panel lo muestra). */
+  async function explain(promise, messages) {
+    try {
+      return await promise
+    } catch (error) {
+      if (error instanceof GitHubError && messages[error.status]) {
+        console.error(error.message)
+        throw new GitHubError(messages[error.status], 500)
+      }
+      throw error
+    }
+  }
+
   async function appJwt() {
-    const key = await importRsaPrivateKey(env.GH_APP_PRIVATE_KEY)
+    let key
+    try {
+      key = await importRsaPrivateKey(env.GH_APP_PRIVATE_KEY)
+    } catch {
+      throw new GitHubError('GH_APP_PRIVATE_KEY no es una clave privada PEM válida de la GitHub App', 500)
+    }
     const iat = Math.floor(now() / 1000) - 60 // 60 s en el pasado por desfase de reloj
     return signJwtRs256({ iat, exp: iat + 9 * 60, iss: env.GH_APP_CLIENT_ID }, key)
   }
@@ -56,25 +74,39 @@ export function createGitHub(env, { fetchImpl = (...args) => fetch(...args), now
   async function installationToken() {
     if (token && token.expires - 5 * 60 * 1000 > now()) return token.value
     const jwt = await appJwt()
-    const installation = await call(`${repo}/installation`, { auth: jwt })
-    const created = await call(`/app/installations/${installation.id}/access_tokens`, {
-      method: 'POST',
-      auth: jwt,
-      body: { repositories: [env.GH_REPO], permissions: { contents: 'write' } },
+    const installation = await explain(call(`${repo}/installation`, { auth: jwt }), {
+      401: 'GitHub rechazó la identidad de la app: revisa GH_APP_PRIVATE_KEY y GH_APP_CLIENT_ID',
+      404: `La GitHub App no está instalada en ${env.GH_OWNER}/${env.GH_REPO}`,
     })
+    const created = await explain(
+      call(`/app/installations/${installation.id}/access_tokens`, {
+        method: 'POST',
+        auth: jwt,
+        body: { repositories: [env.GH_REPO], permissions: { contents: 'write' } },
+      }),
+      {
+        401: 'GitHub rechazó la identidad de la app: revisa GH_APP_PRIVATE_KEY y GH_APP_CLIENT_ID',
+        403: 'La GitHub App no tiene el permiso Contents: Read and write',
+        422: 'La GitHub App no tiene acceso a este repositorio o le falta el permiso Contents: Read and write',
+      },
+    )
     token = { value: created.token, expires: Date.parse(created.expires_at) || now() + 50 * 60 * 1000 }
     return token.value
   }
 
   async function head() {
-    const ref = await call(`${repo}/git/ref/heads/${encodeURIComponent(env.GH_BRANCH)}`)
+    const ref = await explain(call(`${repo}/git/ref/heads/${encodeURIComponent(env.GH_BRANCH)}`), {
+      404: `La rama «${env.GH_BRANCH}» no existe en ${env.GH_OWNER}/${env.GH_REPO}`,
+    })
     const commit = await call(`${repo}/git/commits/${ref.object.sha}`)
     return { headSha: ref.object.sha, treeSha: commit.tree.sha }
   }
 
   async function readCatalogAt(ref) {
     const { json } = repoPaths(env)
-    const file = await call(`${repo}/contents/${json}?ref=${encodeURIComponent(ref)}`)
+    const file = await explain(call(`${repo}/contents/${json}?ref=${encodeURIComponent(ref)}`), {
+      404: `No existe ${json} en la rama «${env.GH_BRANCH}»`,
+    })
     if (file.encoding !== 'base64' || typeof file.content !== 'string') {
       throw new GitHubError('catalog.json no llegó en base64 (¿supera 1 MB?)', 502)
     }

@@ -206,6 +206,16 @@ describe('worker', () => {
     expect((await call('/api/nada', { gh, token: await accessToken() })).status).toBe(404)
   })
 
+  it('explica errores de configuración: rama inexistente o clave inválida', async () => {
+    const gh = fakeGitHub()
+    const token = await accessToken()
+    const noBranch = await call('/api/catalog', { gh, token, env: baseEnv({ GH_BRANCH: 'no-existe' }) })
+    expect(noBranch.status).toBe(500)
+    expect(noBranch.data.error).toContain('La rama «no-existe» no existe')
+    const badKey = await call('/api/catalog', { gh, token, env: baseEnv({ GH_APP_PRIVATE_KEY: 'basura' }) })
+    expect(badKey.data.error).toContain('GH_APP_PRIVATE_KEY no es una clave')
+  })
+
   it('GET /api/catalog devuelve el catálogo y su SHA', async () => {
     const gh = fakeGitHub()
     const { status, data } = await call('/api/catalog', { gh, token: await accessToken() })

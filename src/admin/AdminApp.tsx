@@ -88,7 +88,7 @@ function AdminShell() {
       <div className={styles.admin} data-admin={CD_ADMIN_BUNDLE}>
         <div className={styles.main}>
           <div className={styles.errorBox} role="alert">
-            No se pudo cargar <code>public/catalog/catalog.json</code>: {admin.error}
+            {WEB_ADMIN ? 'No se pudo cargar el catálogo desde GitHub' : <>No se pudo cargar <code>public/catalog/catalog.json</code></>}: {admin.error}
             <div style={{ marginTop: 12 }}>
               <button type="button" className="btn btn--secondary btn--sm" onClick={() => initAdmin(true)}>
                 Reintentar
