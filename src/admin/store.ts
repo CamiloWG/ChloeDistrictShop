@@ -4,6 +4,7 @@ import { fetchCatalog } from '../catalog/loadCatalog'
 import { CATALOG_BASE } from '../catalog/CatalogContext'
 import { uniqueSlug } from '../catalog/format'
 import type { Catalog, Category, Product, Store } from '../catalog/schema'
+import { getRemoteCatalog, WEB_ADMIN, type RemoteState } from './api'
 import { referencedImages } from './diff'
 
 /**
@@ -30,6 +31,8 @@ export interface AdminState {
   /** Borrador encontrado en IndexedDB al abrir, pendiente de restaurar o descartar. */
   pendingDraft: (StoredDraft & { stale: boolean }) | null
   storageWarning: string | null
+  /** Panel web: versión del catálogo en GitHub sobre la que se edita (detección de conflictos). */
+  remote: RemoteState | null
 }
 
 const idb = (() => {
@@ -51,6 +54,7 @@ let state: AdminState = {
   objectUrls: new Map(),
   pendingDraft: null,
   storageWarning: null,
+  remote: null,
 }
 const listeners = new Set<() => void>()
 
@@ -77,7 +81,8 @@ export async function initAdmin(force = false) {
   if (!force && state.status !== 'idle') return
   setState({ status: 'loading', error: null })
   try {
-    const base = await fetchCatalog()
+    // Panel web: el catálogo vigente se lee de GitHub vía /api/catalog; local: del proyecto.
+    const { catalog: base, remote } = WEB_ADMIN ? await getRemoteCatalog() : { catalog: await fetchCatalog(), remote: null }
     let pendingDraft: AdminState['pendingDraft'] = null
     try {
       const stored = idb ? await get<StoredDraft>(DRAFT_KEY, idb) : undefined
@@ -90,7 +95,7 @@ export async function initAdmin(force = false) {
       setState({ storageWarning: 'No se pudo leer el borrador guardado en este navegador.' })
     }
     clearObjectUrls()
-    setState({ status: 'ready', base, draft: structuredClone(base), images: new Map(), pendingDraft })
+    setState({ status: 'ready', base, draft: structuredClone(base), images: new Map(), pendingDraft, remote })
   } catch (error) {
     setState({ status: 'error', error: error instanceof Error ? error.message : String(error) })
   }
@@ -287,9 +292,11 @@ export function replaceDraft(catalog: Catalog, images: Map<string, Blob>) {
 }
 
 /** Tras guardar en el proyecto: el borrador pasa a ser la nueva base. */
-export async function markSaved(saved: Catalog) {
-  clearObjectUrls()
-  setState({ base: saved, draft: structuredClone(saved), images: new Map() })
+export async function markSaved(saved: Catalog, opts: { keepPreviews?: boolean; remote?: RemoteState } = {}) {
+  // Panel web: las fotos recién publicadas tardan unos minutos en estar en el sitio público;
+  // mientras tanto se siguen mostrando desde el navegador (keepPreviews).
+  if (!opts.keepPreviews) clearObjectUrls()
+  setState({ base: saved, draft: structuredClone(saved), images: new Map(), remote: opts.remote ?? state.remote })
   await clearStoredDraft()
 }
 

@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Outlet, ScrollRestoration, useLocation, useMatch } from 'react-router'
+import { Link, Navigate, Outlet, ScrollRestoration, useLocation, useMatch } from 'react-router'
 import { useCatalog } from '../catalog/CatalogContext'
 import { GENERAL_MESSAGE, whatsappUrl } from '../catalog/whatsapp'
 import { AnnouncementBar } from '../components/AnnouncementBar'
@@ -15,6 +15,9 @@ export function RootLayout() {
   useHashScroll(state.status === 'ready')
 
   const catalog = state.status === 'ready' ? state.catalog : null
+
+  // Panel web (SPEC §21): las páginas públicas solo se muestran en "Ver como cliente".
+  if (import.meta.env.MODE === 'admin' && !preview) return <Navigate to="/admin" replace />
 
   return (
     <>
@@ -46,7 +49,7 @@ export function RootLayout() {
       </main>
       <Footer />
       {catalog && !onProduct && <WhatsAppFab href={whatsappUrl(catalog.store.whatsapp, GENERAL_MESSAGE)} />}
-      {import.meta.env.DEV && preview && (
+      {(import.meta.env.DEV || import.meta.env.MODE === 'admin') && preview && (
         <div className={styles.previewBar} role="status">
           <span>
             <strong>Vista previa del borrador.</strong> Así lo verán los clientes cuando lo publiques.

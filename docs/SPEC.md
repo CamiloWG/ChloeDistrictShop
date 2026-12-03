@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **En desarrollo** · v0.4 — F0 a F4 implementadas; F5 parcial; hosting: Cloudflare Pages (ver §12 y §20) |
+| **Estado** | **v1.0 en producción** — sitio en Cloudflare Pages; panel web validado en una rama de pruebas y en paso a `main` (§21.5) |
 | **Fecha** | 2026-12-02 |
 | **Responsable** | Camilo Madero |
 | **Repositorio** | `github.com/CamiloWG/ChloeDistrictShop` |
@@ -461,7 +461,7 @@ Después, nombres, marcas, precios, tallas, colores y descripciones se completan
 
 | ID | Decisión | Origen |
 |---|---|---|
-| D-01 | Panel `/admin` solo local, excluido del build de producción. Editan el desarrollador y el dueño desde su computador. El repositorio es la fuente de verdad | Respuesta del responsable |
+| D-01 | Panel `/admin` local, excluido del build del sitio público. El repositorio es la fuente de verdad. **Modificada por D-09**: además del panel local habrá un panel web protegido | Respuesta del responsable; ampliada el 2026-12-03 |
 | D-02 | Hosting: **Cloudflare Pages con dominio propio** e integración Git (cada push a `main` publica). Rutas limpias por el fallback de SPA de Pages; meta para compartir generadas en el build (§12) | Respuesta del responsable (2026-12-02; reemplaza la opción Hostinger) |
 | D-03 | Logo: la propuesta tipográfica de la §8.4 es el logo definitivo | Delegado por el responsable |
 | D-04 | Moneda: pesos colombianos (COP) | Respuesta del responsable |
@@ -469,6 +469,8 @@ Después, nombres, marcas, precios, tallas, colores y descripciones se completan
 | D-06 | Categorías de la §4 confirmadas, incluida "Polos" | Respuesta del responsable |
 | D-07 | Se excluyen de la importación las 8 fotos de proveedor y la pieza del globo | Propuesta sin objeción |
 | D-08 | Sin precios: `null` → "Consultar precio" hasta que se carguen desde el admin | Propuesta sin objeción |
+| D-09 | **Panel web** en `admin.chloedistrict.com` (opción B): Cloudflare Access delante del subdominio y una función en Cloudflare que publica con una GitHub App. La clave vive en Cloudflare, nunca en el navegador. El panel local (`npm run admin`) se mantiene como respaldo. **Excepción acordada a la regla "solo frontend"**: aplica solo al panel; el sitio público sigue 100 % estático | Respuesta del responsable (2026-12-03) |
+| D-10 | El panel web corre en **Cloudflare Workers** (Worker `chloe-admin`, assets estáticos + código en `/api/*`), no en Pages. Con Workers se pueden apagar `*.workers.dev` y las Version URLs desde la configuración, y la validación de la credencial de Access está documentada | Validación del 2026-12-03 (§21.2) |
 
 ### 15.2 Pendientes (ninguno bloquea empezar)
 
@@ -565,3 +567,104 @@ Pruebas: 34 (Vitest) en `src/**/*.test.ts(x)`.
 - "Guardar en el proyecto" con el selector de carpetas real de Chrome/Edge (la API se probó sobre OPFS, no con el diálogo nativo).
 - Revisión en iPhone y Android reales.
 - Deploy en Cloudflare Pages y las verificaciones de la §12.4 (incluido RF-13).
+
+## 21. Panel web (D-09, D-10)
+
+### 21.1 Arquitectura
+
+```mermaid
+flowchart LR
+  U[Editor autorizado] -->|correo + PIN + MFA| A[Cloudflare Access]
+  A -->|Cf-Access-Jwt-Assertion| W[Worker chloe-admin · admin.chloedistrict.com]
+  W -->|assets| P[Panel /admin compilado]
+  W -->|/api/* valida firma JWT| G[GitHub App · Contents R/W solo en este repo]
+  G -->|commit en main| R[Repositorio]
+  R -->|build automático| S[Cloudflare Pages · chloedistrict.com]
+```
+
+- **Acceso**: aplicación *self-hosted* de Access para `admin.chloedistrict.com` (bloqueo por defecto). Política *Allow* con dos correos, ingreso con One-time PIN, MFA propio de Access y sesión de 24 h.
+- **Worker** `chloe-admin`:
+  - sirve el panel compilado como assets estáticos;
+  - `/api/*` pasa primero por su código (`assets.run_worker_first`);
+  - `workers_dev: false` y `preview_urls: false`, para que la única entrada sea el dominio protegido.
+- **Credencial de Access**: el Worker **verifica la firma** de `Cf-Access-Jwt-Assertion` con las claves públicas del equipo (`https://solitary-dream-e383.cloudflareaccess.com/cdn-cgi/access/certs`). Comprueba `iss`, `aud` (AUD Tag de la aplicación), `exp` y `nbf`. Con assets estáticos Cloudflare no entrega `ctx.access` al Worker: está documentado y se confirmó en la prueba.
+- **Defensa en profundidad**:
+  - el Worker repite la lista de correos permitidos (variable `ALLOWED_EMAILS`), por si la política de Access se configura mal;
+  - las escrituras exigen `Content-Type: application/json` y un `Origin` igual a `https://admin.chloedistrict.com`, contra CSRF.
+- **Publicación**:
+  1. Validación con el mismo esquema Zod del sitio.
+  2. Un único commit con la API de Git: blobs → tree con `base_tree` → commit → actualizar `main` **sin forzar**. Si alguien publicó entretanto, GitHub rechaza la actualización y el panel avisa en vez de pisar cambios.
+  3. Ese commit dispara el build de Cloudflare Pages del sitio público.
+- **GitHub App**:
+  - solo instalada en `CamiloWG/ChloeDistrictShop`, con *Contents: Read & write* y sin webhook;
+  - JWT RS256 con `exp` ≤ 10 min, `iat` 60 s en el pasado e `iss` = Client ID (recomendado por GitHub);
+  - tokens de instalación de 1 h, pedidos por publicación y sin asumir su largo (GitHub está desplegando un formato nuevo).
+- **Configuración**:
+  - no secretos en `admin/wrangler.jsonc` (`vars`): equipo de Access, AUD Tag, dueño/repositorio/rama, Client ID de la app y correos permitidos;
+  - **secreto** solo en el dashboard: `GH_APP_PRIVATE_KEY`. Nunca en el repo ni en el chat.
+
+### 21.2 Validación (2026-12-03)
+
+| Prueba | Resultado | Fuente |
+|---|---|---|
+| Sin sesión, `admin.chloedistrict.com/` y `/api/whoami` | `302` al ingreso de Access (`solitary-dream-e383.cloudflareaccess.com`) | Verificado desde fuera |
+| Con sesión, `/api/whoami` en un Worker con assets | `200`; `cabeceraAccessPresente: true`; `aud` = AUD Tag de la app; `iss` = equipo; `ctxAccessDisponible: false` | Resultado reportado por el responsable |
+| PIN por correo y MFA | Configurados | Reportado por el responsable (no verificado desde fuera) |
+| Variante con Pages Functions en el mismo proyecto | No aplica: el proyecto es un Worker y `functions/` no se usa (404) | Diagnóstico del 2026-12-03 |
+
+Identificadores (no son secretos):
+- Equipo de Access: `solitary-dream-e383.cloudflareaccess.com`.
+- AUD Tag: `8646a4248b063cdcfd35e77a4876964ef5f44b11b0672f6f60431c0135032b5e`.
+
+### 21.3 Plan de desarrollo
+
+| Fase | Entregable | Criterio de aceptación |
+|---|---|---|
+| W1 · Build | `npm run build:admin` compila el panel como SPA independiente para el Worker; el sitio público sigue sin código del admin (`check-dist`) | Build de ambos en CI; `check-dist` en verde |
+| W2 · API | Verificación de la credencial de Access, lista de correos, protección CSRF, `GET /api/catalog` (catálogo y SHA actuales de `main`) y `POST /api/publish` (validación + commit atómico sin forzar) | Tests unitarios: firma válida, inválida, vencida y con `aud` ajeno; `Origin` ajeno rechazado; conflicto → `409` |
+| W3 · Panel | Modo web: carga desde `/api/catalog`; "Publicar" llama a `/api/publish`; aviso de conflicto con opción de recargar. El modo local (disco y .zip) no cambia | Crear, editar y borrar un producto con foto desde el panel web y verlo publicado en `chloedistrict.com` |
+| W4 · Endurecimiento | CSP estricta, `X-Robots-Tag: noindex`, `frame-ancestors 'none'` y límites de tamaño de la petición | Cabeceras verificadas desde fuera |
+| W5 · Paso a producción | Rama de producción del Worker = `main`; eliminar la prueba `whoami`; guía del dueño actualizada | Checklist de la §21.2 repetido en producción |
+
+### 21.4 Riesgos propios del panel web
+
+| ID | Riesgo | Mitigación |
+|---|---|---|
+| R-11 | Robo de la sesión de Access o del correo de un editor | MFA de Access, verificación en dos pasos del correo y sesión de 24 h |
+| R-12 | Política de Access mal configurada | Lista de correos repetida en el Worker; firma, `aud` e `iss` verificados en cada petición |
+| R-13 | Fuga de la clave de la GitHub App | Clave solo como secreto de Cloudflare; app limitada a un repo y a *Contents*; rotación generando una clave nueva y borrando la vieja |
+| R-14 | Publicación simultánea de dos editores | Actualización de `main` sin forzar → `409` y recarga |
+| R-15 | Un commit con datos inválidos rompe el sitio | Validación Zod en el panel y en el Worker; el build del sitio público valida de nuevo y falla antes de publicar |
+
+### 21.5 Estado (2026-12-03)
+
+Rama `feat/panel-web`.
+
+| Fase | Estado | Verificación |
+|---|---|---|
+| W1 · Build | Hecha | `npm run build:admin` (Vite en modo `admin`) genera `admin/dist` (~1 MB, sin fotos: se leen del sitio público). El build público sigue sin código del admin (`check-dist`) |
+| W2 · API | Hecha | `admin/src/`: `access.js` verifica la firma, `aud`, `iss`, `exp`/`nbf` y la lista de correos; `github.js` maneja el JWT de la app, el token de instalación y un commit atómico sin forzar (reintenta una vez si la rama avanzó por otros archivos, `409` si cambió `catalog.json`); `worker.js` hace el ruteo, la protección CSRF (`Origin` + JSON), los límites de tamaño, la validación Zod y las cabeceras. 12 pruebas en `admin/src/worker.test.js` con claves reales generadas en la prueba |
+| W3 · Panel | Hecha | Modo web: carga desde `/api/catalog`, "Publicar" llama a `/api/publish`, aviso de conflicto, correo de la sesión y "Salir", y respaldo .zip. El modo local no cambia. E2E local con el Worker real, Access y GitHub simulados: publicar precio, producto nuevo con fotos, conflicto entre dos pestañas sin escribir nada, y "Ver como cliente" |
+| W4 · Endurecimiento | Hecha en código | `admin/public/_headers` (CSP, `noindex`, `frame-ancestors 'none'`, Permissions-Policy) y cabeceras propias en `/api/*`. El sitio público permite CORS de solo lectura en `/catalog/*` únicamente para `https://admin.chloedistrict.com`. Pendiente verificarlas en el deploy real |
+| W5 · Producción | En curso | Prueba real en `pruebas-panel` correcta (2026-12-03): el panel publicó en el repo y Cloudflare Pages generó la vista previa (resultado reportado por el responsable). `GH_BRANCH` pasa a `main` |
+
+**Configuración del Worker `chloe-admin`** (Workers Builds):
+
+| Campo | Valor |
+|---|---|
+| Root directory | vacío (raíz del repo) |
+| Build command | `npm ci && npm run build:admin` |
+| Deploy command | `npx wrangler deploy --config admin/wrangler.jsonc` |
+| Rama de producción | `main` |
+| Secretos | `GH_APP_PRIVATE_KEY` (contenido del `.pem`) y `ALLOWED_EMAILS` (correos separados por coma) |
+| `GH_BRANCH` (en `admin/wrangler.jsonc`) | `main`. Para probar cambios del panel sin tocar el sitio, apuntar temporalmente a una rama de pruebas |
+
+**Decisión de privacidad**: el correo del editor no se escribe en el mensaje de commit, porque el historial puede ser público. Quién publicó queda en los registros de Cloudflare Access.
+
+**Checklist de W5**:
+1. Las pruebas en `pruebas-panel` pasan en el entorno real.
+2. Fusionar `feat/panel-web` en `main`.
+3. Cambiar `GH_BRANCH` a `main` y la rama de producción del Worker a `main`.
+4. Repetir las pruebas de la §21.2.
+5. Borrar la rama `pruebas-panel`.
+

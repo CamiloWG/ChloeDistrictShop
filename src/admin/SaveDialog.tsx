@@ -3,6 +3,7 @@ import { useCatalog } from '../catalog/CatalogContext'
 import { catalogSchema, describeIssues, type Catalog } from '../catalog/schema'
 import { Icon } from '../components/Icon'
 import styles from './admin.module.css'
+import { ApiError, publishCatalog, WEB_ADMIN } from './api'
 import { diffCatalog } from './diff'
 import { fsAccessSupported, getCatalogDirectory, listOrphans, readDiskUpdatedAt, writeToProject } from './fsAccess'
 import { downloadJson, downloadZip } from './pkg'
@@ -14,6 +15,8 @@ type Phase =
   | { kind: 'confirm-disk'; dir: FileSystemDirectoryHandle; conflict: boolean; orphans: string[] }
   | { kind: 'saved-disk'; written: number; deleted: number }
   | { kind: 'downloaded'; what: 'zip' | 'json' }
+  | { kind: 'published'; commitUrl: string | null; branch: string; added: number; deleted: number }
+  | { kind: 'conflict'; message: string }
   | { kind: 'error'; message: string }
 
 /** Guardar el borrador (SPEC §6.3 pasos 6 y 7). */
@@ -85,6 +88,35 @@ export function SaveDialog({ open, onClose }: { open: boolean; onClose: () => vo
 
   const newImages = admin.images.size / 2
 
+  /** Panel web: un commit en GitHub vía /api/publish (SPEC §21.1). */
+  const publish = async () => {
+    if (!admin.remote || !diff) return
+    try {
+      setPhase({ kind: 'busy', message: 'Publicando en el sitio…' })
+      const parts = [
+        diff.created.length && `${diff.created.length} nuevo(s)`,
+        diff.updated.length && `${diff.updated.length} editado(s)`,
+        diff.deleted.length && `${diff.deleted.length} eliminado(s)`,
+        diff.categoriesChanged && 'categorías',
+        diff.storeChanged && 'ajustes',
+      ].filter(Boolean)
+      const result = await publishCatalog({
+        catalog: finalCatalog(),
+        images: admin.images,
+        baseCatalogSha: admin.remote.catalogSha,
+        summary: parts.join(', ') || 'fotos',
+      })
+      await markSaved(result.catalog, {
+        keepPreviews: true,
+        remote: { catalogSha: result.catalogSha, headSha: result.commitSha, branch: result.branch },
+      })
+      setPhase({ kind: 'published', commitUrl: result.commitUrl, branch: result.branch, added: result.added, deleted: result.deleted })
+    } catch (error) {
+      if (error instanceof ApiError && error.conflict) return setPhase({ kind: 'conflict', message: error.message })
+      setPhase({ kind: 'error', message: error instanceof Error ? error.message : String(error) })
+    }
+  }
+
   return (
     <dialog ref={ref} className={styles.dialog} onClose={onClose} aria-labelledby="save-title">
       <header className={styles.dialogHead}>
@@ -127,6 +159,20 @@ export function SaveDialog({ open, onClose }: { open: boolean; onClose: () => vo
           <>
             {phase.kind === 'choose' && (
               <>
+                {WEB_ADMIN ? (
+                <div className={styles.option}>
+                  <h3>Publicar en el sitio</h3>
+                  <p>
+                    Crea un commit en GitHub (rama <code>{admin.remote?.branch}</code>) y Cloudflare actualiza el sitio en unos
+                    minutos.
+                  </p>
+                  <div className={styles.chips}>
+                    <button type="button" className="btn btn--primary btn--sm" onClick={publish}>
+                      <Icon name="upload" /> Publicar
+                    </button>
+                  </div>
+                </div>
+                ) : (
                 <div className={styles.option}>
                   <h3>Guardar en el proyecto</h3>
                   <p>
@@ -148,9 +194,14 @@ export function SaveDialog({ open, onClose }: { open: boolean; onClose: () => vo
                     </p>
                   )}
                 </div>
+                )}
                 <div className={styles.option}>
-                  <h3>Descargar paquete (.zip)</h3>
-                  <p>Funciona en cualquier navegador. Incluye el catálogo y todas sus fotos.</p>
+                  <h3>{WEB_ADMIN ? 'Respaldo (.zip)' : 'Descargar paquete (.zip)'}</h3>
+                  <p>
+                    {WEB_ADMIN
+                      ? 'Descarga el catálogo y sus fotos sin publicar, por si quieres guardar una copia.'
+                      : 'Funciona en cualquier navegador. Incluye el catálogo y todas sus fotos.'}
+                  </p>
                   <div className={styles.chips}>
                     <button type="button" className="btn btn--outline btn--sm" onClick={zip}>
                       <Icon name="download" /> Descargar .zip
@@ -223,7 +274,59 @@ export function SaveDialog({ open, onClose }: { open: boolean; onClose: () => vo
               </div>
             )}
 
-            {phase.kind === 'downloaded' && (
+            {phase.kind === 'published' && (
+              <div className={`${styles.option} ${styles.success}`} role="status">
+                <h3>Publicado</h3>
+                <p>
+                  Cambios guardados en GitHub (rama <code>{phase.branch}</code>)
+                  {phase.added ? `, ${phase.added} foto(s) nuevas` : ''}
+                  {phase.deleted ? `, ${phase.deleted} foto(s) sin uso eliminadas` : ''}. Cloudflare publicará el sitio en unos
+                  minutos; mientras tanto las fotos nuevas se ven desde tu navegador.
+                </p>
+                <div className={styles.chips}>
+                  {phase.commitUrl && (
+                    <a className="btn btn--link" href={phase.commitUrl} target="_blank" rel="noopener noreferrer">
+                      Ver el cambio en GitHub
+                    </a>
+                  )}
+                  <button type="button" className="btn btn--secondary btn--sm" onClick={onClose}>
+                    Listo
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {phase.kind === 'conflict' && (
+              <div className={styles.errorBox} role="alert">
+                <strong>No se publicó: {phase.message}.</strong> Otra persona publicó cambios después de que abriste el panel.
+                Tu borrador sigue guardado en este navegador. Recarga para traer la versión nueva: el panel te ofrecerá
+                restaurar tu borrador; revisa que no borre lo que publicó la otra persona antes de volver a publicar.
+                <div style={{ marginTop: 10 }}>
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--sm"
+                    onClick={async () => {
+                      onClose()
+                      await initAdmin(true)
+                    }}
+                  >
+                    Recargar
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {phase.kind === 'downloaded' && WEB_ADMIN && (
+              <div className={`${styles.option} ${styles.success}`} role="status">
+                <h3>Respaldo descargado</h3>
+                <p>El archivo no publica nada: sirve como copia o para cargarlo luego con “Importar”.</p>
+                <button type="button" className="btn btn--outline btn--sm" onClick={onClose}>
+                  Cerrar
+                </button>
+              </div>
+            )}
+
+            {phase.kind === 'downloaded' && !WEB_ADMIN && (
               <div className={`${styles.option} ${styles.success}`} role="status">
                 <h3>{phase.what === 'zip' ? 'Paquete descargado' : 'catalog.json descargado'}</h3>
                 <ol className={styles.steps}>

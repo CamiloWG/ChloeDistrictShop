@@ -5,6 +5,7 @@ import { catalogSchema, describeIssues } from '../catalog/schema'
 import { Icon } from '../components/Icon'
 import { Logo } from '../components/Logo'
 import styles from './admin.module.css'
+import { getSession, WEB_ADMIN } from './api'
 import { CategoriesPanel } from './CategoriesPanel'
 import { diffCatalog } from './diff'
 import { readPackage } from './pkg'
@@ -34,6 +35,16 @@ function AdminShell() {
   const toast = useToast()
   const [saveOpen, setSaveOpen] = useState(false)
   const importInput = useRef<HTMLInputElement>(null)
+
+  const [sessionEmail, setSessionEmail] = useState<string | null>(null)
+
+  // Panel web: quién está conectado (la identidad la verifica el Worker con Cloudflare Access).
+  useEffect(() => {
+    if (!WEB_ADMIN) return
+    getSession()
+      .then((s) => setSessionEmail(s.email))
+      .catch(() => setSessionEmail(null))
+  }, [])
 
   useEffect(() => {
     setPreview(null)
@@ -77,7 +88,7 @@ function AdminShell() {
       <div className={styles.admin} data-admin={CD_ADMIN_BUNDLE}>
         <div className={styles.main}>
           <div className={styles.errorBox} role="alert">
-            No se pudo cargar <code>public/catalog/catalog.json</code>: {admin.error}
+            {WEB_ADMIN ? 'No se pudo cargar el catálogo desde GitHub' : <>No se pudo cargar <code>public/catalog/catalog.json</code></>}: {admin.error}
             <div style={{ marginTop: 12 }}>
               <button type="button" className="btn btn--secondary btn--sm" onClick={() => initAdmin(true)}>
                 Reintentar
@@ -105,9 +116,21 @@ function AdminShell() {
           <Logo variant="monogram" />
           <span>Panel del catálogo</span>
         </Link>
-        <span className={styles.devTag} title="Este panel no se publica: solo existe con npm run admin">
-          Solo local
+        <span
+          className={styles.devTag}
+          title={
+            WEB_ADMIN
+              ? 'Panel web protegido con Cloudflare Access (SPEC §21)'
+              : 'Este panel no se publica: solo existe con npm run admin'
+          }
+        >
+          {WEB_ADMIN ? 'Panel web' : 'Solo local'}
         </span>
+        {WEB_ADMIN && sessionEmail && (
+          <span className={styles.session}>
+            {sessionEmail} · <a href="/cdn-cgi/access/logout">Salir</a>
+          </span>
+        )}
         <span className={styles.status} data-dirty={dirty || undefined} role="status">
           {dirty ? `Borrador · ${diff?.total || 'fotos'} cambio${diff?.total === 1 ? '' : 's'} sin guardar` : 'Todo guardado'}
         </span>

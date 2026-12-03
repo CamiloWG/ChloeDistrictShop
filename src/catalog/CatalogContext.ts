@@ -36,4 +36,8 @@ export function useReadyCatalog(): Catalog {
   return state.catalog
 }
 
-export const CATALOG_BASE = `${import.meta.env.BASE_URL}catalog/`
+/** Sitio público. El panel web (modo admin, SPEC §21) lee de aquí el catálogo publicado y sus fotos. */
+export const PUBLIC_SITE_URL = 'https://chloedistrict.com'
+
+export const CATALOG_BASE =
+  import.meta.env.MODE === 'admin' ? `${PUBLIC_SITE_URL}/catalog/` : `${import.meta.env.BASE_URL}catalog/`

@@ -15,3 +15,9 @@
 
 /og/*
   Cache-Control: public, max-age=31536000, immutable
+
+# El panel web (otro origen, SPEC §21) lee el catálogo publicado y sus fotos (vista previa y respaldo .zip).
+# Solo lectura; se permite únicamente el dominio del panel.
+/catalog/*
+  Access-Control-Allow-Origin: https://admin.chloedistrict.com
+  Vary: Origin

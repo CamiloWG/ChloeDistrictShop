@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { useReadyCatalog } from '../catalog/CatalogContext'
+import { PUBLIC_SITE_URL, useReadyCatalog } from '../catalog/CatalogContext'
 import { useFavorites } from '../catalog/favorites'
 import { applyFilters, DEFAULT_FILTERS, publicProducts, sortedCategories } from '../catalog/filters'
 import { formatPrice } from '../catalog/format'
@@ -32,7 +32,11 @@ function ProductDetail({ productId, visible }: { productId: string; visible: Ret
   const [toast, setToast] = useState<string | null>(null)
 
   const soldOut = product.status === 'sold_out'
-  const url = new URL(`${import.meta.env.BASE_URL}p/${product.id}`, window.location.origin).href
+  // En el panel web (vista previa) el enlace compartido apunta al sitio público.
+  const url =
+    import.meta.env.MODE === 'admin'
+      ? `${PUBLIC_SITE_URL}/p/${product.id}`
+      : new URL(`${import.meta.env.BASE_URL}p/${product.id}`, window.location.origin).href
   const orderHref = soldOut
     ? null
     : whatsappUrl(catalog.store.whatsapp, productOrderMessage({ product, size, color, url }))

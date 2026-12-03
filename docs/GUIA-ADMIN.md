@@ -2,7 +2,23 @@
 
 Esta guía es para quien actualiza los productos (el desarrollador o el dueño de la tienda). No hace falta saber programar.
 
-> **Importante:** el panel **no está en internet**. Solo funciona en tu computador, dentro de tu copia del proyecto (SPEC §6.1). El sitio publicado no tiene panel de administración.
+Hay dos formas de usar el panel:
+
+- **Panel web** en **https://admin.chloedistrict.com**: desde cualquier computador o celular, sin instalar nada. Es la forma recomendada (sección 0).
+- **Panel local** con `npm run admin`: respaldo si el panel web no está disponible (secciones 1 y 2).
+
+> El sitio público `chloedistrict.com` no tiene panel. El panel web está protegido con Cloudflare Access: solo entran los correos autorizados, con código por correo y segundo factor.
+
+---
+
+## 0. Panel web (recomendado)
+
+1. Entra a **https://admin.chloedistrict.com**.
+2. Escribe tu correo autorizado y el código que te llega (remitente `noreply@notify.cloudflare.com`). Después, el segundo factor (app de autenticación).
+3. Haz tus cambios igual que en el panel local (productos, fotos, categorías, ajustes). El borrador se guarda en tu navegador mientras trabajas.
+4. Pulsa **Guardar cambios → Publicar**. El panel crea el cambio en GitHub y Cloudflare actualiza el sitio en unos minutos. No hace falta GitHub Desktop.
+5. Si aparece **"No se publicó: el catálogo cambió…"**, otra persona publicó antes que tú. Pulsa **Recargar**, restaura tu borrador, revisa que no borre lo que publicó la otra persona y vuelve a publicar. Lo ideal es que edite una sola persona a la vez.
+6. Al terminar puedes pulsar **Salir**, arriba. La sesión dura 24 horas.
 
 ---
 

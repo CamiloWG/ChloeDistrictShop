@@ -1,0 +1,44 @@
+// Panel web de Chloe District (SPEC §21, D-09, D-10).
+// Workers Builds (dashboard → chloe-admin → Settings → Build):
+//   Root directory: (vacío, raíz del repo) · Build command: npm ci && npm run build:admin
+//   Deploy command: npx wrangler deploy --config admin/wrangler.jsonc
+// Secretos (dashboard → Settings → Variables and Secrets, tipo Secret; NUNCA en este archivo):
+//   GH_APP_PRIVATE_KEY  contenido completo del .pem de la GitHub App
+//   ALLOWED_EMAILS      correos autorizados separados por coma (además de la política de Access)
+// Docs: https://developers.cloudflare.com/workers/static-assets/binding/
+//       https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  // DEBE coincidir con el nombre del Worker en el dashboard, o el build falla.
+  "name": "chloe-admin",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+
+  "assets": {
+    // Salida de `npm run build:admin` (vite build --mode admin).
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Rutas del panel (/admin/producto/…) → index.html.
+    "not_found_handling": "single-page-application",
+    // La API pasa siempre por el código del Worker.
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Valores NO secretos.
+  "vars": {
+    "ACCESS_TEAM_DOMAIN": "solitary-dream-e383.cloudflareaccess.com",
+    "ACCESS_AUD": "8646a4248b063cdcfd35e77a4876964ef5f44b11b0672f6f60431c0135032b5e",
+    "ADMIN_ORIGIN": "https://admin.chloedistrict.com",
+    "GH_APP_CLIENT_ID": "Iv23liKJreZj3CROAdUP",
+    "GH_OWNER": "CamiloWG",
+    "GH_REPO": "ChloeDistrictShop",
+    // Rama donde publica el panel: "main" = producción (cada publicación actualiza chloedistrict.com).
+    // Para probar cambios del panel sin tocar el sitio, apuntar temporalmente a una rama de pruebas
+    // (Cloudflare Pages genera un deploy de vista previa). Validado así el 2026-12-03 (SPEC §21.5).
+    "GH_BRANCH": "main",
+    "CATALOG_PATH": "public/catalog"
+  },
+
+  // Seguridad: solo se entra por admin.chloedistrict.com (protegido con Cloudflare Access).
+  "workers_dev": false,
+  "preview_urls": false
+}
