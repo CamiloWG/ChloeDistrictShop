@@ -16,7 +16,8 @@ Node.js `^20.19.0 || >=22.12.0` (Vite 8).
 |---|---|
 | `npm install` | Instala dependencias |
 | `npm run dev` | Sitio en desarrollo en `http://localhost:5173` |
-| `npm run admin` | Abre el panel `/admin` (**solo existe en desarrollo**) |
+| `npm run admin` | Abre el panel `/admin` en local |
+| `npm run build:admin` | Compila el panel web en `admin/dist` para el Worker `chloe-admin` (SPEC §21) |
 | `npm run build` | Compila a `dist/` y verifica que el admin no se haya colado (`scripts/check-dist.mjs`) |
 | `npm run preview` | Sirve `dist/` localmente |
 | `npm test` | Pruebas (Vitest) |
@@ -40,3 +41,8 @@ Proyecto de Cloudflare Pages conectado a este repositorio: cada push a `main` co
 | Node | lo fija `.node-version` |
 
 El build genera además las meta para compartir enlaces y una página estática por producto (`scripts/prerender-meta.mjs`). Cabeceras en `public/_headers`. Dominio propio y verificaciones: SPEC §12.
+
+## Panel web (`admin.chloedistrict.com`)
+
+Worker de Cloudflare `chloe-admin` (`admin/`) detrás de Cloudflare Access: sirve el panel compilado y una API (`/api/*`) que verifica la credencial de Access y publica con una GitHub App en un solo commit. Configuración, secretos y checklist de producción: SPEC §21.
+

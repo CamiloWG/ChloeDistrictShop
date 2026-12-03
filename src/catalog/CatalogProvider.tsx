@@ -8,6 +8,8 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   const [preview, setPreview] = useState<PreviewState | null>(null)
 
   useEffect(() => {
+    // En el panel web el catálogo llega por /api/catalog y la vista previa usa el borrador.
+    if (import.meta.env.MODE === 'admin') return
     const controller = new AbortController()
     fetchCatalog(controller.signal)
       .then((catalog) => setState({ status: 'ready', catalog }))

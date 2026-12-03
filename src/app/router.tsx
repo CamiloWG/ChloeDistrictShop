@@ -19,11 +19,12 @@ const routes: RouteObject[] = [
 ]
 
 /*
- * El panel /admin existe SOLO en desarrollo (SPEC §6.1, D-01).
- * Vite reemplaza import.meta.env.DEV por `false` al compilar, el bloque se elimina y
- * el módulo del admin no llega a dist/. scripts/check-dist.mjs lo verifica en cada build.
+ * El panel /admin existe en desarrollo (npm run admin) y en el build del panel web
+ * (npm run build:admin → Worker chloe-admin tras Cloudflare Access; SPEC §21).
+ * En el build del sitio público (modo "production") Vite reemplaza ambas condiciones por `false`,
+ * el bloque se elimina y el módulo del admin no llega a dist/. scripts/check-dist.mjs lo verifica.
  */
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV || import.meta.env.MODE === 'admin') {
   routes.unshift({
     path: '/admin/*',
     lazy: async () => ({ Component: (await import('../admin/AdminApp')).AdminApp }),

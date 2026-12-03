@@ -38,6 +38,16 @@
   text-transform: uppercase;
 }
 
+.session {
+  color: var(--cd-text-on-dark-muted);
+  font-size: 12px;
+}
+
+.session a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .status {
   display: inline-flex;
   align-items: center;

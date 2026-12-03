@@ -4,6 +4,8 @@ Chloe District/
 # Dependencias y builds
 node_modules
 dist
+admin/dist
+.wrangler
 dist-ssr
 *.local
 coverage
