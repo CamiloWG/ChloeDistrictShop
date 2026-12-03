@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Estado** | **En desarrollo** · v0.6 — sitio publicado en Cloudflare Pages; panel web desarrollado (W1–W4), pendiente de deploy y prueba real (§21.5) |
+| **Estado** | **v1.0 en producción** — sitio en Cloudflare Pages; panel web validado en una rama de pruebas y en paso a `main` (§21.5) |
 | **Fecha** | 2026-12-02 |
 | **Responsable** | Camilo Madero |
 | **Repositorio** | `github.com/CamiloWG/ChloeDistrictShop` |
@@ -646,7 +646,7 @@ Rama `feat/panel-web`.
 | W2 · API | Hecha | `admin/src/`: `access.js` verifica la firma, `aud`, `iss`, `exp`/`nbf` y la lista de correos; `github.js` maneja el JWT de la app, el token de instalación y un commit atómico sin forzar (reintenta una vez si la rama avanzó por otros archivos, `409` si cambió `catalog.json`); `worker.js` hace el ruteo, la protección CSRF (`Origin` + JSON), los límites de tamaño, la validación Zod y las cabeceras. 12 pruebas en `admin/src/worker.test.js` con claves reales generadas en la prueba |
 | W3 · Panel | Hecha | Modo web: carga desde `/api/catalog`, "Publicar" llama a `/api/publish`, aviso de conflicto, correo de la sesión y "Salir", y respaldo .zip. El modo local no cambia. E2E local con el Worker real, Access y GitHub simulados: publicar precio, producto nuevo con fotos, conflicto entre dos pestañas sin escribir nada, y "Ver como cliente" |
 | W4 · Endurecimiento | Hecha en código | `admin/public/_headers` (CSP, `noindex`, `frame-ancestors 'none'`, Permissions-Policy) y cabeceras propias en `/api/*`. El sitio público permite CORS de solo lectura en `/catalog/*` únicamente para `https://admin.chloedistrict.com`. Pendiente verificarlas en el deploy real |
-| W5 · Producción | Pendiente | Ver checklist abajo |
+| W5 · Producción | En curso | Prueba real en `pruebas-panel` correcta (2026-12-03): el panel publicó en el repo y Cloudflare Pages generó la vista previa (resultado reportado por el responsable). `GH_BRANCH` pasa a `main` |
 
 **Configuración del Worker `chloe-admin`** (Workers Builds):
 
@@ -655,9 +655,9 @@ Rama `feat/panel-web`.
 | Root directory | vacío (raíz del repo) |
 | Build command | `npm ci && npm run build:admin` |
 | Deploy command | `npx wrangler deploy --config admin/wrangler.jsonc` |
-| Rama de producción | `feat/panel-web` durante las pruebas; `main` en W5 |
+| Rama de producción | `main` |
 | Secretos | `GH_APP_PRIVATE_KEY` (contenido del `.pem`) y `ALLOWED_EMAILS` (correos separados por coma) |
-| `GH_BRANCH` (en `admin/wrangler.jsonc`) | `pruebas-panel` durante las pruebas (deploy de vista previa en Pages, no toca producción); `main` en W5 |
+| `GH_BRANCH` (en `admin/wrangler.jsonc`) | `main`. Para probar cambios del panel sin tocar el sitio, apuntar temporalmente a una rama de pruebas |
 
 **Decisión de privacidad**: el correo del editor no se escribe en el mensaje de commit, porque el historial puede ser público. Quién publicó queda en los registros de Cloudflare Access.
 

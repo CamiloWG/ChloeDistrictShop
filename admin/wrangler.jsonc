@@ -31,9 +31,10 @@
     "GH_APP_CLIENT_ID": "Iv23liKJreZj3CROAdUP",
     "GH_OWNER": "CamiloWG",
     "GH_REPO": "ChloeDistrictShop",
-    // Rama donde publica el panel. Durante las pruebas: "pruebas-panel" (genera un deploy de
-    // vista previa en Cloudflare Pages, no toca producción). En producción: "main".
-    "GH_BRANCH": "pruebas-panel",
+    // Rama donde publica el panel: "main" = producción (cada publicación actualiza chloedistrict.com).
+    // Para probar cambios del panel sin tocar el sitio, apuntar temporalmente a una rama de pruebas
+    // (Cloudflare Pages genera un deploy de vista previa). Validado así el 2026-12-03 (SPEC §21.5).
+    "GH_BRANCH": "main",
     "CATALOG_PATH": "public/catalog"
   },
 
